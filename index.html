@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Powerplant 1: Comprehensive Academic Reviewer and Assessment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.6;
+            color: #000;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 40px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        header {
+            text-align: center;
+            border-bottom: 2px solid #000;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        h1 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .subtitle {
+            font-size: 1em;
+            margin-bottom: 5px;
+        }
+        .document-info {
+            font-size: 0.9em;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        section {
+            margin-bottom: 40px;
+        }
+        h2 {
+            font-size: 1.5em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+        h3 {
+            font-size: 1.2em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        h4 {
+            font-size: 1.05em;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        p {
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+        .definition {
+            margin: 15px 0;
+            padding: 15px;
+            border-left: 3px solid #000;
+            background-color: #f9f9f9;
+        }
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            border: 1px solid #000;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #e8e8e8;
+            font-weight: bold;
+        }
+        .timeline-item {
+            margin-bottom: 10px;
+            padding-left: 20px;
+        }
+        .year {
+            font-weight: bold;
+            display: inline-block;
+            width: 100px;
+        }
+        .tab-buttons {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .tab-btn {
+            padding: 10px 20px;
+            margin: 5px;
+            background-color: #f0f0f0;
+            border: 1px solid #000;
+            cursor: pointer;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1em;
+        }
+        .tab-btn.active {
+            background-color: #333;
+            color: #fff;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .quiz-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            background-color: #fafafa;
+        }
+        .question {
+            margin-bottom: 15px;
+            padding: 15px;
+            background-color: #fff;
+            border-left: 4px solid #333;
+        }
+        .question-number {
+            font-weight: bold;
+            color: #000;
+        }
+        .question-text {
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        .options {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        .option {
+            margin: 8px 0;
+        }
+        .option input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+        .option label {
+            cursor: pointer;
+        }
+        .submit-btn {
+            padding: 10px 20px;
+            background-color: #333;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1em;
+            margin-top: 10px;
+        }
+        .submit-btn:hover {
+            background-color: #555;
+        }
+        .feedback {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 3px;
+            display: none;
+        }
+        .feedback.correct {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        .feedback.incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        .score-tracker {
+            position: sticky;
+            top: 20px;
+            padding: 15px;
+            background-color: #333;
+            color: #fff;
+            border: 1px solid #000;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .score-item {
+            margin: 5px 0;
+            font-weight: bold;
+        }
+        .reset-btn {
+            padding: 10px 20px;
+            background-color: #666;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+        .reset-btn:hover {
+            background-color: #888;
+        }
+        .page-break {
+            page-break-after: always;
+            margin-bottom: 40px;
+        }
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #000;
+            font-size: 0.9em;
+        }
+        .content-section {
+            margin-bottom: 30px;
+        }
+        .comparison-table {
+            width: 100%;
+            margin: 15px 0;
+        }
+        .comparison-table td {
+            padding: 10px;
+            border: 1px solid #000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>POWERPLANT 1</h1>
+            <p class="subtitle">Comprehensive Academic Reviewer and Assessment Tool</p>
+            <p class="document-info">Complete Coverage of Aircraft Engine History, Design, Classification, and Components</p>
+            <p class="document-info">Includes 50 Assessment Questions with Real-Time Feedback and Score Tracking</p>
+        </header>
+
+        <div class="tab-buttons">
+            <button class="tab-btn active" onclick="switchTab(event, 'content')">Study Content</button>
+            <button class="tab-btn" onclick="switchTab(event, 'quiz')">Assessment Quiz</button>
+        </div>
+
+        <!-- CONTENT TAB -->
+        <div id="content" class="tab-content active">
+
+            <!-- PART 1 -->
+            <section class="content-section">
+                <h2>PART 1: HISTORY AND OVERVIEW OF AIRCRAFT ENGINES</h2>
+
+                <h3>1.1 Introduction: Fundamental Energy Conversion</h3>
+                <div class="definition">
+                    <strong>Definition:</strong> An aircraft engine is a form of heat engine that converts the chemical energy of fuel into heat energy. Once converted, the heat energy causes an increase in gas pressure within a cylinder. The increased gas pressure is then converted into mechanical energy when the expanding gases force the piston downward.
+                </div>
+
+                <h4>Energy Conversion Process</h4>
+                <ol>
+                    <li>Chemical Energy: Fuel contains stored chemical energy</li>
+                    <li>Heat Energy: Chemical energy converts to heat when fuel combusts</li>
+                    <li>Gas Pressure: Heat causes gas pressure to increase within cylinder</li>
+                    <li>Mechanical Energy: Expanding gases force the piston downward</li>
+                    <li>Useful Work: Mechanical energy drives a propeller or other device</li>
+                </ol>
+
+                <h3>1.2 Reciprocating Engine Fundamentals</h3>
+                <div class="definition">
+                    <strong>Definition:</strong> Reciprocation is a repetitive up-and-down or back-and-forth linear motion. Reciprocating engines derive their name from this motion of their pistons.
+                </div>
+
+                <p>The back-and-forth reciprocating movement of pistons produces the mechanical energy needed to accomplish work. This is the defining feature that distinguishes reciprocating engines from other engine types.</p>
+
+                <h3>1.3 Historical Timeline of Engine Development</h3>
+                <div class="timeline-item">
+                    <span class="year">1483:</span> Leonardo da Vinci conceived a flying machine called the aerial screw, but lacked any practical propulsion system for it, so development never occurred.
+                </div>
+                <div class="timeline-item">
+                    <span class="year">1791:</span> John Barber took out the first patent for a heat engine. However, Barber's engine was neither efficient nor practical for real-world applications.
+                </div>
+                <div class="timeline-item">
+                    <span class="year">1860:</span> Etienne Lenoir of France built the first truly practical piston engine. His engine employed a battery ignition system and used natural gas as fuel. It successfully operated industrial machinery such as lathes and represented a major breakthrough in engine development.
+                </div>
+                <div class="timeline-item">
+                    <span class="year">1876:</span> Dr. August Otto developed the four-stroke, five-event cycle. This is the operating cycle used by most modern reciprocating aircraft engines today.
+                </div>
+
+                <p>The lack of an efficient and practical propulsion system was a limiting factor in aircraft development throughout history. The development of the reciprocating engine removed this major barrier to aviation progress.</p>
+
+                <h3>1.4 Internal Combustion Engine (ICE)</h3>
+                <div class="definition">
+                    <strong>Definition:</strong> An internal combustion engine is a heat engine in which the combustion of a fuel occurs with an oxidizer (usually air) in a combustion chamber. The heat energy causes an increase in gas pressure within a cylinder. The increased gas pressure is then converted into mechanical energy when the expanding gases force the piston downward. Since the fuel used to produce heat is burned inside the engine, an aircraft engine is referred to as an internal combustion engine.
+                </div>
+
+                <h4>Heat-to-Mechanical Energy Process</h4>
+                <ol>
+                    <li>Combustion occurs inside the engine's combustion chamber</li>
+                    <li>Heat energy is released from the burning fuel</li>
+                    <li>Heat causes an increase in gas pressure within the cylinder</li>
+                    <li>Expanding gases force the piston downward</li>
+                    <li>Piston motion rotates the crankshaft</li>
+                    <li>Crankshaft rotation creates mechanical energy</li>
+                </ol>
+
+                <h3>1.5 Operating Principle of Internal Combustion Engines</h3>
+                <p>Regardless of the type of internal combustion engine, the process of converting chemical energy of fuel into mechanical energy is essentially the same for all ICEs.</p>
+
+                <h4>Step-by-Step Operating Sequence</h4>
+                <h4>Step 1: Fuel Metering and Vaporization</h4>
+                <p>A fuel metering device such as a carburetor or fuel manifold measures liquid fuel and then converts it into fuel vapor.</p>
+
+                <h4>Step 2: Air-Fuel Mixture Formation</h4>
+                <p>The fuel vapor is mixed with the correct amount of air to produce a combustible mixture. Proper air-fuel ratio is essential for efficient combustion.</p>
+
+                <h4>Step 3: Compression and Combustion</h4>
+                <p>The combustible mixture is compressed within the cylinder and then ignited, using spark plugs in most reciprocating engines.</p>
+
+                <h4>Step 4: Gas Expansion</h4>
+                <p>When the mixture burns, it releases energy and causes non-combustible gases to expand. Air is approximately 78 percent nitrogen. Because of this high nitrogen content, the expansion potential is substantial. The expanding gas exerts pressure on an engine's pistons, driving them downward to rotate the crankshaft and create mechanical energy.</p>
+
+                <h4>Step 5: Timed Sequence</h4>
+                <p>For simplicity, the process can be divided into a set sequence of timed events. This sequence is identical for all four-stroke reciprocating engines.</p>
+
+                <h3>1.6 External Combustion Engine</h3>
+                <div class="definition">
+                    <strong>Definition:</strong> An external combustion engine is a heat engine in which fuel is burned outside the engine to produce mechanical energy. A steam engine is an example of an external combustion engine. Fuel is burned in a boiler to heat water and produce steam. The steam is then channeled into an engine to force pistons to turn a crankshaft or spin a turbine.
+                </div>
+
+                <h3>1.7 Reciprocating Engine General Principles</h3>
+                <p>All heat engines convert heat energy into mechanical energy by taking in a specific volume of air and heating it through the combustion of a fuel. The heated air expands, creating a force that is converted into mechanical energy to drive a propeller or other device. The most common type of heat engine is the reciprocating engine. Reciprocating engines derive their name from the back-and-forth, or reciprocating movement of their pistons. It is this reciprocating motion that produces the mechanical energy needed to accomplish work.</p>
+
+                <h3>1.8 Example Engine: Avco Lycoming O-235</h3>
+                <p>The Lycoming O-235 is a family of four-cylinder, air-cooled, horizontally opposed piston aircraft engines that produce 100 to 135 hp (75 to 101 kW). This represents a type of reciprocating engine commonly used in light aircraft applications.</p>
+            </section>
+
+            <!-- PART 2 -->
+            <section class="content-section">
+                <h2>PART 2: ENGINE DESIGN AND CLASSIFICATION</h2>
+
+                <h3>2.1 Introduction: Classification Methods</h3>
+                <p>Many types of reciprocating engines have been designed for aircraft since the Wright Brothers first used a four-cylinder in-line engine to make aviation history. The two most common means of classifying reciprocating engines are by cylinder arrangement with respect to the crankshaft and the method of cooling.</p>
+
+                <h4>Two Primary Classification Methods</h4>
+                <ol>
+                    <li><strong>Cylinder Arrangement:</strong> Radial, In-line, V-type, or Opposed</li>
+                    <li><strong>Method of Cooling:</strong> Liquid-cooled or Air-cooled</li>
+                </ol>
+
+                <h3>2.2 Radial Engines</h3>
+                <div class="definition">
+                    <strong>Definition:</strong> A radial engine consists of a row, or rows of cylinders arranged radially about a central crankcase. The two basic types of radial engines include the rotary-type radial engine and the static-type radial engine.
+                </div>
+
+                <h4>2.2.1 Rotary-Type Radial Engine</h4>
+                <p>The cylinders of a rotary-type radial engine are mounted radially around a small crankcase and rotate with the propeller, while the crankshaft remains stationary. The biggest disadvantage rotary-type radial engines possessed was that the torque effect produced by the large rotating mass of the propeller and cylinders made aircraft somewhat difficult to control. This difficulty, coupled with carburetion, lubrication, and exhaust system problems, limited development of the rotary-type radial engine.</p>
+
+                <h4>2.2.2 Static-Type Radial Engine</h4>
+                <p>Static-type radial engines differ from rotary-type radial engines in that the crankcase is bolted to the airframe and remains stationary. This dictates that the crankshaft rotate to turn the propeller. Static-type radial engines have as few as three cylinders and as many as 28, but it was the higher horsepower applications that proved most useful.</p>
+
+                <h4>2.2.3 Single-Row Radial Engine</h4>
+                <p>To increase their operational flexibility, static radial engines have been designed with a varying number of cylinder rows. One of the most common is the single-row radial engine which has an odd number of cylinders attached radially to a crankcase. A typical configuration consists of five to nine cylinders evenly spaced on the same circular plane with all pistons connected to a single crankshaft.</p>
+
+                <h4>2.2.4 Multiple-Row Radial Engine</h4>
+                <p>To further increase a radial engine's power while maintaining a reasonable engine frontal area, multiple-row radial engines were developed. One of the most common multiple-row radial engines consisted of two single row engines in line with each other connected to a single crankshaft. This type of engine is sometimes referred to as a double-row radial engine and typically has a total of 14 or 18 cylinders. To help cool a multiple-row radial engine, the rear rows of cylinders are staggered so they are behind the spaces between the front cylinders.</p>
+
+                <h3>2.3 In-Line Engines</h3>
+                <div class="definition">
+                    <strong>Definition:</strong> An in-line engine generally has an even number of cylinders that are aligned in a single row parallel with the crankshaft.
+                </div>
+
+                <h4>Design Variations</h4>
+                <p>An in-line engine can be either liquid-cooled or air-cooled and the pistons can be located either upright above the crankshaft or inverted below the crankshaft. An in-line engine has a comparatively small frontal area and, therefore, allows for better streamlining.</p>
+
+                <h4>Disadvantages</h4>
+                <p>In-line engines have relatively low power-to-weight ratios. In addition, the rearmost cylinders of an air-cooled in-line engine receive relatively little cooling air, so in-line engines were typically limited to only four or six cylinders.</p>
+
+                <h3>2.4 V-Type Engines</h3>
+                <div class="definition">
+                    <strong>Definition:</strong> The cylinders of a V-type engine are arranged around a single crankshaft in two in-line banks that are 45, 60, or 90 degrees apart.
+                </div>
+
+                <h4>Characteristics</h4>
+                <p>Since V-type engines had two rows of cylinders, they were typically capable of producing more horsepower than an in-line engine. Furthermore, since only one crankcase and one crankshaft were used, most V-type engines had a reasonable power-to-weight ratio while retaining a small frontal area. Most V-type engines had 8 or 12 cylinders and were either liquid-cooled or air cooled.</p>
+
+                <h3>2.5 Opposed-Type Engines</h3>
+                <div class="definition">
+                    <strong>Definition:</strong> Opposed-type engines always have an even number of cylinders, and a cylinder on one side of the crankcase opposes a cylinder on the other side.
+                </div>
+
+                <h4>Advantages and Current Status</h4>
+                <p>Today, opposed-type engines are the most popular reciprocating engines used on light aircraft. While some opposed engines are liquid-cooled, the majority are air cooled. Opposed engines are typically mounted in a horizontal position when installed on fixed-wing aircraft, but can be mounted vertically to power helicopters.</p>
+
+                <h4>Key Advantages</h4>
+                <p>Opposed-type engines have high power-to-weight ratios because they have a comparatively small, lightweight crankcase. In addition, an opposed engine's compact cylinder arrangement reduces the engine's frontal area and allows a streamlined installation that minimizes aerodynamic drag. Furthermore, opposed engines typically vibrate less than other engines because an opposed engine's power impulses tend to cancel each other.</p>
+
+                <h3>2.6 Engine Identification Codes</h3>
+                <p>Aircraft engines use standardized letter codes in model designations to identify key engine characteristics.</p>
+
+                <table>
+                    <tr>
+                        <th>Code</th>
+                        <th>Meaning</th>
+                    </tr>
+                    <tr>
+                        <td>O</td>
+                        <td>Horizontally Opposed</td>
+                    </tr>
+                    <tr>
+                        <td>R</td>
+                        <td>Radial Engine</td>
+                    </tr>
+                    <tr>
+                        <td>I</td>
+                        <td>In-line Engine</td>
+                    </tr>
+                    <tr>
+                        <td>V</td>
+                        <td>V-type Engine</td>
+                    </tr>
+                    <tr>
+                        <td>G</td>
+                        <td>Geared nose section (Propeller Reduction Gearing)</td>
+                    </tr>
+                    <tr>
+                        <td>L</td>
+                        <td>Left-hand rotation (For multi-engine installation)</td>
+                    </tr>
+                    <tr>
+                        <td>H</td>
+                        <td>Horizontal Mounting</td>
+                    </tr>
+                    <tr>
+                        <td>V</td>
+                        <td>Vertical Mounting</td>
+                    </tr>
+                    <tr>
+                        <td>T</td>
+                        <td>Turbocharged Engine</td>
+                    </tr>
+                    <tr>
+                        <td>I</td>
+                        <td>Fuel Injected Engine</td>
+                    </tr>
+                    <tr>
+                        <td>S</td>
+                        <td>Supercharged Engine</td>
+                    </tr>
+                    <tr>
+                        <td>A</td>
+                        <td>Aerobatics (approved for aerobatic flight)</td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- PART 3 -->
+            <section class="content-section">
+                <h2>PART 3: CRANKCASE AND BEARINGS</h2>
+
+                <h3>3.1 Engine Components Overview</h3>
+                <div class="definition">
+                    <strong>Definition:</strong> The basic parts of a reciprocating engine include the crankcase, cylinders, pistons, connecting rods, valves, valve-operating mechanism, and crankshaft.
+                </div>
+
+                <h4>Component Locations</h4>
+                <p>The valves, pistons, and spark plugs are located in the cylinder while the valve operating mechanism, crankshaft, and connecting rods are located in the crankcase.</p>
+
+                <h3>3.2 The Crankcase: Engine Foundation</h3>
+                <div class="definition">
+                    <strong>Definition:</strong> The crankcase is the foundation of a reciprocating engine. It contains the engine's internal parts and provides a mounting surface for the engine cylinders and external accessories. In addition, the crankcase provides a tight enclosure for the lubricating oil as well as a means of attaching a complete engine to an airframe.
+                </div>
+
+                <h4>Critical Functions</h4>
+                <ol>
+                    <li>Housing of internal parts</li>
+                    <li>Support surface for engine cylinders</li>
+                    <li>Support surface for external accessories</li>
+                    <li>Containment of lubricating oil</li>
+                    <li>Attachment point for complete engine to airframe</li>
+                </ol>
+
+                <h4>Structural Requirements</h4>
+                <p>Crankcases must be extremely rigid and strong. Due to the internal combustion forces exerted on the cylinders and the unbalanced centrifugal and inertial forces inflicted by a propeller, a crankcase is constantly subjected to bending moments which change continuously in direction and magnitude. Therefore, to remain functional, a crankcase must be capable of absorbing these forces and still maintain its integrity. To provide the strength and rigidity required while maintaining a relatively light weight, most aircraft crankcases are made of cast aluminum alloys.</p>
+
+                <h3>3.3 Opposed Engine Crankcase Design</h3>
+                <h4>Basic Construction</h4>
+                <p>A typical horizontally opposed engine crankcase consists of two halves of cast aluminum alloy that are manufactured either with sand castings or by using permanent molds. Most opposed crankcases are approximately cylindrical, with smooth areas machined to serve as cylinder pads. A cylinder pad is simply a surface where a cylinder is mounted to a crankcase.</p>
+
+                <h4>Internal Structural Elements</h4>
+                <p>To allow a crankcase to support a crankshaft, a series of transverse webs are cast directly into a crankcase parallel to the case's longitudinal axis. These webs form an integral part of the structure and, in addition to housing the bearings that support the crankshaft, the webs add strength to the crankcase. In addition to the transverse webs that support the main bearings, a set of camshaft bosses are typically cast into a crankcase. These bosses support the camshaft which is part of the valve operating mechanism.</p>
+
+                <h4>Oil System Integration</h4>
+                <p>The crankcase is also an integral part of the lubrication system. Oil passages are drilled throughout the case halves to allow lubricating oil to be delivered to the moving parts housed within the crankcase. In addition, oil galleries are machined into the case halves to scavenge, or collect, oil and return it to the main oil tank or sump. Since the oil supply in most modern horizontally opposed engines is carried inside the crankcase, provisions are made to seal the case to prevent leakage. To ensure that the seal does not interfere with the tight fit for the bearings, most crankcase halves are sealed with a very thin coating of a non-hardening gasket compound.</p>
+
+                <h3>3.4 Radial Engine Crankcase Design</h3>
+                <p>Unlike opposed engine crankcases, radial engine crankcases are divided into distinct sections. The number of sections can be as few as three or as many as seven depending on the size and type of engine. In general, a typical radial engine crankcase separates into four main sections: the nose section, the power section, the supercharger section, and the accessory section.</p>
+
+                <h4>3.4.1 Nose Section</h4>
+                <p>The nose section is mounted at the front of a radial engine crankcase and bolts directly to the power section. A typical nose section is made of an aluminum alloy that is cast as one piece with a domed or convex shape. The nose section usually houses and supports a propeller governor drive shaft, the propeller shaft, a cam ring, and a propeller reduction gear assembly if required.</p>
+
+                <h4>3.4.2 Power Section</h4>
+                <p>The second portion of a crankcase is referred to as the power section. It represents the section of the crankcase where the reciprocating motion of the pistons is converted to the rotary motion of the crankshaft. Like an opposed engine crankcase, the power section absorbs intense stress from the crankshaft assembly and the cylinders. A radial engine power section contains machined bosses that rigidly support the crankshaft bearings and the crankshaft. Cylinders are attached around the perimeter of the power section to machined cylinder pads.</p>
+
+                <h4>3.4.3 Supercharger Section</h4>
+                <p>The diffuser or supercharger section is located directly behind the power section and is generally made of cast aluminum alloy or magnesium. As its name implies, this section houses the supercharger and its related components. A supercharger is an engine accessory that is used to compress air and distribute it to the engine's cylinders.</p>
+
+                <h4>3.4.4 Accessory Section</h4>
+                <p>The accessory section is usually cast of either an aluminum alloy or magnesium. On some engines, it is cast in one piece and then machined to provide a means for mounting accessories such as magnetos, carburetors, pumps, starters, and generators. However, on other engines, the accessory section consists of an aluminum alloy casting and a separate cast magnesium cover plate on which the accessories are mounted.</p>
+
+                <h3>3.5 Engine Mounting Points</h3>
+                <p>For opposed engines, mounting points, sometimes called mounting lugs, are typically cast as part of the crankcase. On all engines, the mounting arrangement supports the entire powerplant including the propeller and, therefore, must be designed to withstand various engine, centrifugal, and g-loading conditions.</p>
+
+                <h3>3.6 Bearings: Overview and Function</h3>
+                <div class="definition">
+                    <strong>Definition:</strong> A bearing is any surface which supports and reduces friction between two moving parts.
+                </div>
+
+                <h4>Bearing Functions</h4>
+                <p>Typical areas where bearings are used in an aircraft engine include the main journals, crankpins, connecting rod ends, and accessory drive shafts. A good bearing must be composed of material that is strong enough to withstand the pressure imposed on it, while allowing rotation or movement between two parts with a minimum of friction and wear.</p>
+
+                <h3>3.7 Plain Bearings</h3>
+                <div class="definition">
+                    <strong>Definition:</strong> Plain bearings are generally used for crankshaft main bearings, cam ring and camshaft bearings, connecting rod end bearings, and accessory drive shaft bearings.
+                </div>
+
+                <h4>Characteristics</h4>
+                <p>These bearings are typically subject to radial loads only. Plain bearings are usually made of nonferrous metals such as silver, bronze, babbit, tin, or lead.</p>
+
+                <h3>3.8 Ball Bearings</h3>
+                <div class="definition">
+                    <strong>Definition:</strong> A ball bearing assembly consists of grooved inner and outer races, one or more sets of polished steel balls, and a bearing retainer.
+                </div>
+
+                <h4>Construction and Function</h4>
+                <p>The balls of a ball bearing are held in place and kept evenly spaced by the bearing retainer, while the inner and outer bearing races provide a smooth surface for the balls to roll over. Since the balls of a ball bearing offer such a small contact area, ball bearings have the least amount of rolling friction. Because of their construction, ball bearings are well suited to withstand thrust loads and are, therefore, used as thrust bearings in large radial and gas turbine engines.</p>
+
+                <h3>3.9 Roller Bearings</h3>
+                <div class="definition">
+                    <strong>Definition:</strong> Roller bearings are similar in construction to ball bearings except that polished steel rollers are used instead of balls.
+                </div>
+
+                <h4>Types of Roller Bearings</h4>
+                <p>The rollers provide a greater contact area and a corresponding increase in rolling friction over that of a ball bearing. Straight roller bearings are suitable when the bearing is subjected to radial loads only. Tapered roller bearings, on the other hand, have cone-shaped inner and outer races that allow the bearing to withstand both radial and thrust loads.</p>
+            </section>
+
+            <div class="page-break"></div>
+
+        </div>
+
+        <!-- QUIZ TAB -->
+        <div id="quiz" class="tab-content">
+            <h2>Assessment Quiz: 50 Questions</h2>
+            
+            <div class="score-tracker">
+                <div class="score-item">Correct Answers: <span id="correct">0</span></div>
+                <div class="score-item">Incorrect Answers: <span id="incorrect">0</span></div>
+                <div class="score-item">Total Answered: <span id="total">0</span> out of 50</div>
+                <div class="score-item">Accuracy: <span id="percentage">0</span>%</div>
+                <button class="reset-btn" onclick="resetQuiz()">Reset Quiz</button>
+            </div>
+
+            <div id="quizContainer"></div>
+
+        </div>
+
+        <footer>
+            <p>Powerplant 1 Comprehensive Academic Reviewer and Assessment</p>
+            <p>Complete coverage of all course material with integrated interactive assessment</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "What is the primary function of an aircraft engine?",
+                options: [
+                    "To convert chemical energy of fuel into mechanical energy",
+                    "To convert mechanical energy into electrical energy",
+                    "To reduce fuel consumption",
+                    "To generate heat for the cabin"
+                ],
+                correct: 0,
+                explanation: "An aircraft engine converts the chemical energy of fuel into heat energy, which causes gas pressure to increase and expand, pushing the piston downward to create mechanical energy."
+            },
+            {
+                question: "In what year did Etienne Lenoir build the first truly practical piston engine?",
+                options: [
+                    "1791",
+                    "1860",
+                    "1876",
+                    "1483"
+                ],
+                correct: 1,
+                explanation: "Etienne Lenoir of France built the first truly practical piston engine in 1860, which employed a battery ignition system and used natural gas as fuel."
+            },
+            {
+                question: "Which engineer developed the four-stroke, five-event cycle that is used by most modern reciprocating aircraft engines?",
+                options: [
+                    "Leonardo da Vinci",
+                    "John Barber",
+                    "Etienne Lenoir",
+                    "Dr. August Otto"
+                ],
+                correct: 3,
+                explanation: "Dr. August Otto developed the four-stroke, five-event cycle in 1876, which became the operating cycle used by most modern reciprocating aircraft engines."
+            },
+            {
+                question: "What percentage of air is composed of nitrogen?",
+                options: [
+                    "21%",
+                    "50%",
+                    "78%",
+                    "98%"
+                ],
+                correct: 2,
+                explanation: "Air is approximately 78 percent nitrogen. The expansion of nitrogen and other non-combustible gases produces the power that drives the pistons."
+            },
+            {
+                question: "What is the main difference between internal and external combustion engines?",
+                options: [
+                    "Size of the engine",
+                    "Location where fuel is burned",
+                    "Type of fuel used",
+                    "Number of cylinders"
+                ],
+                correct: 1,
+                explanation: "In internal combustion engines, fuel is burned inside the combustion chamber, while in external combustion engines, fuel is burned outside the engine."
+            },
+            {
+                question: "Which of the following is an example of an external combustion engine?",
+                options: [
+                    "Reciprocating engine",
+                    "Gas turbine engine",
+                    "Steam engine",
+                    "Diesel engine"
+                ],
+                correct: 2,
+                explanation: "A steam engine is an example of an external combustion engine where fuel is burned in a boiler to heat water and produce steam."
+            },
+            {
+                question: "What is the primary purpose of a fuel metering device such as a carburetor?",
+                options: [
+                    "To ignite the fuel",
+                    "To measure liquid fuel and convert it into fuel vapor",
+                    "To cool the engine",
+                    "To store excess fuel"
+                ],
+                correct: 1,
+                explanation: "A fuel metering device such as a carburetor measures liquid fuel and converts it into fuel vapor for mixing with air."
+            },
+            {
+                question: "Which of the following classification methods is NOT used to classify reciprocating engines?",
+                options: [
+                    "Cylinder arrangement",
+                    "Method of cooling",
+                    "Fuel type",
+                    "Propeller type"
+                ],
+                correct: 2,
+                explanation: "Reciprocating engines are primarily classified by cylinder arrangement with respect to the crankshaft and the method of cooling, not by fuel type or propeller type."
+            },
+            {
+                question: "What is the defining characteristic of a radial engine?",
+                options: [
+                    "Cylinders are arranged in a single row",
+                    "Cylinders are arranged radially about a central crankcase",
+                    "Cylinders are arranged in a V-configuration",
+                    "Cylinders are arranged horizontally"
+                ],
+                correct: 1,
+                explanation: "A radial engine consists of a row or rows of cylinders arranged radially about a central crankcase."
+            },
+            {
+                question: "What was the major disadvantage of rotary-type radial engines?",
+                options: [
+                    "Low power output",
+                    "Heavy weight",
+                    "Torque effect from the large rotating mass made aircraft difficult to control",
+                    "Inability to cool the engine"
+                ],
+                correct: 2,
+                explanation: "The biggest disadvantage of rotary-type radial engines was the torque effect produced by the large rotating mass of the propeller and cylinders, which made aircraft difficult to control."
+            },
+            {
+                question: "How many cylinders does a single-row radial engine typically have?",
+                options: [
+                    "2 to 4 cylinders",
+                    "5 to 9 cylinders (odd number)",
+                    "10 to 15 cylinders",
+                    "20 to 28 cylinders"
+                ],
+                correct: 1,
+                explanation: "A typical single-row radial engine configuration consists of five to nine cylinders evenly spaced on the same circular plane with all pistons connected to a single crankshaft."
+            },
+            {
+                question: "How many cylinders does a double-row radial engine typically have?",
+                options: [
+                    "8 to 10 cylinders",
+                    "14 to 18 cylinders",
+                    "20 to 25 cylinders",
+                    "26 to 28 cylinders"
+                ],
+                correct: 1,
+                explanation: "A double-row radial engine consists of two single-row engines in line with each other and typically has a total of 14 or 18 cylinders."
+            },
+            {
+                question: "What is a major advantage of in-line engines?",
+                options: [
+                    "High power-to-weight ratio",
+                    "Comparatively small frontal area allowing better streamlining",
+                    "Easy cooling of all cylinders",
+                    "High power output"
+                ],
+                correct: 1,
+                explanation: "An in-line engine has a comparatively small frontal area and allows for better streamlining due to its single-row cylinder arrangement."
+            },
+            {
+                question: "What limiting factor affected the design of air-cooled in-line engines?",
+                options: [
+                    "Fuel availability",
+                    "Weight constraints",
+                    "The rearmost cylinders receive relatively little cooling air",
+                    "Propeller compatibility"
+                ],
+                correct: 2,
+                explanation: "The rearmost cylinders of an air-cooled in-line engine receive relatively little cooling air, so in-line engines were typically limited to only four or six cylinders."
+            },
+            {
+                question: "What angles are typical for the V-type engine configuration?",
+                options: [
+                    "30, 45, 60 degrees",
+                    "45, 60, 90 degrees",
+                    "60, 75, 90 degrees",
+                    "90, 120, 180 degrees"
+                ],
+                correct: 1,
+                explanation: "The cylinders of a V-type engine are arranged in two in-line banks that are 45, 60, or 90 degrees apart."
+            },
+            {
+                question: "How many cylinders do most V-type engines have?",
+                options: [
+                    "4 or 6 cylinders",
+                    "6 or 8 cylinders",
+                    "8 or 12 cylinders",
+                    "12 or 16 cylinders"
+                ],
+                correct: 2,
+                explanation: "Most V-type engines had 8 or 12 cylinders and were either liquid-cooled or air cooled."
+            },
+            {
+                question: "Which engine type is the most popular reciprocating engine used on light aircraft today?",
+                options: [
+                    "Radial engine",
+                    "In-line engine",
+                    "V-type engine",
+                    "Opposed-type engine"
+                ],
+                correct: 3,
+                explanation: "Today, opposed-type engines are the most popular reciprocating engines used on light aircraft."
+            },
+            {
+                question: "What is a key advantage of opposed-type engines?",
+                options: [
+                    "Large frontal area",
+                    "High vibration levels",
+                    "Power impulses tend to cancel each other, reducing vibration",
+                    "High weight"
+                ],
+                correct: 2,
+                explanation: "Opposed engines typically vibrate less than other engines because an opposed engine's power impulses tend to cancel each other."
+            },
+            {
+                question: "In engine identification codes, what does the letter 'O' represent?",
+                options: [
+                    "Over-boosted",
+                    "Horizontally Opposed",
+                    "Oxygen-injected",
+                    "Optional turbocharged"
+                ],
+                correct: 1,
+                explanation: "In engine identification codes, the letter 'O' represents a Horizontally Opposed engine configuration."
+            },
+            {
+                question: "In engine identification codes, what does the letter 'L' represent?",
+                options: [
+                    "Liquid-cooled",
+                    "Large displacement",
+                    "Left-hand rotation (for multi-engine installation)",
+                    "Low-pressure system"
+                ],
+                correct: 2,
+                explanation: "The letter 'L' in engine identification codes represents Left-hand rotation, used for multi-engine installations."
+            },
+            {
+                question: "In engine identification codes, what does the letter 'S' represent?",
+                options: [
+                    "Single-cylinder",
+                    "Small displacement",
+                    "Supercharged Engine",
+                    "Standard configuration"
+                ],
+                correct: 2,
+                explanation: "The letter 'S' in engine identification codes represents a Supercharged Engine."
+            },
+            {
+                question: "What is the primary function of the crankcase?",
+                options: [
+                    "To generate electrical power",
+                    "To cool the engine",
+                    "To serve as the foundation of a reciprocating engine",
+                    "To measure fuel consumption"
+                ],
+                correct: 2,
+                explanation: "The crankcase is the foundation of a reciprocating engine. It contains the engine's internal parts and provides a mounting surface for cylinders and accessories."
+            },
+            {
+                question: "What material is most commonly used for aircraft engine crankcases?",
+                options: [
+                    "Cast steel",
+                    "Cast iron",
+                    "Cast aluminum alloys",
+                    "Titanium alloys"
+                ],
+                correct: 2,
+                explanation: "To provide strength and rigidity while maintaining relatively light weight, most aircraft crankcases are made of cast aluminum alloys."
+            },
+            {
+                question: "What are transverse webs in a crankcase?",
+                options: [
+                    "External cooling fins",
+                    "Series of internal supports parallel to the case's longitudinal axis that house bearings and add strength",
+                    "Oil delivery channels",
+                    "Cylinder mounting pads"
+                ],
+                correct: 1,
+                explanation: "A series of transverse webs are cast directly into a crankcase parallel to the case's longitudinal axis. These webs form an integral part of the structure and house the bearings that support the crankshaft."
+            },
+            {
+                question: "What is a cylinder pad?",
+                options: [
+                    "A rubber gasket between cylinders",
+                    "A surface where a cylinder is mounted to a crankcase",
+                    "A heat shield for cylinder protection",
+                    "A cooling fin on the cylinder"
+                ],
+                correct: 1,
+                explanation: "A cylinder pad is simply a surface where a cylinder is mounted to a crankcase. These are machined smooth areas on the crankcase."
+            },
+            {
+                question: "What is the purpose of camshaft bosses in a crankcase?",
+                options: [
+                    "To direct oil flow",
+                    "To support the camshaft which is part of the valve operating mechanism",
+                    "To provide engine mounting points",
+                    "To reduce engine weight"
+                ],
+                correct: 1,
+                explanation: "A set of camshaft bosses are typically cast into a crankcase to support the camshaft which is part of the valve operating mechanism."
+            },
+            {
+                question: "What are oil passages in a crankcase?",
+                options: [
+                    "External oil cooling lines",
+                    "Drilled channels throughout the case halves to deliver lubricating oil to moving parts",
+                    "Oil storage containers",
+                    "Measurement gauges for oil level"
+                ],
+                correct: 1,
+                explanation: "Oil passages are drilled throughout the case halves to allow lubricating oil to be delivered to the moving parts housed within the crankcase."
+            },
+            {
+                question: "What is the function of oil galleries in a crankcase?",
+                options: [
+                    "To store excess oil",
+                    "To cool the engine",
+                    "To collect and return oil to the main oil tank or sump (scavenging)",
+                    "To measure oil pressure"
+                ],
+                correct: 2,
+                explanation: "Oil galleries are machined into the case halves to scavenge, or collect, oil and return it to the main oil tank or sump."
+            },
+            {
+                question: "What type of gasket compound is typically used to seal radial engine crankcase halves?",
+                options: [
+                    "Hardening epoxy compound",
+                    "Rubber gasket material",
+                    "Very thin coating of non-hardening gasket compound",
+                    "Silicone sealant"
+                ],
+                correct: 2,
+                explanation: "Most crankcase halves are sealed with a very thin coating of a non-hardening gasket compound to ensure the seal does not interfere with the tight fit for the bearings."
+            },
+            {
+                question: "How many main sections does a typical radial engine crankcase have?",
+                options: [
+                    "Two sections",
+                    "Three sections",
+                    "Four main sections (nose, power, supercharger, accessory)",
+                    "Five sections"
+                ],
+                correct: 2,
+                explanation: "A typical radial engine crankcase separates into four main sections: the nose section, the power section, the supercharger section, and the accessory section."
+            },
+            {
+                question: "What is housed in the nose section of a radial engine crankcase?",
+                options: [
+                    "The main combustion chamber",
+                    "Propeller governor drive shaft, propeller shaft, cam ring, and propeller reduction gear assembly",
+                    "The oil sump and filter",
+                    "The supercharger and turbocharger"
+                ],
+                correct: 1,
+                explanation: "The nose section usually houses and supports a propeller governor drive shaft, the propeller shaft, a cam ring, and a propeller reduction gear assembly if required."
+            },
+            {
+                question: "What is the primary function of the power section in a radial engine crankcase?",
+                options: [
+                    "To house the accessory drives",
+                    "To convert the reciprocating motion of pistons to rotary motion of the crankshaft",
+                    "To cool the supercharger",
+                    "To mount the engine to the airframe"
+                ],
+                correct: 1,
+                explanation: "The power section represents the section of the crankcase where the reciprocating motion of the pistons is converted to the rotary motion of the crankshaft."
+            },
+            {
+                question: "What does a supercharger do in an aircraft engine?",
+                options: [
+                    "Cools the engine oil",
+                    "Reduces engine vibration",
+                    "Compresses air and distributes it to the engine's cylinders",
+                    "Measures fuel consumption"
+                ],
+                correct: 2,
+                explanation: "A supercharger is an engine accessory that is used to compress air and distribute it to the engine's cylinders to increase air density and power output."
+            },
+            {
+                question: "What material is used for the supercharger section of radial engines?",
+                options: [
+                    "Stainless steel",
+                    "Cast aluminum alloy or magnesium",
+                    "Titanium alloy",
+                    "Cast iron"
+                ],
+                correct: 1,
+                explanation: "The diffuser or supercharger section is generally made of cast aluminum alloy or magnesium."
+            },
+            {
+                question: "What accessories are typically mounted on the accessory section of a radial engine crankcase?",
+                options: [
+                    "Propeller blades",
+                    "Fuel tanks",
+                    "Magnetos, carburetors, pumps, starters, and generators",
+                    "Landing gear components"
+                ],
+                correct: 2,
+                explanation: "The accessory section provides a means for mounting accessories such as magnetos, carburetors, pumps, starters, and generators."
+            },
+            {
+                question: "What is a bearing?",
+                options: [
+                    "A rotating propeller component",
+                    "Any surface which supports and reduces friction between two moving parts",
+                    "A combustion chamber component",
+                    "An oil filtration device"
+                ],
+                correct: 1,
+                explanation: "A bearing is any surface which supports and reduces friction between two moving parts."
+            },
+            {
+                question: "In what locations are bearings typically used in an aircraft engine?",
+                options: [
+                    "Only in the cylinders",
+                    "Main journals, crankpins, connecting rod ends, and accessory drive shafts",
+                    "Only on the propeller",
+                    "Only in the fuel system"
+                ],
+                correct: 1,
+                explanation: "Typical areas where bearings are used in an aircraft engine include the main journals, crankpins, connecting rod ends, and accessory drive shafts."
+            },
+            {
+                question: "What types of loads do plain bearings typically experience?",
+                options: [
+                    "Thrust loads only",
+                    "Radial loads only",
+                    "Vibration loads only",
+                    "Rotational loads only"
+                ],
+                correct: 1,
+                explanation: "Plain bearings are typically subject to radial loads only, which are loads perpendicular to the shaft axis."
+            },
+            {
+                question: "What materials are commonly used in plain bearings?",
+                options: [
+                    "Steel and aluminum",
+                    "Plastic and composite materials",
+                    "Nonferrous metals such as silver, bronze, babbit, tin, or lead",
+                    "Titanium and nickel"
+                ],
+                correct: 2,
+                explanation: "Plain bearings are usually made of nonferrous metals such as silver, bronze, babbit, tin, or lead."
+            },
+            {
+                question: "What is the main advantage of ball bearings?",
+                options: [
+                    "Heavy load capacity",
+                    "Ability to handle thrust loads effectively",
+                    "Least amount of rolling friction due to small contact area",
+                    "Low cost"
+                ],
+                correct: 2,
+                explanation: "Since the balls of a ball bearing offer such a small contact area, ball bearings have the least amount of rolling friction."
+            },
+            {
+                question: "What components comprise a ball bearing assembly?",
+                options: [
+                    "Only spherical balls",
+                    "Grooved inner and outer races, polished steel balls, and a bearing retainer",
+                    "Only the bearing races",
+                    "A single solid ring"
+                ],
+                correct: 1,
+                explanation: "A ball bearing assembly consists of grooved inner and outer races, one or more sets of polished steel balls, and a bearing retainer."
+            },
+            {
+                question: "What is the purpose of a bearing retainer in a ball bearing?",
+                options: [
+                    "To prevent oil leakage",
+                    "To cool the bearing",
+                    "To hold the balls in place and keep them evenly spaced",
+                    "To increase bearing speed"
+                ],
+                correct: 2,
+                explanation: "The balls of a ball bearing are held in place and kept evenly spaced by the bearing retainer."
+            },
+            {
+                question: "What type of load are ball bearings well-suited to withstand?",
+                options: [
+                    "Radial loads only",
+                    "Vibration loads",
+                    "Thrust loads",
+                    "Lateral loads"
+                ],
+                correct: 2,
+                explanation: "Because of their construction, ball bearings are well suited to withstand thrust loads and are used as thrust bearings in large radial and gas turbine engines."
+            },
+            {
+                question: "What is the key difference between ball bearings and roller bearings?",
+                options: [
+                    "Color of the components",
+                    "Ball bearings use spheres; roller bearings use cylindrical rollers",
+                    "Speed of operation",
+                    "Weight capacity"
+                ],
+                correct: 1,
+                explanation: "Roller bearings are similar in construction to ball bearings except that polished steel rollers are used instead of balls."
+            },
+            {
+                question: "What is an advantage of roller bearings compared to ball bearings?",
+                options: [
+                    "Lower friction",
+                    "Greater contact area allowing handling of heavier radial loads",
+                    "Better for thrust loads",
+                    "Smaller size"
+                ],
+                correct: 1,
+                explanation: "The rollers provide a greater contact area and allow handling of heavier radial loads, though with a corresponding increase in rolling friction."
+            },
+            {
+                question: "What type of loads can straight roller bearings handle?",
+                options: [
+                    "Both radial and thrust loads",
+                    "Radial loads only",
+                    "Thrust loads only",
+                    "Vibration loads only"
+                ],
+                correct: 1,
+                explanation: "Straight roller bearings are suitable when the bearing is subjected to radial loads only."
+            },
+            {
+                question: "What is the defining feature of a tapered roller bearing?",
+                options: [
+                    "Spherical shape",
+                    "Cone-shaped inner and outer races with tapered rollers",
+                    "Straight parallel races",
+                    "Flexible outer ring"
+                ],
+                correct: 1,
+                explanation: "Tapered roller bearings have cone-shaped inner and outer races that allow the bearing to withstand both radial and thrust loads."
+            },
+            {
+                question: "What types of loads can tapered roller bearings handle?",
+                options: [
+                    "Radial loads only",
+                    "Thrust loads only",
+                    "Both radial and thrust loads",
+                    "Vibration loads only"
+                ],
+                correct: 2,
+                explanation: "Tapered roller bearings can withstand both radial and thrust loads, making them versatile for applications where multiple force directions occur simultaneously."
+            },
+            {
+                question: "What percentage of nitrogen in air is responsible for engine power generation?",
+                options: [
+                    "21%",
+                    "50%",
+                    "78%",
+                    "98%"
+                ],
+                correct: 2,
+                explanation: "Air is approximately 78% nitrogen. When fuel combusts, the non-combustible gases like nitrogen expand and create the pressure that drives the pistons."
+            },
+            {
+                question: "In the four-stroke cycle, what were the five events developed by Dr. August Otto?",
+                options: [
+                    "Not specified in the course material",
+                    "Intake, compression, combustion, power, exhaust",
+                    "Only three main events",
+                    "Six separate events"
+                ],
+                correct: 0,
+                explanation: "The course material indicates Dr. August Otto developed the four-stroke, five-event cycle but does not specify the individual events in detail."
+            },
+            {
+                question: "Which of the following best describes why opposed engines vibrate less than other engine types?",
+                options: [
+                    "They are smaller in size",
+                    "They use lighter materials",
+                    "Power impulses tend to cancel each other due to opposing piston motion",
+                    "They have fewer cylinders"
+                ],
+                correct: 2,
+                explanation: "Opposed engines typically vibrate less than other engines because an opposed engine's power impulses tend to cancel each other."
+            }
+        ];
+
+        let userAnswers = {};
+        let quizStarted = false;
+
+        function initializeQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = '';
+            
+            quizData.forEach((item, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                
+                let optionsHTML = '<div class="options">';
+                item.options.forEach((option, optIndex) => {
+                    optionsHTML += `
+                        <div class="option">
+                            <input type="radio" id="q${index}opt${optIndex}" name="q${index}" value="${optIndex}">
+                            <label for="q${index}opt${optIndex}">${option}</label>
+                        </div>
+                    `;
+                });
+                optionsHTML += '</div>';
+                
+                questionDiv.innerHTML = `
+                    <div class="question-number">Question ${index + 1} of 50</div>
+                    <div class="question-text">${item.question}</div>
+                    ${optionsHTML}
+                    <button class="submit-btn" onclick="checkAnswer(${index})">Check Answer</button>
+                    <div class="feedback" id="feedback${index}"></div>
+                `;
+                
+                container.appendChild(questionDiv);
+            });
+        }
+
+        function checkAnswer(questionIndex) {
+            const selectedOption = document.querySelector(`input[name="q${questionIndex}"]:checked`);
+            
+            if (!selectedOption) {
+                alert('Please select an answer');
+                return;
+            }
+            
+            const userAnswer = parseInt(selectedOption.value);
+            const correctAnswer = quizData[questionIndex].correct;
+            const feedbackDiv = document.getElementById(`feedback${questionIndex}`);
+            
+            userAnswers[questionIndex] = userAnswer;
+            
+            if (userAnswer === correctAnswer) {
+                feedbackDiv.className = 'feedback correct';
+                feedbackDiv.innerHTML = '<strong>CORRECT</strong> - ' + quizData[questionIndex].explanation;
+            } else {
+                feedbackDiv.className = 'feedback incorrect';
+                feedbackDiv.innerHTML = '<strong>INCORRECT</strong> - Correct answer: ' + quizData[questionIndex].options[correctAnswer] + '<br><strong>Explanation:</strong> ' + quizData[questionIndex].explanation;
+            }
+            
+            updateScore();
+        }
+
+        function updateScore() {
+            let correctCount = 0;
+            let totalAnswered = 0;
+            
+            for (let i = 0; i < quizData.length; i++) {
+                if (userAnswers[i] !== undefined) {
+                    totalAnswered++;
+                    if (userAnswers[i] === quizData[i].correct) {
+                        correctCount++;
+                    }
+                }
+            }
+            
+            let incorrectCount = totalAnswered - correctCount;
+            let percentage = totalAnswered > 0 ? Math.round((correctCount / totalAnswered) * 100) : 0;
+            
+            document.getElementById('correct').textContent = correctCount;
+            document.getElementById('incorrect').textContent = incorrectCount;
+            document.getElementById('total').textContent = totalAnswered;
+            document.getElementById('percentage').textContent = percentage;
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            document.getElementById('correct').textContent = '0';
+            document.getElementById('incorrect').textContent = '0';
+            document.getElementById('total').textContent = '0';
+            document.getElementById('percentage').textContent = '0';
+            
+            for (let i = 0; i < quizData.length; i++) {
+                const radios = document.querySelectorAll(`input[name="q${i}"]`);
+                radios.forEach(radio => radio.checked = false);
+                const feedback = document.getElementById(`feedback${i}`);
+                feedback.className = 'feedback';
+                feedback.innerHTML = '';
+            }
+        }
+
+        function switchTab(evt, tabName) {
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(tab => tab.classList.remove('active'));
+            
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+            
+            if (tabName === 'quiz' && !quizStarted) {
+                initializeQuiz();
+                quizStarted = true;
+            }
+        }
+    </script>
+</body>
+</html>
