@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Powerplant 1: Comprehensive Academic Reviewer and Assessment</title>
     <style>
         * {
@@ -15,14 +15,15 @@
             line-height: 1.6;
             color: #000;
             background-color: #f5f5f5;
-            padding: 20px;
+            padding: 10px;
         }
         .container {
             max-width: 900px;
             margin: 0 auto;
             background-color: #fff;
-            padding: 40px;
+            padding: 30px;
             box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
         }
         header {
             text-align: center;
@@ -36,11 +37,12 @@
             font-weight: bold;
         }
         .subtitle {
-            font-size: 1em;
+            font-size: 1.1em;
             margin-bottom: 5px;
+            font-weight: bold;
         }
         .document-info {
-            font-size: 0.9em;
+            font-size: 0.95em;
             color: #333;
             margin-bottom: 10px;
         }
@@ -48,7 +50,7 @@
             margin-bottom: 40px;
         }
         h2 {
-            font-size: 1.5em;
+            font-size: 1.4em;
             margin-top: 30px;
             margin-bottom: 15px;
             text-decoration: underline;
@@ -67,26 +69,33 @@
             font-weight: bold;
         }
         p {
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             text-align: justify;
         }
         .definition {
             margin: 15px 0;
             padding: 15px;
-            border-left: 3px solid #000;
+            border-left: 4px solid #333;
             background-color: #f9f9f9;
+            border-radius: 0 4px 4px 0;
         }
         ul, ol {
-            margin-left: 30px;
+            margin-left: 25px;
             margin-bottom: 15px;
         }
         li {
-            margin-bottom: 5px;
+            margin-bottom: 8px;
+        }
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 15px 0;
         }
         table {
             width: 100%;
             border-collapse: collapse;
-            margin: 15px 0;
+            min-width: 500px;
         }
         th, td {
             border: 1px solid #000;
@@ -98,36 +107,55 @@
             font-weight: bold;
         }
         .timeline-item {
-            margin-bottom: 10px;
-            padding-left: 20px;
+            margin-bottom: 12px;
+            padding-left: 15px;
+            border-left: 2px solid #ccc;
         }
         .year {
             font-weight: bold;
             display: inline-block;
-            width: 100px;
+            width: 60px;
+            color: #333;
         }
         .tab-buttons {
-            margin-bottom: 20px;
-            text-align: center;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+            gap: 10px;
         }
         .tab-btn {
-            padding: 10px 20px;
-            margin: 5px;
+            padding: 12px 24px;
             background-color: #f0f0f0;
             border: 1px solid #000;
+            border-radius: 4px;
             cursor: pointer;
             font-family: 'Times New Roman', Times, serif;
             font-size: 1em;
+            font-weight: bold;
+            transition: background-color 0.2s, color 0.2s;
+            flex: 1;
+            min-width: 200px;
+            max-width: 300px;
+            text-align: center;
         }
         .tab-btn.active {
             background-color: #333;
             color: #fff;
         }
+        .tab-btn:hover:not(.active) {
+            background-color: #e0e0e0;
+        }
         .tab-content {
             display: none;
+            animation: fadeIn 0.3s;
         }
         .tab-content.active {
             display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
         .quiz-section {
             margin-bottom: 30px;
@@ -136,51 +164,56 @@
             background-color: #fafafa;
         }
         .question {
-            margin-bottom: 15px;
-            padding: 15px;
+            margin-bottom: 20px;
+            padding: 20px;
             background-color: #fff;
-            border-left: 4px solid #333;
+            border-left: 5px solid #333;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
         }
         .question-number {
             font-weight: bold;
-            color: #000;
+            color: #555;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
         .question-text {
-            margin: 10px 0;
+            margin: 10px 0 15px 0;
             font-weight: bold;
+            font-size: 1.1em;
         }
         .options {
-            margin-left: 20px;
-            margin-top: 10px;
+            margin-left: 10px;
         }
         .option {
-            margin: 8px 0;
+            margin: 10px 0;
+            padding: 8px;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+        .option:hover {
+            background-color: #f5f5f5;
         }
         .option input[type="radio"] {
             margin-right: 10px;
             cursor: pointer;
+            transform: scale(1.2);
         }
         .option label {
             cursor: pointer;
-        }
-        .submit-btn {
-            padding: 10px 20px;
-            background-color: #333;
-            color: #fff;
-            border: none;
-            cursor: pointer;
-            font-family: 'Times New Roman', Times, serif;
-            font-size: 1em;
-            margin-top: 10px;
-        }
-        .submit-btn:hover {
-            background-color: #555;
+            display: inline-block;
+            width: calc(100% - 30px);
+            vertical-align: middle;
         }
         .feedback {
-            margin-top: 10px;
-            padding: 10px;
-            border-radius: 3px;
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 4px;
             display: none;
+            font-size: 0.95em;
+            animation: fadeIn 0.3s;
         }
         .feedback.correct {
             background-color: #d4edda;
@@ -196,52 +229,86 @@
         }
         .score-tracker {
             position: sticky;
-            top: 20px;
+            top: 10px;
             padding: 15px;
             background-color: #333;
             color: #fff;
-            border: 1px solid #000;
-            margin-bottom: 20px;
+            border-radius: 6px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
             text-align: center;
+            z-index: 100;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
         }
         .score-item {
-            margin: 5px 0;
             font-weight: bold;
+            font-size: 1em;
         }
         .reset-btn {
-            padding: 10px 20px;
-            background-color: #666;
+            padding: 8px 16px;
+            background-color: #dc3545;
             color: #fff;
             border: none;
+            border-radius: 4px;
             cursor: pointer;
             font-family: 'Times New Roman', Times, serif;
             font-size: 0.9em;
-            margin-top: 10px;
+            font-weight: bold;
+            transition: background-color 0.2s;
         }
         .reset-btn:hover {
-            background-color: #888;
-        }
-        .page-break {
-            page-break-after: always;
-            margin-bottom: 40px;
+            background-color: #c82333;
         }
         footer {
             text-align: center;
-            margin-top: 50px;
+            margin-top: 40px;
             padding-top: 20px;
-            border-top: 1px solid #000;
+            border-top: 1px solid #ddd;
             font-size: 0.9em;
+            color: #666;
         }
-        .content-section {
-            margin-bottom: 30px;
-        }
-        .comparison-table {
-            width: 100%;
-            margin: 15px 0;
-        }
-        .comparison-table td {
-            padding: 10px;
-            border: 1px solid #000;
+
+        /* Responsive Design */
+        @media screen and (max-width: 768px) {
+            body {
+                padding: 0;
+            }
+            .container {
+                padding: 15px;
+                border-radius: 0;
+                box-shadow: none;
+            }
+            h1 {
+                font-size: 1.5em;
+            }
+            .score-tracker {
+                position: relative;
+                top: 0;
+                flex-direction: column;
+                gap: 5px;
+                padding: 10px;
+            }
+            .score-item {
+                font-size: 0.9em;
+            }
+            .reset-btn {
+                margin-top: 5px;
+                width: 100%;
+            }
+            .question {
+                padding: 15px;
+            }
+            .timeline-item {
+                padding-left: 10px;
+            }
+            .year {
+                display: block;
+                margin-bottom: 5px;
+            }
         }
     </style>
 </head>
@@ -251,7 +318,7 @@
             <h1>POWERPLANT 1</h1>
             <p class="subtitle">Comprehensive Academic Reviewer and Assessment Tool</p>
             <p class="document-info">Complete Coverage of Aircraft Engine History, Design, Classification, and Components</p>
-            <p class="document-info">Includes 50 Assessment Questions with Real-Time Feedback and Score Tracking</p>
+            <p class="document-info">Includes Assessment Questions with Real-Time Feedback and Score Tracking</p>
         </header>
 
         <div class="tab-buttons">
@@ -412,60 +479,62 @@
                 <h3>2.6 Engine Identification Codes</h3>
                 <p>Aircraft engines use standardized letter codes in model designations to identify key engine characteristics.</p>
 
-                <table>
-                    <tr>
-                        <th>Code</th>
-                        <th>Meaning</th>
-                    </tr>
-                    <tr>
-                        <td>O</td>
-                        <td>Horizontally Opposed</td>
-                    </tr>
-                    <tr>
-                        <td>R</td>
-                        <td>Radial Engine</td>
-                    </tr>
-                    <tr>
-                        <td>I</td>
-                        <td>In-line Engine</td>
-                    </tr>
-                    <tr>
-                        <td>V</td>
-                        <td>V-type Engine</td>
-                    </tr>
-                    <tr>
-                        <td>G</td>
-                        <td>Geared nose section (Propeller Reduction Gearing)</td>
-                    </tr>
-                    <tr>
-                        <td>L</td>
-                        <td>Left-hand rotation (For multi-engine installation)</td>
-                    </tr>
-                    <tr>
-                        <td>H</td>
-                        <td>Horizontal Mounting</td>
-                    </tr>
-                    <tr>
-                        <td>V</td>
-                        <td>Vertical Mounting</td>
-                    </tr>
-                    <tr>
-                        <td>T</td>
-                        <td>Turbocharged Engine</td>
-                    </tr>
-                    <tr>
-                        <td>I</td>
-                        <td>Fuel Injected Engine</td>
-                    </tr>
-                    <tr>
-                        <td>S</td>
-                        <td>Supercharged Engine</td>
-                    </tr>
-                    <tr>
-                        <td>A</td>
-                        <td>Aerobatics (approved for aerobatic flight)</td>
-                    </tr>
-                </table>
+                <div class="table-responsive">
+                    <table>
+                        <tr>
+                            <th>Code</th>
+                            <th>Meaning</th>
+                        </tr>
+                        <tr>
+                            <td>O</td>
+                            <td>Horizontally Opposed</td>
+                        </tr>
+                        <tr>
+                            <td>R</td>
+                            <td>Radial Engine</td>
+                        </tr>
+                        <tr>
+                            <td>I</td>
+                            <td>In-line Engine</td>
+                        </tr>
+                        <tr>
+                            <td>V</td>
+                            <td>V-type Engine</td>
+                        </tr>
+                        <tr>
+                            <td>G</td>
+                            <td>Geared nose section (Propeller Reduction Gearing)</td>
+                        </tr>
+                        <tr>
+                            <td>L</td>
+                            <td>Left-hand rotation (For multi-engine installation)</td>
+                        </tr>
+                        <tr>
+                            <td>H</td>
+                            <td>Horizontal Mounting</td>
+                        </tr>
+                        <tr>
+                            <td>V</td>
+                            <td>Vertical Mounting</td>
+                        </tr>
+                        <tr>
+                            <td>T</td>
+                            <td>Turbocharged Engine</td>
+                        </tr>
+                        <tr>
+                            <td>I</td>
+                            <td>Fuel Injected Engine</td>
+                        </tr>
+                        <tr>
+                            <td>S</td>
+                            <td>Supercharged Engine</td>
+                        </tr>
+                        <tr>
+                            <td>A</td>
+                            <td>Aerobatics (approved for aerobatic flight)</td>
+                        </tr>
+                    </table>
+                </div>
             </section>
 
             <!-- PART 3 -->
@@ -558,18 +627,16 @@
                 <p>The rollers provide a greater contact area and a corresponding increase in rolling friction over that of a ball bearing. Straight roller bearings are suitable when the bearing is subjected to radial loads only. Tapered roller bearings, on the other hand, have cone-shaped inner and outer races that allow the bearing to withstand both radial and thrust loads.</p>
             </section>
 
-            <div class="page-break"></div>
-
         </div>
 
         <!-- QUIZ TAB -->
         <div id="quiz" class="tab-content">
-            <h2>Assessment Quiz: 50 Questions</h2>
+            <h2>Assessment Quiz</h2>
             
             <div class="score-tracker">
-                <div class="score-item">Correct Answers: <span id="correct">0</span></div>
-                <div class="score-item">Incorrect Answers: <span id="incorrect">0</span></div>
-                <div class="score-item">Total Answered: <span id="total">0</span> out of 50</div>
+                <div class="score-item" style="color:#28a745;">Correct: <span id="correct">0</span></div>
+                <div class="score-item" style="color:#dc3545;">Incorrect: <span id="incorrect">0</span></div>
+                <div class="score-item">Total Answered: <span id="total">0</span></div>
                 <div class="score-item">Accuracy: <span id="percentage">0</span>%</div>
                 <button class="reset-btn" onclick="resetQuiz()">Reset Quiz</button>
             </div>
@@ -1157,26 +1224,28 @@
             const container = document.getElementById('quizContainer');
             container.innerHTML = '';
             
+            // Loop through all questions
             quizData.forEach((item, index) => {
                 const questionDiv = document.createElement('div');
                 questionDiv.className = 'question';
                 
                 let optionsHTML = '<div class="options">';
                 item.options.forEach((option, optIndex) => {
+                    // Added onchange directly to input to trigger auto-check
                     optionsHTML += `
                         <div class="option">
-                            <input type="radio" id="q${index}opt${optIndex}" name="q${index}" value="${optIndex}">
+                            <input type="radio" id="q${index}opt${optIndex}" name="q${index}" value="${optIndex}" onchange="checkAnswer(${index})">
                             <label for="q${index}opt${optIndex}">${option}</label>
                         </div>
                     `;
                 });
                 optionsHTML += '</div>';
                 
+                // Dynamically showing total questions length instead of a hardcoded '50'
                 questionDiv.innerHTML = `
-                    <div class="question-number">Question ${index + 1} of 50</div>
+                    <div class="question-number">Question ${index + 1} of ${quizData.length}</div>
                     <div class="question-text">${item.question}</div>
                     ${optionsHTML}
-                    <button class="submit-btn" onclick="checkAnswer(${index})">Check Answer</button>
                     <div class="feedback" id="feedback${index}"></div>
                 `;
                 
@@ -1187,10 +1256,7 @@
         function checkAnswer(questionIndex) {
             const selectedOption = document.querySelector(`input[name="q${questionIndex}"]:checked`);
             
-            if (!selectedOption) {
-                alert('Please select an answer');
-                return;
-            }
+            if (!selectedOption) return;
             
             const userAnswer = parseInt(selectedOption.value);
             const correctAnswer = quizData[questionIndex].correct;
@@ -1200,10 +1266,10 @@
             
             if (userAnswer === correctAnswer) {
                 feedbackDiv.className = 'feedback correct';
-                feedbackDiv.innerHTML = '<strong>CORRECT</strong> - ' + quizData[questionIndex].explanation;
+                feedbackDiv.innerHTML = '<strong>CORRECT!</strong><br>' + quizData[questionIndex].explanation;
             } else {
                 feedbackDiv.className = 'feedback incorrect';
-                feedbackDiv.innerHTML = '<strong>INCORRECT</strong> - Correct answer: ' + quizData[questionIndex].options[correctAnswer] + '<br><strong>Explanation:</strong> ' + quizData[questionIndex].explanation;
+                feedbackDiv.innerHTML = '<strong>INCORRECT.</strong><br>Correct answer: <em>' + quizData[questionIndex].options[correctAnswer] + '</em><br><br><strong>Explanation:</strong> ' + quizData[questionIndex].explanation;
             }
             
             updateScore();
@@ -1227,23 +1293,28 @@
             
             document.getElementById('correct').textContent = correctCount;
             document.getElementById('incorrect').textContent = incorrectCount;
-            document.getElementById('total').textContent = totalAnswered;
+            document.getElementById('total').textContent = `${totalAnswered} / ${quizData.length}`;
             document.getElementById('percentage').textContent = percentage;
         }
 
         function resetQuiz() {
-            userAnswers = {};
-            document.getElementById('correct').textContent = '0';
-            document.getElementById('incorrect').textContent = '0';
-            document.getElementById('total').textContent = '0';
-            document.getElementById('percentage').textContent = '0';
-            
-            for (let i = 0; i < quizData.length; i++) {
-                const radios = document.querySelectorAll(`input[name="q${i}"]`);
-                radios.forEach(radio => radio.checked = false);
-                const feedback = document.getElementById(`feedback${i}`);
-                feedback.className = 'feedback';
-                feedback.innerHTML = '';
+            if(confirm("Are you sure you want to reset your progress?")) {
+                userAnswers = {};
+                document.getElementById('correct').textContent = '0';
+                document.getElementById('incorrect').textContent = '0';
+                document.getElementById('total').textContent = `0 / ${quizData.length}`;
+                document.getElementById('percentage').textContent = '0';
+                
+                for (let i = 0; i < quizData.length; i++) {
+                    const radios = document.querySelectorAll(`input[name="q${i}"]`);
+                    radios.forEach(radio => radio.checked = false);
+                    const feedback = document.getElementById(`feedback${i}`);
+                    feedback.className = 'feedback';
+                    feedback.innerHTML = '';
+                }
+
+                // Scroll back to top of the quiz section
+                document.querySelector('.score-tracker').scrollIntoView({ behavior: 'smooth' });
             }
         }
 
@@ -1260,6 +1331,7 @@
             if (tabName === 'quiz' && !quizStarted) {
                 initializeQuiz();
                 quizStarted = true;
+                document.getElementById('total').textContent = `0 / ${quizData.length}`;
             }
         }
     </script>
