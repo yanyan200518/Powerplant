@@ -3,388 +3,648 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Art App: Reviewer & Assessment</title>
+    <title>Powerplant 1: Crankshafts, Connecting Rods & Pistons</title>
     
-    <!-- Google Fonts: Space Grotesk (Technical/Body) & Playfair Display (Editorial/Display) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,800;1,400&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Load Tailwind CSS and Typography Plugin -->
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
     
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['Space Grotesk', 'sans-serif'],
-                        display: ['Playfair Display', 'serif'],
-                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
                     colors: {
-                        ink: '#111111',
-                        paper: '#ffffff',
-                        plaster: '#f4f5f5',
-                        exhibition: '#E12909',
-                        correct: '#059669',
+                        brand: {
+                            50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc',
+                            400: '#38bdf8', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1',
+                            800: '#075985', 900: '#0c4a6e',
+                        }
                     }
                 }
             }
         }
     </script>
-    <style type="text/tailwindcss">
+
+    <style>
         body {
-            background-color: theme('colors.paper');
-            color: theme('colors.ink');
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
             -webkit-tap-highlight-color: transparent;
-            /* Extra padding at bottom to ensure scrolling clears the sticky mobile nav */
-            padding-bottom: 5rem; 
         }
         
-        ::selection {
-            background-color: theme('colors.exhibition');
-            color: theme('colors.paper');
-        }
+        /* Smooth scrolling */
+        html { scroll-behavior: smooth; }
 
-        /* Nav active states for bottom bar */
-        .nav-item {
-            color: #888;
-            border-top: 3px solid transparent;
-            transition: all 0.2s ease;
-        }
-        .nav-active {
-            color: theme('colors.ink');
-            border-top: 3px solid theme('colors.ink');
-            font-weight: 700;
-        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f8fafc; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-        /* Quiz button states */
-        .opt-btn {
-            transition: all 0.15s ease-out;
-        }
-        .opt-btn:active {
-            transform: scale(0.98);
-        }
-        .opt-btn:disabled {
-            cursor: default;
-            pointer-events: none;
-            opacity: 0.6;
-        }
-        .correct-ans {
-            background-color: theme('colors.correct') !important;
-            color: theme('colors.paper') !important;
-            border-color: theme('colors.correct') !important;
-            opacity: 1 !important;
-        }
-        .wrong-ans {
-            background-color: theme('colors.exhibition') !important;
-            color: theme('colors.paper') !important;
-            border-color: theme('colors.exhibition') !important;
-            opacity: 1 !important;
-        }
-
-        /* Subtle entrance animation */
-        .fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        /* Tab Transition */
+        .tab-content { display: none; animation: fadeIn 0.4s ease-out forwards; opacity: 0; transform: translateY(10px); }
+        .tab-content.active { display: block; }
+        
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Quiz Card Interactions */
+        .option-label { transition: all 0.2s ease-in-out; }
+        .option-label:not(.disabled):active { transform: scale(0.98); }
+        
+        /* Custom styling for correct/incorrect visual feedback */
+        .status-correct { background-color: #f0fdf4; border-color: #22c55e; color: #166534; }
+        .status-incorrect { background-color: #fef2f2; border-color: #ef4444; color: #991b1b; }
+        
+        .radio-indicator { transition: all 0.2s; }
+        .status-correct .radio-indicator { background-color: #22c55e; border-color: #22c55e; }
+        .status-correct .radio-indicator::after {
+            content: '✓'; font-family: sans-serif; font-weight: 900;
+            color: white; font-size: 14px; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+        }
+        .status-incorrect .radio-indicator { background-color: #ef4444; border-color: #ef4444; }
+        .status-incorrect .radio-indicator::after {
+            content: '✗'; font-family: sans-serif; font-weight: 900;
+            color: white; font-size: 14px; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
         }
     </style>
 </head>
-<body class="antialiased selection:bg-exhibition selection:text-paper">
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
 
-    <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur-md border-b-2 border-ink">
-        <div class="px-5 py-4 flex justify-between items-center max-w-2xl mx-auto">
-            <div>
-                <h1 class="text-xl font-display font-extrabold tracking-tight">ART APP.</h1>
-                <p class="text-xs font-medium uppercase tracking-widest text-gray-500">SY 26—27</p>
-            </div>
-            
-            <div id="score-meter" class="hidden flex items-center gap-2">
-                <span class="text-xs uppercase tracking-widest font-bold text-gray-500">Score</span>
-                <div class="bg-ink text-paper px-3 py-1 text-lg font-bold">
-                    <span id="score-count">0</span><span class="text-gray-400 text-sm">/50</span>
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center py-3 md:py-4 gap-3">
+                <div class="flex items-center gap-3 w-full md:w-auto justify-center md:justify-start">
+                    <div>
+                        <h1 class="text-lg md:text-xl font-bold text-slate-900 leading-none">Powerplant 1</h1>
+                        <span class="text-xs md:text-sm font-medium text-slate-500">Comprehensive Reviewer & Quiz</span>
+                    </div>
+                </div>
+                
+                <!-- Tab Controls -->
+                <div class="flex bg-slate-100 p-1.5 rounded-xl w-full md:w-auto shadow-inner">
+                    <button onclick="switchTab('reviewer')" id="tab-btn-reviewer" class="flex-1 md:flex-none px-4 md:px-6 py-2.5 rounded-lg text-sm font-bold transition-all bg-white text-brand-600 shadow-sm flex items-center justify-center gap-2">
+                        <span class="hidden sm:inline">Reviewer</span><span class="sm:hidden">Read</span>
+                    </button>
+                    <button onclick="switchTab('quiz')" id="tab-btn-quiz" class="flex-1 md:flex-none px-4 md:px-6 py-2.5 rounded-lg text-sm font-bold transition-all text-slate-500 hover:text-slate-700 flex items-center justify-center gap-2">
+                        Quiz
+                    </button>
                 </div>
             </div>
         </div>
     </header>
 
-    <main class="max-w-2xl mx-auto px-5 pt-8 overflow-hidden">
+    <main class="flex-1 w-full max-w-5xl mx-auto pb-24">
         
-        <!-- SUMMARY SECTION -->
-        <section id="summary-section" class="fade-in">
+        <!-- REVIEWER TAB -->
+        <section id="reviewer-tab" class="tab-content active px-4 sm:px-6 lg:px-8 py-6 md:py-10">
             
-            <div class="mb-12 border-l-4 border-exhibition pl-4 py-1">
-                <h2 class="text-sm font-bold uppercase tracking-widest text-exhibition mb-1">Curator's Note</h2>
-                <p class="text-sm text-gray-600 leading-relaxed">This review emphasizes exact phrasing from Professor Martinez's materials. Pay attention to specific definitions and slide annotations.</p>
-            </div>
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8 md:p-12">
+                
+                <div class="text-center mb-10">
+                    <span class="text-brand-600 font-bold tracking-wider uppercase text-sm">Study Material</span>
+                    <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2 mb-4">Crankshafts, Connecting Rods & Pistons</h1>
+                    <p class="text-slate-500 max-w-2xl mx-auto">A highly detailed study guide containing all specifics required for the Powerplant 1 examination.</p>
+                </div>
 
-            <div class="space-y-16">
-                <!-- Module 01 -->
-                <article class="relative">
-                    <h2 class="text-3xl font-display font-extrabold mb-6">Kinds of Subject.</h2>
-                    <ul class="space-y-4 text-base">
-                        <li class="border-b border-gray-200 pb-3"><span class="font-bold text-ink block mb-1">Landscapes, seascapes, cityscapes</span> Artworks that show the physical environment.</li>
-                        <li class="border-b border-gray-200 pb-3"><span class="font-bold text-ink block mb-1">Still Life</span> Groups of <em>inanimate objects</em> arranged in an indoor setting (dishes of food, pots, pans).</li>
-                        <li class="border-b border-gray-200 pb-3"><span class="font-bold text-ink block mb-1">Animals</span> The <em>earliest known paintings</em> are representations of animals.</li>
-                        <li class="border-b border-gray-200 pb-3"><span class="font-bold text-ink block mb-1">Portrait</span> A realistic likeness of a person in sculpture, painting, drawing, or print.</li>
-                        <li class="border-b border-gray-200 pb-3"><span class="font-bold text-ink block mb-1">Figures</span> The <em>traditional chief subject</em> of artists showing the human body.</li>
-                        <li class="border-b border-gray-200 pb-3"><span class="font-bold text-ink block mb-1">Everyday Life</span> Observation of people going about usual ways, performing usual tasks.</li>
-                        <li class="border-b border-gray-200 pb-3"><span class="font-bold text-ink block mb-1">History and Legend</span> History shows a significant scene in the past; Legend pictures the <em>mysteries behind the folk stories</em>.</li>
-                        <li class="border-b border-gray-200 pb-3"><span class="font-bold text-ink block mb-1">Religion and Mythology</span> Used to instruct, inspire devotion, and convert. Inspired by beauty/magic.</li>
-                        <li class="pb-3"><span class="font-bold text-ink block mb-1">Dreams and Fantasies</span> May be lifelike, but <em>if the figure suggests the strange and the absurd</em>, it is classified as a dream picture.</li>
+                <div class="prose prose-slate prose-brand max-w-none prose-headings:font-bold prose-h2:text-2xl prose-h3:text-xl prose-img:rounded-xl">
+                    
+                    <h2 class="border-b-2 border-slate-100 pb-2 text-brand-700">1. Crankshafts</h2>
+                    <p>The crankshaft is the <strong>backbone of a reciprocating engine</strong>. Its main purpose is to <strong>transform the reciprocating motion</strong> of the pistons and connecting rods into <strong>rotary motion</strong> to turn a propeller.</p>
+                    
+                    <ul>
+                        <li><strong>Structure:</strong> A typical crankshaft can have as few as <strong>one throw or as many as eight</strong>. This varies depending on the number of cylinders and engine type.</li>
+                        <li><strong>Material:</strong> Because they must withstand high stress, they are generally forged from a strong alloy such as <strong>chromium-nickel molybdenum steel</strong>.</li>
                     </ul>
-                </article>
 
-                <!-- Module 02 -->
-                <article class="relative pt-8 border-t-2 border-ink">
-                    <h2 class="text-3xl font-display font-extrabold mb-6">Functions of Art.</h2>
-                    <div class="space-y-6">
-                        <div>
-                            <h3 class="font-bold text-lg mb-1">1. Personal Function</h3>
-                            <p class="text-gray-600">Created for self-expression, personal gratification, or therapeutic purposes. It is a vehicle for the artist to communicate a thought, feeling, or point of view to the viewer.</p>
-                        </div>
-                        <div>
-                            <h3 class="font-bold text-lg mb-1">2. Social Function</h3>
-                            <p class="text-sm text-gray-600 mb-2">Art serves a social function when it addresses aspects of collective life rather than just individual expression.</p>
-                            <ul class="list-disc ml-5 text-gray-600 space-y-2">
-                                <li><strong class="text-ink">Influencing Social Behavior:</strong> Art used to shape thoughts and actions. Includes political propaganda, commercial advertising, and satire.</li>
-                                <li><strong class="text-ink">Display & Celebration:</strong> Art created to commemorate important events or people. Includes rituals, festivals, public monuments, and commemorative sculptures.</li>
-                                <li><strong class="text-ink">Social Description:</strong> Art that documents living conditions, reflects historical realities, or expresses social ideals (e.g., photographing poverty to raise awareness).</li>
+                    <h3>Parts of the Crankshaft</h3>
+                    <p>All crankshafts consist of three true main parts (Note: Counterweights and dampers are often installed to reduce engine vibration, but they are not considered true parts of the crankshaft itself).</p>
+                    
+                    <ol>
+                        <li><strong>Main Bearing Journal:</strong>
+                            <ul>
+                                <li>Also called <strong>main journals</strong>.</li>
+                                <li>They represent the <strong>centerline</strong> of a crankshaft.</li>
+                                <li><strong>Function:</strong> Support the crankshaft as it rotates in the main bearings, absorb operational loads, and transmit stress from the crankshaft to the crankcase.</li>
+                                <li><strong>Requirement:</strong> All crankshafts require <strong>at least two</strong> main journals.</li>
                             </ul>
-                        </div>
-                        <div>
-                            <h3 class="font-bold text-lg mb-1">3. Physical Functions</h3>
-                            <p class="text-sm text-gray-600 mb-2">Artworks designed to serve a physical or utilitarian need (tools, furniture, architecture).</p>
-                            <div class="text-sm bg-plaster p-3 border-l-2 border-ink mb-3 mt-2">
-                                <strong class="block mb-1">Form and Function (Critical Excerpt):</strong>
-                                "Many things remain the same in shape throughout the years because their functional requirements do not allow for greater variations in their form. Time has proved that their designs best enable them to accomplish their purpose."
-                            </div>
-                            <ul class="list-disc ml-5 text-gray-600 space-y-2">
-                                <li><strong class="text-ink">Architecture:</strong> The art and science of designing and constructing buildings to fulfill human needs.</li>
-                                <li><strong class="text-ink">Community Planning:</strong> Organizing spaces efficiently and beautifully. Sub-categories include Residential areas, Civic centers, Commercial districts, and Industrial zones.</li>
+                        </li>
+                        <li><strong>Crankpin:</strong>
+                            <ul>
+                                <li>Also called <strong>connecting-rod bearing journals</strong>.</li>
+                                <li><strong>Function:</strong> Serve as attachment points for the connecting rods.</li>
+                                <li><strong>Design:</strong> Most are forged directly into the crankshaft and are <strong>offset</strong> from the main bearing journal. This offset design means that any force applied to a crankpin in a direction other than parallel to the center line <strong>causes the crankshaft to rotate</strong>.</li>
+                                <li><strong>Hollow Construction:</strong> They are usually hollow to <strong>reduce total crankshaft weight</strong>, provide a <strong>passage for lubricating oil</strong>, and serve as a <strong>collection chamber for sludge, dirt, carbon deposits, and other foreign material</strong>.</li>
+                                <li><strong>Arrangement:</strong> On opposed engines, the number of crankpins must correspond with an engine's cylinder arrangement.</li>
                             </ul>
-                        </div>
-                    </div>
-                </article>
+                        </li>
+                        <li><strong>Crank Cheek:</strong>
+                            <ul>
+                                <li>Also called <strong>crank arms</strong>.</li>
+                                <li><strong>Two crank cheeks</strong> are required to connect the crankpin to the crankshaft main journal.</li>
+                                <li><strong>Counterweight:</strong> In some designs, the cheek extends beyond the journal to form a counterweight that helps balance the crankshaft.</li>
+                                <li><strong>Oil Passageways:</strong> Most crank cheeks have drilled passageways that allow oil to flow from the main journal to the crankpin.</li>
+                            </ul>
+                        </li>
+                    </ol>
 
-                <!-- Module 03 -->
-                <article class="relative pt-8 border-t-2 border-ink">
-                    <h2 class="text-3xl font-display font-extrabold mb-6">Design.</h2>
-                    <p class="mb-4 text-lg font-medium">A plan or arrangement of line, form, mass, color, and space in a pattern.</p>
-                    <div class="grid grid-cols-1 gap-4">
-                        <div class="border border-gray-200 p-4">
-                            <span class="text-xs uppercase tracking-widest text-gray-500 block mb-1">Purpose</span>
-                            <p>To serve a <em>functional purpose</em> (industrial/architecture) OR purely provide <em>aesthetic pleasure</em>.</p>
-                        </div>
-                        <div class="border border-gray-200 p-4">
-                            <span class="text-xs uppercase tracking-widest text-gray-500 block mb-1">Stages</span>
-                            <p>Refers to <strong>preparatory stages</strong> (drawing/cartoon) OR the <strong>compositional elements</strong> in the finished work.</p>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Module 04 -->
-                <article class="relative pt-8 border-t-2 border-ink">
-                    <h2 class="text-3xl font-display font-extrabold mb-6">Elements.</h2>
-                    <ul class="space-y-4">
-                        <li><strong>Line:</strong> Continuous mark. Suggests movement or stability.</li>
-                        <li><strong>Shape:</strong> Enclosed 2D area (Geometric or Organic).</li>
-                        <li><strong>Form:</strong> 3D object (height, width, depth) or 3D illusion on 2D surface.</li>
-                        <li><strong>Space:</strong> Distance/area between, around, or within (Positive/Negative).</li>
-                        <li><strong>Color:</strong> Derived from reflected light. Properties: Hue, Value, Intensity.</li>
-                        <li><strong>Value:</strong> Lightness or darkness (Chiaroscuro).</li>
-                        <li><strong>Texture:</strong> Surface quality or "feel" (Tactile/Visual).</li>
+                    <h3>Crankshaft Balance</h3>
+                    <p>Excessive engine vibration can cause metal structures to become fatigued and fail or wear excessively. Most crankshafts are balanced both statically and dynamically.</p>
+                    <ul>
+                        <li><strong>Static Balance:</strong> Balanced when the weight of the entire assembly is balanced around its axis of rotation. 
+                            <ul>
+                                <li><strong>Test:</strong> The outside main journals are placed on two <strong>knife edge balancing blocks</strong>. If the shaft tends to rotate toward any one position, it is out of static balance.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Dynamic Balance:</strong> Refers to balancing the <strong>centrifugal forces</strong> created by rotation and the <strong>impact forces</strong> created by engine power impulses.
+                            <ul>
+                                <li><strong>Dynamic Damper:</strong> The most common means of dynamically balancing. It is a weight fastened to a crank cheek assembly in such a way that it is <strong>free to move back and forth in a small arc</strong>. Some utilize two or more, attached to different crank cheeks.</li>
+                                <li><strong>How it works:</strong> Each time a cylinder fires, a pulse makes the crankshaft flex. The damper <strong>oscillates (swings)</strong> in opposition to these vibrations each time a pulse is received, absorbing some of the force produced by the power impulse.</li>
+                            </ul>
+                        </li>
                     </ul>
-                </article>
+
+                    <h3>Crankshaft Types</h3>
+                    <ul>
+                        <li>The type used depends on the number and arrangement of cylinders (e.g., single-throw, two-throw, four-throw, six-throw).</li>
+                        <li><strong>Single-Throw (360 degree crankshaft):</strong> The simplest type. Used on <strong>single-row radial engines</strong>. Consists of a single crankpin and two main journals supporting it. With a one-piece single-throw crankshaft, the entire crankshaft is <strong>cast as one solid piece</strong>.</li>
+                    </ul>
+
+                    <hr class="my-8">
+
+                    <h2 class="border-b-2 border-slate-100 pb-2 text-brand-700">2. Connecting Rods</h2>
+                    <p>The connecting rod is the link which <strong>transmits the force</strong> exerted on a piston to a crankshaft.</p>
+                    <ul>
+                        <li><strong>Material:</strong> Most are made of a <strong>durable steel alloy</strong>; however, <strong>aluminum</strong> can be used with low horsepower engines.</li>
+                        <li><strong>Ends:</strong> The end connecting to the crankshaft is the <strong>crankpin end</strong>; the end connecting to the piston is the <strong>piston end</strong>.</li>
+                    </ul>
+
+                    <h3>Types of Connecting Rod Assemblies</h3>
+                    <ol>
+                        <li><strong>Plain Connecting Rod:</strong>
+                            <ul>
+                                <li>Used in <strong>opposed and in-line engines</strong>.</li>
+                                <li><strong>Piston end:</strong> Fitted with a <strong>bronze bushing</strong> to accommodate the piston pin.</li>
+                                <li><strong>Crankpin end:</strong> Fitted with a two-piece bearing and cap held on by bolts or studs.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Master and Articulated Rod:</strong>
+                            <ul>
+                                <li>Commonly used in <strong>radial engines</strong>.</li>
+                                <li>One piston in each row is connected to the crankshaft by a <strong>master rod</strong>. The remaining pistons are connected to the master rod by <strong>articulated rods</strong>. (e.g., 9-cylinder engine = 1 master, 8 articulated; double row 18-cylinder = 2 master, 16 articulated).</li>
+                                <li>The master rod is the <strong>only connecting link</strong> between all pistons and the crankpin.</li>
+                                <li><strong>Piston End (Small end):</strong> Contains a plain bearing (piston pin bearing).</li>
+                                <li><strong>Crankpin End:</strong> Contains the crankpin bearing (master rod bearing). A set of <strong>flange holes</strong> are machined around it for articulated rods.</li>
+                                <li><strong>Knuckle Pins:</strong> Hinge each articulated rod to the master rod. Some are <strong>pressed into the master rod</strong> so they do not rotate in the flange holes.</li>
+                                <li><strong>Movement:</strong> Since flange holes encircle the crankpin center, the crankpin is the <strong>only portion that travels in a true circle</strong>. The knuckle pins travel in an <strong>elliptical path</strong>.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Fork and Blade Rod:</strong>
+                            <ul>
+                                <li>Used primarily in <strong>V-type engines</strong>.</li>
+                                <li>Consists of a fork connecting rod and a blade connecting rod. The forked rod is split at the crankpin end to allow space for the blade rod to fit between the prongs. Fastened with a two-piece bearing.</li>
+                            </ul>
+                        </li>
+                    </ol>
+
+                    <hr class="my-8">
+
+                    <h2 class="border-b-2 border-slate-100 pb-2 text-brand-700">3. Pistons, Rings & Pins</h2>
+                    
+                    <h3>Pistons</h3>
+                    <p>The piston is a cylindrical plunger moving up and down within a cylinder.</p>
+                    <ul>
+                        <li><strong>Functions:</strong> 1) Draw fuel/air in, compress gases, and purge burned exhaust gases. 2) Transmit the force produced by combustion to the crankshaft.</li>
+                        <li><strong>Material:</strong> Most are machined from <strong>aluminum alloy forgings</strong>.</li>
+                    </ul>
+
+                    <h4>Piston Anatomy</h4>
+                    <ul>
+                        <li><strong>Ring Grooves:</strong> Cut into the outside surface to hold rings. As many as <strong>six ring grooves</strong> may be machined around a piston.</li>
+                        <li><strong>Ring Land:</strong> The portion of the piston located <strong>between the ring grooves</strong>.</li>
+                        <li><strong>Piston Head:</strong> The top surface, directly exposed to the heat of combustion. Designs include <strong>flat, recessed, cupped, and domed</strong>.</li>
+                        <li><strong>Piston Pin Boss:</strong> An enlarged area inside the piston providing additional bearing area for the piston pin.</li>
+                        <li><strong>Piston Skirt:</strong> The extended base that helps <strong>align a piston in a cylinder</strong>.</li>
+                        <li><strong>Cooling Fins:</strong> Sometimes cast into the <strong>underside/interior</strong> of the piston to help dissipate heat and provide greater heat transfer to the <strong>engine oil</strong>.</li>
+                    </ul>
+
+                    <h4>Cam Ground Piston</h4>
+                    <p>A cam ground piston is machined with a <strong>slightly oval shape</strong>. The diameter of the piston <strong>parallel to the piston boss is slightly less</strong> than the diameter perpendicular to it. Because of the added mass at the piston boss, pistons expand more along the boss when heated. This oval shape <strong>compensates for differential expansion</strong> and produces a perfectly round piston at normal operating temperatures.</p>
+
+                    <h3>Piston Rings</h3>
+                    <p><strong>Functions:</strong> 1) Prevent leakage of gas pressure. 2) Reduce oil seepage into the combustion chamber. 3) Transfer heat from piston to cylinder walls.</p>
+                    
+                    <ul>
+                        <li><strong>Piston Ring Gap:</strong> The point where a ring is split (butt joint, angle joint, step joint).</li>
+                        <li><strong>Clearance:</strong> Because rings expand, they need specified clearance.
+                            <ul>
+                                <li><strong>Too large:</strong> Faces won't close up; inadequate seal.</li>
+                                <li><strong>Insufficient gap:</strong> Ring faces bind against each other and the wall, causing <strong>cylinder wall scoring</strong>.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Staggering (Offsetting):</strong> Ring gaps must be staggered to prevent aligning. This prevents <strong>blow-by</strong> (gases flowing past rings into crankcase), which results in a <strong>loss of power and increased oil consumption</strong>. (e.g., 3 rings staggered 120 degrees apart).</li>
+                    </ul>
+
+                    <h4>Types of Piston Rings</h4>
+                    <ol>
+                        <li><strong>Compression Rings:</strong> Prevent gas from escaping. Placed in grooves <strong>immediately below the piston head</strong>. Most aircraft engines use <strong>two or three</strong> per piston.</li>
+                        <li><strong>Oil Rings:</strong> Control oil on cylinder walls and prevent it from entering the combustion chamber.
+                            <ul>
+                                <li><strong>Oil Control Rings:</strong> Placed immediately below compression rings. Regulate the <strong>thickness of the oil film</strong>. <strong>Small holes are drilled</strong> in the ring grooves (lands) to allow excess oil to return to the crankcase.</li>
+                                <li><strong>Oil Scraper (Wiper) Ring:</strong> Regulates oil passing between the piston skirt and cylinder wall. Usually has a <strong>beveled face</strong> and is installed in a groove at the <strong>bottom of the piston skirt</strong>.</li>
+                            </ul>
+                        </li>
+                    </ol>
+
+                    <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-lg my-4 text-red-800 text-sm font-medium">
+                        <strong>Warning:</strong> If too much oil enters the combustion chamber, it burns and leaves a thick coating of carbon on the combustion chamber walls, piston head, spark plugs, and valves. This carbon buildup causes <strong>spark plug misfiring, detonation, preignition, or excessive oil consumption</strong>.
+                    </div>
+
+                    <h3>Piston Pins (Wrist Pins)</h3>
+                    <p>Joins the piston to the connecting rod. Machined in the form of a tube from a <strong>nickel-steel alloy forging that is case-hardened</strong>. Called "wrist pins" because of the similarity of motion to a human arm.</p>
+                    
+                    <ul>
+                        <li><strong>Stationary:</strong> Held tightly in place by a <strong>setscrew</strong> that prevents movement.</li>
+                        <li><strong>Semi-floating:</strong> Retained stationary in the connecting rod by a <strong>set clamp</strong> that engages a slot in the pin.</li>
+                        <li><strong>Full-floating:</strong> Free to <strong>rotate in both</strong> the connecting rod and the piston. Used in <strong>most modern aircraft engines</strong>.</li>
+                    </ul>
+
+                </div>
             </div>
             
-            <div class="mt-16 mb-8">
-                <button onclick="switchTab('quiz')" class="w-full bg-ink text-paper font-bold text-lg py-5 px-6 uppercase tracking-wider hover:bg-gray-800 transition-colors">
-                    Begin Assessment →
+            <div class="mt-8 flex justify-center">
+                <button onclick="switchTab('quiz')" class="bg-slate-900 hover:bg-black text-white font-bold py-4 px-10 rounded-2xl shadow-xl transition-all transform hover:-translate-y-1 flex items-center gap-3">
+                    Start Interactive Quiz &rarr;
                 </button>
             </div>
         </section>
 
-        <!-- QUIZ SECTION -->
-        <section id="quiz-section" class="hidden fade-in">
-            <div class="mb-8">
-                <h2 class="text-3xl font-display font-extrabold mb-2">Assessment.</h2>
-                <p class="text-gray-600">Select an answer to reveal immediate feedback. Tap carefully.</p>
-            </div>
+        <!-- QUIZ TAB -->
+        <section id="quiz-tab" class="tab-content px-4 sm:px-6 lg:px-8 py-6 md:py-10">
             
-            <div id="quiz-container" class="space-y-12">
-                <!-- Questions injected here by JS -->
+            <!-- Sticky Progress Bar -->
+            <div class="bg-white p-4 rounded-2xl shadow-md border border-slate-200 mb-6 flex flex-col md:flex-row justify-between items-center sticky top-20 z-40 gap-4">
+                <div class="w-full md:w-auto text-center md:text-left">
+                    <h2 class="text-xl font-extrabold text-slate-800">Knowledge Check</h2>
+                    <p class="text-sm font-medium text-slate-500">Immediate Feedback Mode</p>
+                </div>
+                
+                <div class="w-full md:w-1/2 bg-slate-100 h-3 rounded-full overflow-hidden flex-shrink-0">
+                    <div id="progress-bar" class="bg-brand-500 h-full w-0 transition-all duration-500 ease-out"></div>
+                </div>
+
+                <div class="flex gap-4 font-bold text-sm">
+                    <div class="bg-blue-50 text-blue-700 px-4 py-2 rounded-xl border border-blue-100 flex flex-col items-center">
+                        <span class="text-xs uppercase tracking-wider text-blue-500">Answered</span>
+                        <span class="text-lg"><span id="answered-count">0</span> / 50</span>
+                    </div>
+                    <div class="bg-green-50 text-green-700 px-4 py-2 rounded-xl border border-green-100 flex flex-col items-center">
+                        <span class="text-xs uppercase tracking-wider text-green-500">Score</span>
+                        <span class="text-lg"><span id="current-score">0</span></span>
+                    </div>
+                </div>
             </div>
 
-            <div id="quiz-completion" class="hidden mt-12 mb-8 bg-plaster border-2 border-ink p-8 text-center">
-                <h2 class="text-4xl font-display font-extrabold mb-4">Complete.</h2>
-                <p class="text-lg mb-6">Final Score: <span id="final-score-text" class="font-bold text-3xl block mt-2 text-ink"></span></p>
-                <button onclick="location.reload()" class="w-full bg-transparent border-2 border-ink text-ink font-bold py-4 uppercase tracking-widest hover:bg-ink hover:text-paper transition-colors">
-                    Restart
+            <div id="questions-container" class="space-y-6">
+                <!-- Questions injected by JS -->
+            </div>
+
+            <!-- Finish Quiz Action Area (Hidden until end) -->
+            <div id="finish-quiz-area" class="mt-10 bg-white p-8 rounded-3xl shadow-lg border border-slate-200 text-center hidden">
+                <h3 class="text-2xl font-bold text-slate-900 mb-2">Quiz Completed!</h3>
+                <p class="text-slate-500 mb-6">You have answered all 50 questions.</p>
+                <button onclick="showFinalResults()" class="w-full sm:w-auto bg-brand-600 hover:bg-brand-700 text-white font-bold py-4 px-12 rounded-xl shadow-lg transition-colors text-lg">
+                    View Final Results Card
                 </button>
             </div>
         </section>
+
     </main>
 
-    <!-- Mobile Bottom Navigation -->
-    <nav class="fixed bottom-0 w-full bg-paper border-t-2 border-ink z-50 px-4 py-2 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
-        <div class="max-w-2xl mx-auto flex justify-between">
-            <button onclick="switchTab('summary')" id="tab-summary" class="nav-item nav-active flex-1 py-3 text-center uppercase tracking-widest text-sm">
-                Reviewer
-            </button>
-            <div class="w-px bg-gray-200 my-2"></div>
-            <button onclick="switchTab('quiz')" id="tab-quiz" class="nav-item flex-1 py-3 text-center uppercase tracking-widest text-sm">
-                Assessment
-            </button>
+    <!-- Custom Final Results Modal -->
+    <div id="results-modal" class="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 p-4">
+        <div class="bg-white rounded-[2rem] shadow-2xl max-w-md w-full p-8 transform scale-90 translate-y-8 transition-all duration-300" id="modal-content">
+            <div class="text-center relative">
+                
+                <button onclick="closeModal()" class="absolute -top-2 -right-2 text-slate-400 hover:text-slate-600 p-2 text-2xl font-bold leading-none">
+                    &times;
+                </button>
+                
+                <h3 class="text-3xl font-extrabold text-slate-900 mb-1 mt-4">Final Score</h3>
+                <p class="text-slate-500 font-medium mb-6">Powerplant 1: Crankshafts & Pistons</p>
+                
+                <div class="bg-slate-50 rounded-2xl p-6 mb-6 border border-slate-100">
+                    <div class="flex justify-center items-baseline gap-2">
+                        <span id="final-score" class="text-7xl font-black text-slate-800">0</span>
+                        <span class="text-2xl font-bold text-slate-400">/ 50</span>
+                    </div>
+                    <div class="mt-2 text-sm font-bold tracking-wide" id="score-percentage">0%</div>
+                </div>
+                
+                <div id="feedback-message" class="font-bold text-lg mb-8 text-slate-700 px-4 leading-snug"></div>
+
+                <div class="flex flex-col gap-3">
+                    <button type="button" onclick="closeModal()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3.5 px-4 rounded-xl transition-colors">
+                        Review My Answers
+                    </button>
+                    <button type="button" onclick="resetQuiz()" class="w-full bg-slate-900 hover:bg-black text-white font-bold py-3.5 px-4 rounded-xl transition-colors shadow-lg">
+                        Retake Quiz
+                    </button>
+                </div>
+            </div>
         </div>
-    </nav>
+    </div>
 
     <script>
-        // Tab switching logic designed for bottom nav
-        function switchTab(tabId) {
-            const summaryTab = document.getElementById('tab-summary');
-            const quizTab = document.getElementById('tab-quiz');
-            const summarySec = document.getElementById('summary-section');
-            const quizSec = document.getElementById('quiz-section');
-            const scoreMeter = document.getElementById('score-meter');
+        // 50 Questions encompassing EVERY detail mentioned in the PPT text.
+        const quizData = [
+            // CRANKSHAFTS
+            { q: "What is considered the backbone of a reciprocating engine?", options: ["Piston", "Connecting Rod", "Crankshaft", "Cylinder"], answer: 2, exp: "The crankshaft is the backbone of a reciprocating engine." },
+            { q: "What is the main purpose of the crankshaft?", options: ["To mix fuel and air", "To transform reciprocating motion into rotary motion", "To provide attachment for the spark plugs", "To seal the combustion chamber"], answer: 1, exp: "Its main purpose is to transform the reciprocating motion of pistons and connecting rods into rotary motion to turn a propeller." },
+            { q: "How many throws (cranks) can a typical crankshaft have?", options: ["Exactly two", "Between 1 and 8", "Only 4 or 6", "Always one per cylinder"], answer: 1, exp: "A typical crankshaft can have as few as one throw or as many as eight depending on cylinders and engine type." },
+            { q: "Due to high stress, crankshafts are generally forged from which specific material?", options: ["Cast iron", "Aluminum alloy", "Case-hardened nickel-steel", "Chromium-nickel molybdenum steel"], answer: 3, exp: "They are generally forged from a strong alloy such as chromium-nickel molybdenum steel." },
+            { q: "Which of the following are often installed to reduce engine vibration, but are NOT true parts of the crankshaft?", options: ["Crankpins and journals", "Counterweights and dampers", "Knuckle pins and flanges", "Piston pins and bosses"], answer: 1, exp: "Counterweights and dampers are often installed to reduce engine vibration, but they are not considered true parts of the crankshaft." },
+            { q: "Which part represents the centerline of a crankshaft?", options: ["Crank cheek", "Main bearing journal", "Crankpin", "Dynamic damper"], answer: 1, exp: "The main bearing journals represent the centerline of a crankshaft." },
+            { q: "What is the minimum number of main journals required on all crankshafts?", options: ["One", "Two", "Three", "Four"], answer: 1, exp: "All crankshafts require at least two main journals to support the crankshaft and absorb loads." },
+            { q: "Which component serves as the attachment point for a connecting rod?", options: ["Main journal", "Crank cheek", "Crankpin", "Piston pin boss"], answer: 2, exp: "Crankpins, or connecting-rod bearing journals, serve as attachment points for the connecting rods." },
+            { q: "Why are most crankpins forged with an offset design from the main bearing journal?", options: ["To reduce overall engine weight", "So force applied non-parallel to the centerline causes rotation", "To provide space for oil passageways", "To allow clearance for the piston skirt"], answer: 1, exp: "This offset design means that any force applied to a crankpin in a direction other than parallel to the center line causes the crankshaft to rotate." },
+            { q: "Hollow crankpins serve all of the following purposes EXCEPT:", options: ["Reducing total crankshaft weight", "Providing a passage for lubricating oil", "Serving as a collection chamber for sludge/dirt", "Housing the dynamic dampers"], answer: 3, exp: "Hollow crankpins reduce weight, pass oil, and collect sludge/dirt/carbon. Dampers are attached to crank cheeks, not inside crankpins." },
+            
+            { q: "On opposed engines, the number of crankpins must correspond with what?", options: ["The number of main journals", "The number of counterweights", "The engine's cylinder arrangement", "The length of the stroke"], answer: 2, exp: "On opposed engines, the number of crankpins must correspond with an engine's cylinder arrangement." },
+            { q: "What requires exactly two components to connect the crankpin to the main journal?", options: ["Connecting rods", "Crank cheeks (arms)", "Knuckle pins", "Counterweights"], answer: 1, exp: "Two crank cheeks (crank arms) are required to connect the crankpin to the crankshaft main journal." },
+            { q: "In some designs, what does the crank cheek extend beyond the journal to form?", options: ["A flange hole", "A knuckle pin", "A dynamic damper", "A counterweight"], answer: 3, exp: "The cheek extends beyond the journal to form a counterweight that helps balance the crankshaft." },
+            { q: "How does oil flow from the main journal to the crankpin?", options: ["Through the hollow connecting rod", "Through drilled passageways in the crank cheek", "It splashes from the crankcase", "Through the piston ring grooves"], answer: 1, exp: "Most crank cheeks have drilled passageways that allow oil to flow from the main journal to the crankpin." },
+            { q: "A crankshaft is tested for static balance using what specific equipment?", options: ["Centrifugal spin balancer", "Dynamic oscillation dampers", "Two knife edge balancing blocks", "Electronic flex sensors"], answer: 2, exp: "To test for static balance, the outside main journals are placed on two knife edge balancing blocks." },
+            { q: "Dynamic balance addresses the centrifugal forces of rotation and what other force?", options: ["Gravity", "Friction from cylinder walls", "Impact forces created by engine power impulses", "Thermal expansion"], answer: 2, exp: "Dynamic balance refers to balancing centrifugal forces and the impact forces created by an engine's power impulses." },
+            { q: "How does a dynamic damper minimize crankshaft vibrations?", options: ["It stiffens the crank cheek to prevent flexing.", "It oscillates (swings) in opposition to the vibrations when a pulse is received.", "It permanently changes the static weight of the crankshaft.", "It absorbs oil to dampen the sound."], answer: 1, exp: "The dynamic damper oscillates, or swings, each time the crankshaft receives a pulse. These oscillations are opposite the crankshaft vibrations, absorbing the force." },
+            { q: "The simplest type of crankshaft, used on single-row radial engines, is the:", options: ["Two-throw", "Single-throw (360 degree)", "Four-throw", "Master-throw"], answer: 1, exp: "The simplest crankshaft is the single-throw or 360 degree crankshaft used on single-row radial engines." },
+            { q: "A one-piece, single-throw crankshaft is manufactured by:", options: ["Bolting multiple throws together", "Welding two main journals to a crankpin", "Being cast as one solid piece", "Pressing knuckle pins into flanges"], answer: 2, exp: "With a one-piece, single-throw crankshaft, the entire crankshaft is cast as one solid piece." },
+            
+            // CONNECTING RODS
+            { q: "What is the primary function of a connecting rod?", options: ["To pump oil to the cylinder head", "To transmit the force exerted on a piston to a crankshaft", "To dynamically balance the engine", "To house the piston rings"], answer: 1, exp: "The connecting rod is the link which transmits the force exerted on a piston to a crankshaft." },
+            { q: "While most connecting rods are made of steel alloy, what material can be used for low horsepower engines?", options: ["Cast iron", "Aluminum", "Bronze", "Titanium"], answer: 1, exp: "Most are made of a durable steel alloy; however, aluminum can be used with low horsepower engines." },
+            { q: "What type of connecting rod assembly is typically used in opposed and in-line engines?", options: ["Plain connecting rod", "Master-and-articulated rod", "Fork-and-blade rod", "Floating rod"], answer: 0, exp: "Plain connecting rods are used in opposed and in-line engines." },
+            { q: "In a plain connecting rod, what is fitted into the piston end to accommodate the piston pin?", options: ["A roller bearing", "A bronze bushing", "A setscrew", "A case-hardened steel tube"], answer: 1, exp: "The piston end of a plain connecting rod is fitted with a bronze bushing to accommodate the piston pin." },
+            { q: "What connects the remaining pistons to the master rod in a radial engine?", options: ["Plain rods", "Articulated rods", "Blade rods", "Fork rods"], answer: 1, exp: "The remaining pistons are connected to the master rod by articulated rods." },
+            { q: "In a double row 18-cylinder radial engine, how many master rods and articulated rods are there?", options: ["1 master, 17 articulated", "2 master, 16 articulated", "3 master, 15 articulated", "18 plain rods"], answer: 1, exp: "A double row 18-cylinder engine has two master rods and 16 articulating rods." },
+            { q: "What serves as the ONLY connecting link between ALL pistons and the crankpin in a master-and-articulated assembly?", options: ["The knuckle pin", "The articulated rod", "The master rod", "The flange hole"], answer: 2, exp: "The master rod serves as the only connecting link between all the pistons and the crankpin." },
+            { q: "What are machined around the crankpin end of a master rod to provide attachment points for articulated rods?", options: ["Bronze bushings", "Flange holes", "Cooling fins", "Ring grooves"], answer: 1, exp: "A set of flange holes are machined around the crankpin end of a master rod." },
+            { q: "What component hinges each articulated rod to the master rod?", options: ["Piston pin", "Wrist pin", "Knuckle pin", "Crankpin"], answer: 2, exp: "Each articulated rod is hinged to the master rod by a knuckle pin." },
+            { q: "In a master-and-articulated rod assembly, which part is the ONLY portion that travels in a true circle?", options: ["The knuckle pin", "The piston pin", "The crankpin", "The articulated rod"], answer: 2, exp: "The crankpin is the only portion that travels in a true circle as the crankshaft rotates." },
+            { q: "Because flange holes encircle the center of the crankpin, what path do the knuckle pins travel in?", options: ["A true circle", "A figure-eight", "An elliptical path", "A linear path"], answer: 2, exp: "The remaining knuckle pins travel in an elliptical path." },
+            { q: "Which connecting rod assembly is primarily used in V-type engines and consists of a rod split at the crankpin end?", options: ["Plain rod", "Fork-and-blade rod", "Master-and-articulated rod", "Opposed rod"], answer: 1, exp: "The fork-and-blade rod assembly is used primarily in V-type engines. The forked rod is split at the crankpin end." },
+            
+            // PISTONS
+            { q: "Which of the following is NOT a primary function of a piston?", options: ["Draw fuel and air into a cylinder", "Compress gases and purge exhaust", "Transmit combustion force to the crankshaft", "Govern the speed of the propeller"], answer: 3, exp: "Pistons draw fuel/air, compress gases, purge exhaust, and transmit force. They do not govern propeller speed." },
+            { q: "Most aircraft engine pistons are machined from what material?", options: ["Aluminum alloy forgings", "Chromium-nickel molybdenum steel", "Cast iron", "Titanium"], answer: 0, exp: "Most aircraft engine pistons are machined from aluminum alloy forgings." },
+            { q: "How many ring grooves may be machined around a typical piston?", options: ["Exactly two", "Usually three", "As many as six", "Up to ten"], answer: 2, exp: "As many as six ring grooves may be machined around a piston to hold a set of piston rings." },
+            { q: "What is the portion of the piston located between the ring grooves called?", options: ["Piston skirt", "Ring land", "Piston head", "Piston pin boss"], answer: 1, exp: "The portion of the piston between the ring grooves is commonly referred to as a ring land." },
+            { q: "Which part of the piston is directly exposed to the heat of combustion?", options: ["Piston head", "Piston skirt", "Ring land", "Pin boss"], answer: 0, exp: "The piston's top surface is called the piston head and is directly exposed to the heat of combustion." },
+            { q: "What is the enlarged area inside the piston that provides additional bearing area for the piston pin?", options: ["Cooling fin", "Ring groove", "Piston pin boss", "Piston skirt"], answer: 2, exp: "The piston pin boss is an enlarged area inside the piston that provides additional bearing area for a piston pin." },
+            { q: "What extended base helps align a piston within a cylinder?", options: ["Ring land", "Piston skirt", "Piston head", "Flange"], answer: 1, exp: "To help align a piston in a cylinder, the piston base is extended to form the piston skirt." },
+            { q: "What is the purpose of cooling fins cast into the underside of some pistons?", options: ["To reduce piston weight", "To mix air and fuel inside the piston", "To provide greater heat transfer to the engine oil", "To scrape excess oil off the walls"], answer: 2, exp: "Cooling fins are cast into the underside to provide for greater heat transfer to the engine oil." },
+            { q: "Piston heads are classified by design. Which of the following is a common type?", options: ["Flat", "Recessed", "Domed", "All of the above"], answer: 3, exp: "The most common types of head designs are flat, recessed, cupped, and domed." },
+            { q: "A cam ground piston is machined with a slightly oval shape. Which diameter is slightly LESS?", options: ["Diameter perpendicular to the piston boss", "Diameter parallel to the piston boss", "Diameter of the piston skirt", "Diameter of the piston head"], answer: 1, exp: "The diameter of the piston parallel to the piston boss is slightly less than the diameter perpendicular to it." },
+            { q: "Why do pistons expand more along the piston boss as they heat up?", options: ["Because of the added mass at the piston boss", "Because it is closer to the combustion heat", "Because engine oil collects there", "Because the piston pin expands rapidly"], answer: 0, exp: "Due to the added mass at the piston boss, most pistons expand more along the piston boss." },
+            { q: "What is the purpose of the oval shape in a cam ground piston?", options: ["To reduce friction on the cylinder walls", "To allow easier installation of rings", "To compensate for differential expansion and produce a round piston at normal temp", "To prevent blow-by gases"], answer: 2, exp: "This oval shape compensates for any differential expansion and produces a round piston at normal operating temperatures." },
+            
+            // PISTON RINGS & PINS
+            { q: "Piston rings perform all of the following functions EXCEPT:", options: ["Prevent leakage of gas pressure", "Reduce oil seepage into combustion chamber", "Transfer heat from piston to cylinder walls", "Secure the piston pin to the connecting rod"], answer: 3, exp: "Piston rings seal gas, reduce oil seepage, and transfer heat. Piston pins (not rings) secure the piston to the rod." },
+            { q: "If the piston ring gap clearance is insufficient, what will happen when the engine reaches operating temperature?", options: ["The gap will not close up enough to seal", "Ring faces bind against each other causing cylinder wall scoring", "The rings will shatter due to pressure", "Blow-by will increase significantly"], answer: 1, exp: "An insufficient gap will result in the ring faces binding against each other and the cylinder wall causing cylinder wall scoring." },
+            { q: "Why must piston ring gaps be staggered (offset) during installation?", options: ["To maintain the static balance of the piston", "To ensure they do not align and allow blow-by of gases", "To allow oil to flow evenly down the skirt", "To prevent the piston from becoming oval"], answer: 1, exp: "Ring gaps must be staggered to ensure they do not align. This helps prevent combustion gases from flowing past (blow-by)." },
+            { q: "What happens if combustion chamber gases flow past the rings into the crankcase (blow-by)?", options: ["Loss of power and increased oil consumption", "Cooler engine temperatures", "Decreased friction on the cylinder walls", "The engine runs more efficiently"], answer: 0, exp: "Blow-by results in a loss of power and increased oil consumption." },
+            { q: "Where are compression rings placed?", options: ["At the bottom of the piston skirt", "Immediately below the compression rings", "In the ring grooves immediately below the piston head", "Inside the piston pin boss"], answer: 2, exp: "Compression rings prevent gas escape and are placed in the ring grooves immediately below the piston head." },
+            { q: "What is the primary purpose of oil control rings?", options: ["To seal the combustion chamber gases", "To regulate the thickness of the oil film on the cylinder wall", "To scrape all oil off the cylinder wall", "To provide lubrication to the piston pin"], answer: 1, exp: "The primary purpose of oil control rings is to regulate the thickness of the oil film on the cylinder wall." },
+            { q: "How do oil control rings return excess oil to the crankcase?", options: ["Through a hollow passageway in the connecting rod", "By pushing it over the piston head", "Through small holes drilled in the piston ring grooves or ring lands", "By forcing it past the compression rings"], answer: 2, exp: "To allow the ring to remove excess oil and return it, small holes are drilled in the piston ring grooves or lands." },
+            { q: "Which ring usually has a beveled face and is installed in a groove at the bottom of the piston skirt?", options: ["Compression ring", "Oil control ring", "Oil scraper (wiper) ring", "Step joint ring"], answer: 2, exp: "An oil scraper ring (or wiper ring) usually has a beveled face and is installed in a ring groove at the bottom of the piston skirt." },
+            { q: "If too much oil enters the combustion chamber, it burns and leaves a thick carbon coating. This buildup can cause:", options: ["Spark plug misfiring", "Detonation", "Preignition", "All of the above"], answer: 3, exp: "Carbon buildup can cause spark plug misfiring as well as detonation, preignition, or excessive oil consumption." },
+            { q: "A typical piston pin is machined in the form of a tube from what specific material?", options: ["Aluminum alloy", "Solid bronze", "Case-hardened nickel-steel alloy forging", "Cast iron"], answer: 2, exp: "A typical piston pin is machined in the form of a tube from a nickel-steel alloy forging that is case-hardened." },
+            { q: "Why are piston pins sometimes called wrist pins?", options: ["Because they are the size of a human wrist", "Because of the similarity between their relative motions and that of a human arm", "Because they flick back and forth rapidly", "Because early mechanics installed them by hand"], answer: 1, exp: "They are called wrist pins because of the similarity between the relative motions of the piston/rod and that of the human arm." },
+            { q: "Which type of piston pin is held tightly in place by a setscrew that prevents movement?", options: ["Stationary piston pin", "Semi-floating piston pin", "Full-floating piston pin", "Articulated piston pin"], answer: 0, exp: "Stationary piston pins are held tightly in place by a setscrew that prevents movement." },
+            { q: "Which type of piston pin is retained stationary in the connecting rod by a set clamp that engages a slot in the pin?", options: ["Stationary", "Semi-floating", "Full-floating", "Offset"], answer: 1, exp: "Semi-floating piston pins are retained stationary in the connecting rod by a set clamp that engages a slot in the pin." },
+            { q: "Which type of piston pin is free to rotate in BOTH the connecting rod and the piston, and is used in most modern aircraft engines?", options: ["Stationary", "Semi-floating", "Full-floating", "Articulated"], answer: 2, exp: "Full-floating piston pins are free to rotate in both the connecting rod and the piston, and are used in most modern aircraft engines." }
+        ];
 
-            if (tabId === 'summary') {
-                summaryTab.classList.add('nav-active');
-                quizTab.classList.remove('nav-active');
+        let answeredQuestions = new Set();
+        let currentScore = 0;
+
+        // Initialize Application
+        window.onload = () => {
+            renderQuiz();
+        };
+
+        function renderQuiz() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            
+            quizData.forEach((qObj, qIndex) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-slate-200 transition-all duration-300 relative overflow-hidden';
+                questionDiv.id = `q-card-${qIndex}`;
                 
-                summarySec.classList.remove('hidden');
-                quizSec.classList.add('hidden');
-                scoreMeter.classList.add('hidden');
+                let html = `
+                    <div class="flex items-start gap-4 mb-5 relative z-10">
+                        <div class="flex-shrink-0 bg-brand-50 text-brand-600 font-black rounded-xl w-12 h-12 flex items-center justify-center text-lg border border-brand-100 shadow-inner">
+                            ${qIndex + 1}
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-800 pt-2 leading-tight">${qObj.q}</h3>
+                    </div>
+                    <div class="space-y-3 pl-0 sm:pl-16 relative z-10">
+                `;
+
+                qObj.options.forEach((opt, oIndex) => {
+                    const inputId = `q${qIndex}_o${oIndex}`;
+                    html += `
+                        <label for="${inputId}" id="label-${qIndex}-${oIndex}" class="option-label relative flex items-start cursor-pointer group">
+                            <input type="radio" name="question${qIndex}" id="${inputId}" value="${oIndex}" class="sr-only" onchange="handleAnswer(${qIndex}, ${oIndex})">
+                            <div class="w-full px-5 py-4 rounded-2xl border-2 border-slate-100 group-hover:border-brand-300 group-hover:bg-brand-50/30 transition-all flex items-center gap-4 bg-white shadow-sm" id="box-${qIndex}-${oIndex}">
+                                <div class="radio-indicator w-6 h-6 rounded-full border-2 border-slate-300 flex-shrink-0 relative bg-white"></div>
+                                <span class="text-slate-700 font-medium md:text-lg">${opt}</span>
+                            </div>
+                        </label>
+                    `;
+                });
+
+                html += `</div>
+                    <!-- Feedback Area (Hidden initially) -->
+                    <div id="feedback-${qIndex}" class="hidden pl-0 sm:pl-16 mt-5 relative z-10">
+                        <div class="rounded-2xl p-5 border shadow-sm flex flex-col gap-2" id="feedback-box-${qIndex}">
+                            <div class="flex items-center gap-2 font-bold text-lg" id="feedback-title-${qIndex}"></div>
+                            <p class="text-slate-700 font-medium text-sm md:text-base mt-1" id="feedback-exp-${qIndex}"></p>
+                        </div>
+                    </div>
+                `;
+                
+                questionDiv.innerHTML = html;
+                container.appendChild(questionDiv);
+            });
+        }
+
+        function handleAnswer(qIndex, selectedIndex) {
+            // Prevent multiple answers
+            if (answeredQuestions.has(qIndex)) return;
+            
+            const qObj = quizData[qIndex];
+            const isCorrect = (selectedIndex === qObj.answer);
+            
+            // 1. Lock Question Group
+            answeredQuestions.add(qIndex);
+            const radios = document.getElementsByName(`question${qIndex}`);
+            radios.forEach(r => {
+                r.disabled = true;
+                document.getElementById(`label-${qIndex}-${r.value}`).classList.add('disabled', 'cursor-default');
+                document.getElementById(`label-${qIndex}-${r.value}`).classList.remove('cursor-pointer', 'group');
+            });
+
+            // 2. Style Options
+            const selectedBox = document.getElementById(`box-${qIndex}-${selectedIndex}`);
+            const correctBox = document.getElementById(`box-${qIndex}-${qObj.answer}`);
+            const qCard = document.getElementById(`q-card-${qIndex}`);
+
+            if (isCorrect) {
+                currentScore++;
+                selectedBox.classList.add('status-correct');
+                selectedBox.classList.remove('border-slate-100');
+                qCard.classList.add('border-green-200');
             } else {
-                quizTab.classList.add('nav-active');
-                summaryTab.classList.remove('nav-active');
-                
-                summarySec.classList.add('hidden');
-                quizSec.classList.remove('hidden');
-                scoreMeter.classList.remove('hidden');
+                selectedBox.classList.add('status-incorrect');
+                selectedBox.classList.remove('border-slate-100');
+                // Highlight correct answer
+                correctBox.classList.add('status-correct', 'ring-2', 'ring-green-400', 'ring-offset-2');
+                correctBox.classList.remove('border-slate-100');
+                qCard.classList.add('border-red-200');
             }
+
+            // 3. Show Explanation Feedback
+            const feedbackArea = document.getElementById(`feedback-${qIndex}`);
+            const feedbackBox = document.getElementById(`feedback-box-${qIndex}`);
+            const feedbackTitle = document.getElementById(`feedback-title-${qIndex}`);
+            const feedbackExp = document.getElementById(`feedback-exp-${qIndex}`);
+
+            feedbackArea.classList.remove('hidden');
+            feedbackArea.classList.add('animate-[fadeIn_0.3s_ease-out]');
+
+            if (isCorrect) {
+                feedbackBox.classList.add('bg-green-50', 'border-green-200');
+                feedbackTitle.innerHTML = `<span class="text-green-800">✓ Correct!</span>`;
+            } else {
+                feedbackBox.classList.add('bg-red-50', 'border-red-200');
+                feedbackTitle.innerHTML = `<span class="text-red-800">✗ Incorrect. The answer is: ${qObj.options[qObj.answer]}</span>`;
+            }
+            
+            feedbackExp.innerHTML = `<strong>Reviewer Note:</strong> ${qObj.exp}`;
+
+            // 4. Update Progress
+            updateProgress();
+
+            // 5. Scroll logic (smooth UX)
+            if (qIndex < quizData.length - 1) {
+                setTimeout(() => {
+                    const nextCard = document.getElementById(`q-card-${qIndex + 1}`);
+                    const yOffset = -120; // offset for sticky header
+                    const y = nextCard.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                    window.scrollTo({top: y, behavior: 'smooth'});
+                }, 800);
+            }
+        }
+
+        function updateProgress() {
+            const count = answeredQuestions.size;
+            const total = quizData.length;
+            
+            document.getElementById('answered-count').innerText = count;
+            document.getElementById('current-score').innerText = currentScore;
+            
+            const percentage = (count / total) * 100;
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+
+            if (count === total) {
+                document.getElementById('finish-quiz-area').classList.remove('hidden');
+                setTimeout(() => {
+                    document.getElementById('finish-quiz-area').scrollIntoView({behavior: 'smooth', block: 'center'});
+                }, 500);
+            }
+        }
+
+        function showFinalResults() {
+            const modal = document.getElementById('results-modal');
+            const modalContent = document.getElementById('modal-content');
+            const scoreEl = document.getElementById('final-score');
+            const percentageEl = document.getElementById('score-percentage');
+            const feedbackEl = document.getElementById('feedback-message');
+
+            scoreEl.innerText = currentScore;
+            const finalPercent = Math.round((currentScore / 50) * 100);
+            percentageEl.innerText = `${finalPercent}% Accuracy`;
+            
+            if (currentScore >= 45) {
+                feedbackEl.innerText = "Outstanding! You have mastered the details of Crankshafts and Pistons.";
+                percentageEl.className = "mt-2 text-sm font-bold tracking-wide text-green-600";
+            } else if (currentScore >= 38) {
+                feedbackEl.innerText = "Great job! You have a very solid understanding of the material.";
+                percentageEl.className = "mt-2 text-sm font-bold tracking-wide text-blue-600";
+            } else if (currentScore >= 25) {
+                feedbackEl.innerText = "Good effort. Review the explanations on the questions you missed to sharpen your knowledge.";
+                percentageEl.className = "mt-2 text-sm font-bold tracking-wide text-yellow-600";
+            } else {
+                feedbackEl.innerText = "You might need to spend more time with the reviewer tab before your test tomorrow.";
+                percentageEl.className = "mt-2 text-sm font-bold tracking-wide text-red-600";
+            }
+
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                modalContent.classList.remove('scale-90', 'translate-y-8');
+                modalContent.classList.add('scale-100', 'translate-y-0');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('results-modal');
+            const modalContent = document.getElementById('modal-content');
+            
+            modalContent.classList.remove('scale-100', 'translate-y-0');
+            modalContent.classList.add('scale-90', 'translate-y-8');
+            setTimeout(() => {
+                modal.classList.add('opacity-0', 'pointer-events-none');
+            }, 300);
+        }
+
+        function resetQuiz() {
+            closeModal();
+            answeredQuestions.clear();
+            currentScore = 0;
+            
+            document.getElementById('answered-count').innerText = '0';
+            document.getElementById('current-score').innerText = '0';
+            document.getElementById('progress-bar').style.width = '0%';
+            document.getElementById('finish-quiz-area').classList.add('hidden');
+            
+            renderQuiz();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // Complete 50-Item Dataset
-        const quizData = [
-            { q: "According to Prof. Martinez, what artworks specifically show the physical environment?", options: ["Figures and Portraits", "Landscapes, seascapes, cityscapes", "Still life and everyday life", "History and legend"], ans: 1 },
-            { q: "Which of the following is an example of 'Still Life' based on the presentation?", options: ["A nude human body", "People performing usual tasks", "Pots and pans on a kitchen table", "A mythological character"], ans: 2 },
-            { q: "What are considered the 'earliest known paintings'?", options: ["Representations of animals", "Landscapes of ancient cities", "Portraits of tribal leaders", "Religious deities"], ans: 0 },
-            { q: "A realistic likeness of a person in sculpture, painting, drawing, or print is classified as a:", options: ["Figure", "Portrait", "Still Life", "Fantasy"], ans: 1 },
-            { q: "What is described as the 'traditional chief subject of artists'?", options: ["Everyday Life", "History", "Religion", "Figures showing the human body"], ans: 3 },
-            { q: "If an artist observes people going about their usual ways and performing their usual tasks, what kind of subject is this?", options: ["Everyday Life", "History and Legend", "Social Description", "Dreams and Fantasies"], ans: 0 },
-            { q: "Which kind of subject 'pictures the mysteries behind the folk stories'?", options: ["History", "Legend", "Religion", "Mythology"], ans: 1 },
-            { q: "What is a primary purpose of Religion and Mythology as an art subject?", options: ["To instruct and convert non-believers", "To display political power", "To show the physical environment", "To create a realistic likeness"], ans: 0 },
-            { q: "According to the specific details on 'Dreams and Fantasies', how is a dream picture classified?", options: ["Only if it is completely abstract", "If the figure suggests the strange and the absurd", "If it represents inanimate objects", "If it shows a significant scene in the past"], ans: 1 },
-            { q: "What is the definition of 'Design' according to the Principles of Design presentation?", options: ["The realistic likeness of a person", "A plan or arrangement of line, form, mass, color, and space in a pattern", "The observation of everyday life", "The act of influencing social behavior"], ans: 1 },
-            { q: "A design created as a preparatory stage for a work of art is often called a:", options: ["Finished work", "Drawing or cartoon", "Sculpture", "Social description"], ans: 1 },
-            { q: "Design can serve a functional purpose OR purely provide:", options: ["Aesthetic pleasure", "Historical data", "Religious instruction", "Financial gain"], ans: 0 },
-            { q: "Which of the following is NOT a main sub-category of the Social Function of Art?", options: ["Influencing Social Behavior", "Display and Celebration", "Architecture", "Social Description"], ans: 2 },
-            { q: "Political propaganda and satire fall under which specific function of art?", options: ["Personal Function", "Physical Function", "Influencing Social Behavior", "Community Planning"], ans: 2 },
-            { q: "Artworks designed to serve a physical need, like tools and furniture, fall under:", options: ["Form and Function", "Social Description", "Display and Celebration", "Everyday Life"], ans: 0 },
-            { q: "According to the exact presentation notes, WHY do many functional things remain the same in shape throughout the years?", options: ["Because artists are unoriginal", "Because their functional requirements do not allow for greater variations in their form", "Because the materials are too expensive to change", "Because society rejects new designs"], ans: 1 },
-            { q: "Complete the exact quote from the Physical Functions presentation: 'Time has proved that their designs best enable them to...'", options: ["look beautiful.", "accomplish their purpose.", "influence social behavior.", "sell for higher prices."], ans: 1 },
-            { q: "Designing buildings specifically falls under which physical function?", options: ["Community Planning", "Form and Function", "Architecture", "Display and Celebration"], ans: 2 },
-            { q: "Residential areas are a sub-category of which Physical Function?", options: ["Form and Function", "Architecture", "Community Planning", "Social Description"], ans: 2 },
-            { q: "Art used as a therapeutic tool for the artist is an example of:", options: ["Physical Function", "Social Function", "Personal Function", "Mythological Function"], ans: 2 },
-            { q: "Which element of art is a continuous mark made on a surface?", options: ["Shape", "Line", "Color", "Texture"], ans: 1 },
-            { q: "Which element refers to an enclosed two-dimensional area?", options: ["Form", "Space", "Line", "Shape"], ans: 3 },
-            { q: "How does 'Form' differ from 'Shape' in art elements?", options: ["Form is 2D, Shape is 3D", "Form has height, width, and depth (3D)", "Form refers to color, Shape refers to line", "There is no difference"], ans: 1 },
-            { q: "The distance or area between, around, above, below, or within things is called:", options: ["Texture", "Value", "Space", "Balance"], ans: 2 },
-            { q: "Positive and negative areas refer to which element of art?", options: ["Color", "Space", "Line", "Value"], ans: 1 },
-            { q: "Which property of color refers to its lightness or darkness?", options: ["Hue", "Intensity", "Value", "Texture"], ans: 2 },
-            { q: "Hue, Value, and Intensity are properties of which element?", options: ["Space", "Color", "Form", "Texture"], ans: 1 },
-            { q: "The surface quality or 'feel' of an object is known as:", options: ["Value", "Space", "Texture", "Shape"], ans: 2 },
-            { q: "Which type of subject would 'dishes of food on a dining table' fall under?", options: ["Everyday Life", "Still Life", "Landscapes", "History"], ans: 1 },
-            { q: "A painting showing the human body (nude or clothed) is called a:", options: ["Portrait", "Figure", "Still Life", "Fantasy"], ans: 1 },
-            { q: "If an artwork documents a significant scene from the past, it is classified as:", options: ["Legend", "History", "Everyday Life", "Social Description"], ans: 1 },
-            { q: "Rituals and festivals fall under which specific function of art?", options: ["Influencing Social Behavior", "Display and Celebration", "Social Description", "Personal Function"], ans: 1 },
-            { q: "Which of the following refers to a design extended to include the finished work of art?", options: ["Preparatory stages", "Compositional elements", "Community planning", "Physical requirements"], ans: 1 },
-            { q: "According to the syllabus header, for which School Year are these materials?", options: ["SY 2025-2026", "SY 2026-2027", "SY 2024-2025", "SY 2023-2024"], ans: 1 },
-            { q: "Who is the professor cited in the 'Kinds of Subject in Art' presentation?", options: ["Prof. Juan Luna", "Prof. Angelito L. Martinez", "Prof. Jose Rizal", "Prof. Fernando Amorsolo"], ans: 1 },
-            { q: "A realistic representation of a lifelike situation that contains strange or absurd figures is a:", options: ["Portrait", "Everyday Life", "Dream and Fantasy", "History"], ans: 2 },
-            { q: "Industrial designs fall under which concept?", options: ["Religion and Mythology", "Design serving a functional purpose", "Preparatory stages", "Display and Celebration"], ans: 1 },
-            { q: "In the context of physical functions, what prevents an object's shape from having 'greater variations' over time?", options: ["Aesthetic pleasure", "Functional requirements", "Social behavior", "The artist's dream"], ans: 1 },
-            { q: "Which is an example of 'Social Description' as a function of art?", options: ["A self-portrait", "A teapot", "A painting depicting living conditions during the Industrial Revolution", "A geometric pattern"], ans: 2 },
-            { q: "Which element of art can be tactile (actual) or visual (implied)?", options: ["Line", "Color", "Texture", "Shape"], ans: 2 },
-            { q: "Which element is derived from reflected light?", options: ["Space", "Form", "Color", "Value"], ans: 2 },
-            { q: "A geometric area like a circle or square is an example of:", options: ["Organic Form", "Geometric Shape", "Negative Space", "Actual Texture"], ans: 1 },
-            { q: "The term used for a preliminary design that may later become a finished work is a:", options: ["Figure", "Cartoon or Drawing", "Still Life", "Architecture"], ans: 1 },
-            { q: "What distinguishes 'Legend' from 'History' as a subject in art?", options: ["History is religious, Legend is secular", "History shows a significant past scene, Legend pictures mysteries behind folk stories", "History uses animals, Legend uses figures", "There is no distinction"], ans: 1 },
-            { q: "Art designed to 'inspire feelings of devotion' belongs to which subject?", options: ["Religion and Mythology", "Dreams and Fantasies", "Everyday Life", "Portraits"], ans: 0 },
-            { q: "A painting showing people planting rice in a field would be classified as:", options: ["Still Life", "Everyday Life", "Dreams and Fantasies", "Cityscape"], ans: 1 },
-            { q: "According to Prof. Martinez, 'Seascapes' belong to which category?", options: ["Physical Environment / Landscapes", "Everyday Life", "Still Life", "Legend"], ans: 0 },
-            { q: "Which sub-category of physical functions deals with organizing neighborhoods?", options: ["Form and Function", "Architecture", "Community Planning", "Display"], ans: 2 },
-            { q: "A design created 'purely to provide aesthetic pleasure' serves what kind of need?", options: ["Non-functional / Aesthetic", "Functional / Industrial", "Social / Propaganda", "Physical / Architectural"], ans: 0 },
-            { q: "What is the ultimate proof that a functional design is successful, according to the presentation?", options: ["It wins awards", "Time has proved that their designs best enable them to accomplish their purpose", "It is expensive", "It has many variations"], ans: 1 }
-        ];
-
-        let currentScore = 0;
-        let answeredQuestions = 0;
-
-        const quizContainer = document.getElementById('quiz-container');
-
-        quizData.forEach((item, index) => {
-            const qDiv = document.createElement('div');
-            // Brutalist styling for the card container
-            qDiv.className = 'bg-paper border-2 border-ink p-5 relative overflow-hidden';
-            qDiv.id = `q-block-${index}`;
+        function switchTab(tabId) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
             
-            const qTitle = document.createElement('h3');
-            qTitle.className = 'font-bold text-lg leading-tight mb-5 relative z-10';
-            qTitle.innerHTML = `<span class="text-exhibition mr-2">${index + 1}.</span>${item.q}`;
-            qDiv.appendChild(qTitle);
-
-            const optionsGrid = document.createElement('div');
-            optionsGrid.className = 'flex flex-col gap-3 relative z-10';
-
-            item.options.forEach((opt, optIndex) => {
-                const btn = document.createElement('button');
-                // Massive, thick touch targets specifically for mobile ergonomic tapping
-                btn.className = 'opt-btn w-full text-left p-4 bg-paper border-2 border-gray-300 font-medium text-ink active:border-ink';
-                btn.innerText = opt;
-                
-                btn.onclick = () => handleAnswer(index, optIndex, btn, optionsGrid, item.ans);
-                optionsGrid.appendChild(btn);
-            });
-
-            qDiv.appendChild(optionsGrid);
-            quizContainer.appendChild(qDiv);
-        });
-
-        function handleAnswer(qIndex, selectedIndex, btnElement, gridElement, correctIndex) {
-            const buttons = gridElement.querySelectorAll('button');
-            buttons.forEach(b => b.disabled = true);
-
-            if (selectedIndex === correctIndex) {
-                btnElement.classList.add('correct-ans');
-                currentScore++;
-                updateScore();
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabId + '-tab').classList.add('active');
+            
+            const btnReviewer = document.getElementById('tab-btn-reviewer');
+            const btnQuiz = document.getElementById('tab-btn-quiz');
+            const activeClasses = 'flex-1 md:flex-none px-4 md:px-6 py-2.5 rounded-lg text-sm font-bold transition-all bg-white text-brand-600 shadow-sm flex items-center justify-center gap-2';
+            const inactiveClasses = 'flex-1 md:flex-none px-4 md:px-6 py-2.5 rounded-lg text-sm font-bold transition-all text-slate-500 hover:text-slate-700 flex items-center justify-center gap-2';
+            
+            if(tabId === 'reviewer') {
+                btnReviewer.className = activeClasses;
+                btnQuiz.className = inactiveClasses;
             } else {
-                btnElement.classList.add('wrong-ans');
-                buttons[correctIndex].classList.add('correct-ans');
+                btnQuiz.className = activeClasses;
+                btnReviewer.className = inactiveClasses;
             }
-
-            answeredQuestions++;
-            if(answeredQuestions === quizData.length) {
-                document.getElementById('quiz-completion').classList.remove('hidden');
-                document.getElementById('final-score-text').innerText = `${currentScore} / 50`;
-            }
-        }
-
-        function updateScore() {
-            const scoreCount = document.getElementById('score-count');
-            scoreCount.innerText = currentScore;
-            
-            // Pop animation on score
-            const container = scoreCount.parentElement;
-            container.style.transition = 'all 0.3s ease';
-            container.style.transform = 'scale(1.15)';
-            container.style.backgroundColor = '#059669';
-            setTimeout(() => {
-                container.style.transform = 'scale(1)';
-                container.style.backgroundColor = '#111111';
-            }, 300);
         }
     </script>
 </body>
