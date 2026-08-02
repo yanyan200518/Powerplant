@@ -1,651 +1,1437 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Powerplant 1: Crankshafts, Connecting Rods & Pistons</title>
-    
-    <!-- Load Tailwind CSS and Typography Plugin -->
-    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
-    
-    <!-- Load Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Powerplant 1 Reviewer — Cylinders/Valves & Accessory Section/Prop Reduction Gears</title>
+<style>
+:root{
+  --black:#000000;
+  --white:#ffffff;
+  --red:#c0392b;
+  --red-bg:#fdecea;
+  --green:#1e8449;
+  --green-bg:#eafaf1;
+  --grey:#f2f2f2;
+  --grey-border:#cccccc;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:'Segoe UI',Arial,Helvetica,sans-serif;
+  background:var(--white);
+  color:var(--black);
+  line-height:1.5;
+}
+header{
+  background:var(--black);
+  color:var(--white);
+  padding:22px 16px;
+  text-align:center;
+}
+header h1{
+  margin:0 0 6px 0;
+  font-size:1.5rem;
+  letter-spacing:0.5px;
+}
+header p{
+  margin:0;
+  font-size:0.85rem;
+  color:#dddddd;
+}
+.tabs{
+  display:flex;
+  border-bottom:3px solid var(--black);
+  position:sticky;
+  top:0;
+  background:var(--white);
+  z-index:10;
+}
+.tab-btn{
+  flex:1;
+  padding:14px;
+  background:var(--grey);
+  border:none;
+  border-right:1px solid var(--grey-border);
+  font-size:1rem;
+  font-weight:700;
+  cursor:pointer;
+  color:var(--black);
+}
+.tab-btn:last-child{border-right:none;}
+.tab-btn.active{
+  background:var(--black);
+  color:var(--white);
+}
+.tab-content{display:none;max-width:900px;margin:0 auto;padding:18px 16px 60px;}
+.tab-content.active{display:block;}
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] },
-                    colors: {
-                        brand: {
-                            50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc',
-                            400: '#38bdf8', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1',
-                            800: '#075985', 900: '#0c4a6e',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+/* Reviewer styles */
+.module-title{
+  background:var(--black);
+  color:var(--white);
+  padding:10px 14px;
+  margin:28px 0 12px;
+  font-size:1.2rem;
+  font-weight:700;
+}
+.module-title:first-child{margin-top:6px;}
+.section{
+  border:1px solid var(--black);
+  border-radius:4px;
+  margin-bottom:14px;
+  overflow:hidden;
+}
+.section-head{
+  background:var(--grey);
+  padding:10px 14px;
+  font-weight:700;
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--grey-border);
+}
+.section-head .arrow{transition:transform 0.2s;}
+.section.collapsed .section-head{border-bottom:none;}
+.section.collapsed .section-body{display:none;}
+.section.collapsed .arrow{transform:rotate(-90deg);}
+.section-body{padding:12px 14px;font-size:0.95rem;}
+.section-body ul{margin:6px 0;padding-left:20px;}
+.section-body li{margin-bottom:6px;}
+.section-body table{width:100%;border-collapse:collapse;margin:8px 0;font-size:0.9rem;}
+.section-body th,.section-body td{border:1px solid var(--black);padding:6px 8px;text-align:left;vertical-align:top;}
+.section-body th{background:var(--black);color:var(--white);}
+.key{font-weight:700;background:#fff3cd;padding:0 3px;border:1px solid #e6c200;border-radius:2px;}
+.callout{
+  border:2px solid var(--red);
+  background:var(--red-bg);
+  border-radius:4px;
+  padding:12px 14px;
+  margin:14px 0 22px;
+}
+.callout h3{margin:0 0 8px 0;color:var(--red);font-size:1rem;}
+.callout ul{margin:0;padding-left:20px;}
+.callout li{margin-bottom:5px;font-size:0.92rem;}
+.expand-all-bar{
+  display:flex;
+  gap:8px;
+  margin-bottom:14px;
+}
+.expand-all-bar button{
+  flex:1;
+  padding:8px;
+  border:1px solid var(--black);
+  background:var(--white);
+  font-weight:700;
+  cursor:pointer;
+  border-radius:4px;
+}
+.expand-all-bar button:hover{background:var(--grey);}
 
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f1f5f9;
-            -webkit-tap-highlight-color: transparent;
-        }
-        
-        /* Smooth scrolling */
-        html { scroll-behavior: smooth; }
+/* Quiz styles */
+.score-bar{
+  position:sticky;
+  top:53px;
+  background:var(--white);
+  border:2px solid var(--black);
+  border-radius:6px;
+  padding:10px 14px;
+  margin-bottom:16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-weight:700;
+  z-index:9;
+}
+.score-bar .bar-track{
+  flex:1;
+  height:10px;
+  background:var(--grey);
+  border:1px solid var(--black);
+  border-radius:5px;
+  margin:0 12px;
+  overflow:hidden;
+}
+.score-bar .bar-fill{
+  height:100%;
+  width:0%;
+  background:var(--green);
+  transition:width 0.3s;
+}
+.quiz-q{
+  border:1px solid var(--black);
+  border-radius:4px;
+  margin-bottom:14px;
+  padding:12px 14px;
+}
+.quiz-q .qnum{font-weight:700;margin-bottom:6px;}
+.quiz-q .qtext{margin-bottom:10px;}
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #f8fafc; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+.review-media{
+  margin-top:10px;
+  border:1px solid var(--grey-border);
+  border-radius:4px;
+  overflow:hidden;
+  background:var(--white);
+}
+.review-media img{
+  display:block;
+  width:100%;
+  max-height:300px;
+  object-fit:contain;
+  background:var(--white);
+}
+.review-media figcaption{
+  border-top:1px solid var(--grey-border);
+  padding:7px 9px;
+  font-size:0.78rem;
+  color:#444444;
+}
+.review-media a{color:#000000;}
 
-        /* Tab Transition */
-        .tab-content { display: none; animation: fadeIn 0.4s ease-out forwards; opacity: 0; transform: translateY(10px); }
-        .tab-content.active { display: block; }
-        
-        @keyframes fadeIn {
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Quiz Card Interactions */
-        .option-label { transition: all 0.2s ease-in-out; }
-        .option-label:not(.disabled):active { transform: scale(0.98); }
-        
-        /* Custom styling for correct/incorrect visual feedback */
-        .status-correct { background-color: #f0fdf4; border-color: #22c55e; color: #166534; }
-        .status-incorrect { background-color: #fef2f2; border-color: #ef4444; color: #991b1b; }
-        
-        .radio-indicator { transition: all 0.2s; }
-        .status-correct .radio-indicator { background-color: #22c55e; border-color: #22c55e; }
-        .status-correct .radio-indicator::after {
-            content: '✓'; font-family: sans-serif; font-weight: 900;
-            color: white; font-size: 14px; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-        }
-        .status-incorrect .radio-indicator { background-color: #ef4444; border-color: #ef4444; }
-        .status-incorrect .radio-indicator::after {
-            content: '✗'; font-family: sans-serif; font-weight: 900;
-            color: white; font-size: 14px; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-        }
-    </style>
+.choice{
+  display:block;
+  width:100%;
+  text-align:left;
+  padding:9px 12px;
+  margin-bottom:6px;
+  border:1px solid var(--black);
+  background:var(--white);
+  border-radius:4px;
+  cursor:pointer;
+  font-size:0.95rem;
+}
+.choice:hover:not(:disabled){background:var(--grey);}
+.choice.correct{background:var(--green-bg);border-color:var(--green);color:var(--green);font-weight:700;}
+.choice.incorrect{background:var(--red-bg);border-color:var(--red);color:var(--red);font-weight:700;}
+.choice:disabled{cursor:default;}
+.explain{
+  margin-top:8px;
+  padding:8px 10px;
+  border-left:4px solid var(--black);
+  background:var(--grey);
+  font-size:0.88rem;
+  display:none;
+}
+.explain.show{display:block;}
+.quiz-controls{
+  display:flex;
+  gap:10px;
+  margin:20px 0 40px;
+}
+.quiz-controls button{
+  flex:1;
+  padding:12px;
+  border:2px solid var(--black);
+  border-radius:4px;
+  font-weight:700;
+  font-size:1rem;
+  cursor:pointer;
+  background:var(--black);
+  color:var(--white);
+}
+.quiz-controls button.secondary{
+  background:var(--white);
+  color:var(--black);
+}
+.results-banner{
+  display:none;
+  border:2px solid var(--black);
+  border-radius:6px;
+  padding:16px;
+  text-align:center;
+  margin-bottom:20px;
+  font-weight:700;
+  font-size:1.1rem;
+}
+.results-banner.show{display:block;}
+</style>
 </head>
-<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+<body>
 
-    <header class="bg-white shadow-sm sticky top-0 z-50">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row justify-between items-center py-3 md:py-4 gap-3">
-                <div class="flex items-center gap-3 w-full md:w-auto justify-center md:justify-start">
-                    <div>
-                        <h1 class="text-lg md:text-xl font-bold text-slate-900 leading-none">Powerplant 1</h1>
-                        <span class="text-xs md:text-sm font-medium text-slate-500">Comprehensive Reviewer & Quiz</span>
-                    </div>
-                </div>
-                
-                <!-- Tab Controls -->
-                <div class="flex bg-slate-100 p-1.5 rounded-xl w-full md:w-auto shadow-inner">
-                    <button onclick="switchTab('reviewer')" id="tab-btn-reviewer" class="flex-1 md:flex-none px-4 md:px-6 py-2.5 rounded-lg text-sm font-bold transition-all bg-white text-brand-600 shadow-sm flex items-center justify-center gap-2">
-                        <span class="hidden sm:inline">Reviewer</span><span class="sm:hidden">Read</span>
-                    </button>
-                    <button onclick="switchTab('quiz')" id="tab-btn-quiz" class="flex-1 md:flex-none px-4 md:px-6 py-2.5 rounded-lg text-sm font-bold transition-all text-slate-500 hover:text-slate-700 flex items-center justify-center gap-2">
-                        Quiz
-                    </button>
-                </div>
-            </div>
-        </div>
-    </header>
+<header>
+<h1>POWERPLANT 1 REVIEWER</h1>
+<p>Module 6: Cylinders &amp; Valves &nbsp;|&nbsp; Module 7: Accessory Section &amp; Propeller Reduction Gears — Engr. Raul Ramiro Silva</p>
+</header>
 
-    <main class="flex-1 w-full max-w-5xl mx-auto pb-24">
-        
-        <!-- REVIEWER TAB -->
-        <section id="reviewer-tab" class="tab-content active px-4 sm:px-6 lg:px-8 py-6 md:py-10">
-            
-            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8 md:p-12">
-                
-                <div class="text-center mb-10">
-                    <span class="text-brand-600 font-bold tracking-wider uppercase text-sm">Study Material</span>
-                    <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2 mb-4">Crankshafts, Connecting Rods & Pistons</h1>
-                    <p class="text-slate-500 max-w-2xl mx-auto">A highly detailed study guide containing all specifics required for the Powerplant 1 examination.</p>
-                </div>
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('reviewer')">REVIEWER</button>
+  <button class="tab-btn" onclick="switchTab('quiz')" id="quizTabBtn">QUIZ</button>
+</div>
 
-                <div class="prose prose-slate prose-brand max-w-none prose-headings:font-bold prose-h2:text-2xl prose-h3:text-xl prose-img:rounded-xl">
-                    
-                    <h2 class="border-b-2 border-slate-100 pb-2 text-brand-700">1. Crankshafts</h2>
-                    <p>The crankshaft is the <strong>backbone of a reciprocating engine</strong>. Its main purpose is to <strong>transform the reciprocating motion</strong> of the pistons and connecting rods into <strong>rotary motion</strong> to turn a propeller.</p>
-                    
-                    <ul>
-                        <li><strong>Structure:</strong> A typical crankshaft can have as few as <strong>one throw or as many as eight</strong>. This varies depending on the number of cylinders and engine type.</li>
-                        <li><strong>Material:</strong> Because they must withstand high stress, they are generally forged from a strong alloy such as <strong>chromium-nickel molybdenum steel</strong>.</li>
-                    </ul>
+<!-- ================= REVIEWER TAB ================= -->
+<div id="reviewer" class="tab-content active">
 
-                    <h3>Parts of the Crankshaft</h3>
-                    <p>All crankshafts consist of three true main parts (Note: Counterweights and dampers are often installed to reduce engine vibration, but they are not considered true parts of the crankshaft itself).</p>
-                    
-                    <ol>
-                        <li><strong>Main Bearing Journal:</strong>
-                            <ul>
-                                <li>Also called <strong>main journals</strong>.</li>
-                                <li>They represent the <strong>centerline</strong> of a crankshaft.</li>
-                                <li><strong>Function:</strong> Support the crankshaft as it rotates in the main bearings, absorb operational loads, and transmit stress from the crankshaft to the crankcase.</li>
-                                <li><strong>Requirement:</strong> All crankshafts require <strong>at least two</strong> main journals.</li>
-                            </ul>
-                        </li>
-                        <li><strong>Crankpin:</strong>
-                            <ul>
-                                <li>Also called <strong>connecting-rod bearing journals</strong>.</li>
-                                <li><strong>Function:</strong> Serve as attachment points for the connecting rods.</li>
-                                <li><strong>Design:</strong> Most are forged directly into the crankshaft and are <strong>offset</strong> from the main bearing journal. This offset design means that any force applied to a crankpin in a direction other than parallel to the center line <strong>causes the crankshaft to rotate</strong>.</li>
-                                <li><strong>Hollow Construction:</strong> They are usually hollow to <strong>reduce total crankshaft weight</strong>, provide a <strong>passage for lubricating oil</strong>, and serve as a <strong>collection chamber for sludge, dirt, carbon deposits, and other foreign material</strong>.</li>
-                                <li><strong>Arrangement:</strong> On opposed engines, the number of crankpins must correspond with an engine's cylinder arrangement.</li>
-                            </ul>
-                        </li>
-                        <li><strong>Crank Cheek:</strong>
-                            <ul>
-                                <li>Also called <strong>crank arms</strong>.</li>
-                                <li><strong>Two crank cheeks</strong> are required to connect the crankpin to the crankshaft main journal.</li>
-                                <li><strong>Counterweight:</strong> In some designs, the cheek extends beyond the journal to form a counterweight that helps balance the crankshaft.</li>
-                                <li><strong>Oil Passageways:</strong> Most crank cheeks have drilled passageways that allow oil to flow from the main journal to the crankpin.</li>
-                            </ul>
-                        </li>
-                    </ol>
+<div class="expand-all-bar">
+  <button onclick="toggleAll(true)">Expand All</button>
+  <button onclick="toggleAll(false)">Collapse All</button>
+</div>
 
-                    <h3>Crankshaft Balance</h3>
-                    <p>Excessive engine vibration can cause metal structures to become fatigued and fail or wear excessively. Most crankshafts are balanced both statically and dynamically.</p>
-                    <ul>
-                        <li><strong>Static Balance:</strong> Balanced when the weight of the entire assembly is balanced around its axis of rotation. 
-                            <ul>
-                                <li><strong>Test:</strong> The outside main journals are placed on two <strong>knife edge balancing blocks</strong>. If the shaft tends to rotate toward any one position, it is out of static balance.</li>
-                            </ul>
-                        </li>
-                        <li><strong>Dynamic Balance:</strong> Refers to balancing the <strong>centrifugal forces</strong> created by rotation and the <strong>impact forces</strong> created by engine power impulses.
-                            <ul>
-                                <li><strong>Dynamic Damper:</strong> The most common means of dynamically balancing. It is a weight fastened to a crank cheek assembly in such a way that it is <strong>free to move back and forth in a small arc</strong>. Some utilize two or more, attached to different crank cheeks.</li>
-                                <li><strong>How it works:</strong> Each time a cylinder fires, a pulse makes the crankshaft flex. The damper <strong>oscillates (swings)</strong> in opposition to these vibrations each time a pulse is received, absorbing some of the force produced by the power impulse.</li>
-                            </ul>
-                        </li>
-                    </ul>
+<div class="module-title">MODULE 6 — CYLINDERS &amp; VALVES</div>
 
-                    <h3>Crankshaft Types</h3>
-                    <ul>
-                        <li>The type used depends on the number and arrangement of cylinders (e.g., single-throw, two-throw, four-throw, six-throw).</li>
-                        <li><strong>Single-Throw (360 degree crankshaft):</strong> The simplest type. Used on <strong>single-row radial engines</strong>. Consists of a single crankpin and two main journals supporting it. With a one-piece single-throw crankshaft, the entire crankshaft is <strong>cast as one solid piece</strong>.</li>
-                    </ul>
+<div class="section">
+  <div class="section-head" onclick="toggleSection(this)">A. Cylinder — Overview <span class="arrow">▼</span></div>
+  <div class="section-body">
+    <ul>
+      <li>Function: provides the <span class="key">combustion chamber</span> where burning and expansion of gases produce power.</li>
+      <li>Houses the <span class="key">piston and connecting rod assembly</span>, plus the valves and spark plugs.</li>
+      <li>Material requirement: must have <span class="key">good heat-conducting properties</span> for efficient cooling.</li>
+      <li>A typical air-cooled cylinder consists of: <span class="key">cylinder head, barrel, mounting flange, skirt, cooling fins, and valve assembly</span>.</li>
+      <li>On almost all modern engines, individual cylinders are cast as a component <span class="key">separate from the crankcase</span>; heads are <span class="key">permanently attached</span> during manufacturing.</li>
+    </ul>
+    <figure class="review-media">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cutaway%20of%20Lycoming%20IO-580%20engine%20AERO%20Friedrichshafen%202025-0693.jpg?width=760" alt="Cutaway aircraft piston engine" loading="lazy">
+      <figcaption><a href="https://commons.wikimedia.org/wiki/File:Cutaway_of_Lycoming_IO-580_engine_AERO_Friedrichshafen_2025-0693.jpg" target="_blank" rel="noopener">Cutaway Lycoming IO-580 engine, Wikimedia Commons</a></figcaption>
+    </figure>
+  </div>
+</div>
 
-                    <hr class="my-8">
+<div class="section">
+  <div class="section-head" onclick="toggleSection(this)">B. Cylinder Barrel <span class="arrow">▼</span></div>
+  <div class="section-body">
+    <ul>
+      <li>Machined from a <span class="key">forged blank</span>.</li>
+      <li><span class="key">Skirt</span> — projects into the crankcase.</li>
+      <li><span class="key">Mounting flange</span> — attaches cylinder to the crankcase.</li>
+      <li>Must possess <span class="key">good bearing characteristics</span> and <span class="key">high tensile strength</span>.</li>
+      <li>Exterior has thin <span class="key">cooling fins</span> machined into the cylinder wall.</li>
+      <li>Threads cut at the top of the barrel so it can be <span class="key">screwed into the cylinder head</span>.</li>
+      <li>Inside wall is continually subject to reciprocating motion of piston rings → most cylinder walls are <span class="key">hardened</span> to reduce wear and increase barrel life.</li>
+      <li>Two most common hardening methods: <span class="key">nitriding</span> and <span class="key">chrome plating</span>.</li>
+    </ul>
+  </div>
+</div>
 
-                    <h2 class="border-b-2 border-slate-100 pb-2 text-brand-700">2. Connecting Rods</h2>
-                    <p>The connecting rod is the link which <strong>transmits the force</strong> exerted on a piston to a crankshaft.</p>
-                    <ul>
-                        <li><strong>Material:</strong> Most are made of a <strong>durable steel alloy</strong>; however, <strong>aluminum</strong> can be used with low horsepower engines.</li>
-                        <li><strong>Ends:</strong> The end connecting to the crankshaft is the <strong>crankpin end</strong>; the end connecting to the piston is the <strong>piston end</strong>.</li>
-                    </ul>
+<div class="section">
+  <div class="section-head" onclick="toggleSection(this)">C. Nitriding vs. Chrome Plating <span class="arrow">▼</span></div>
+  <div class="section-body">
+    <table>
+      <tr><th>Nitriding</th><th>Chrome Plating</th></tr>
+      <tr>
+        <td>Form of <b>case hardening</b> — changes surface strength of steel by infusing metal with a hardening agent</td>
+        <td>Applies a <b>thin coating of chromium</b> to the inside of aircraft cylinder barrels</td>
+      </tr>
+      <tr>
+        <td>Barrel first ground to size/smoothness, then placed in a special furnace filled with <b>ammonia gas</b></td>
+        <td>Process is known as <b>electroplating</b></td>
+      </tr>
+      <tr>
+        <td>Drawback: does <b>not hold oil</b> for extended periods of time</td>
+        <td>Advantage: less susceptible to <b>rust/corrosion</b> due to chromium's natural corrosion resistance</td>
+      </tr>
+    </table>
+  </div>
+</div>
 
-                    <h3>Types of Connecting Rod Assemblies</h3>
-                    <ol>
-                        <li><strong>Plain Connecting Rod:</strong>
-                            <ul>
-                                <li>Used in <strong>opposed and in-line engines</strong>.</li>
-                                <li><strong>Piston end:</strong> Fitted with a <strong>bronze bushing</strong> to accommodate the piston pin.</li>
-                                <li><strong>Crankpin end:</strong> Fitted with a two-piece bearing and cap held on by bolts or studs.</li>
-                            </ul>
-                        </li>
-                        <li><strong>Master and Articulated Rod:</strong>
-                            <ul>
-                                <li>Commonly used in <strong>radial engines</strong>.</li>
-                                <li>One piston in each row is connected to the crankshaft by a <strong>master rod</strong>. The remaining pistons are connected to the master rod by <strong>articulated rods</strong>. (e.g., 9-cylinder engine = 1 master, 8 articulated; double row 18-cylinder = 2 master, 16 articulated).</li>
-                                <li>The master rod is the <strong>only connecting link</strong> between all pistons and the crankpin.</li>
-                                <li><strong>Piston End (Small end):</strong> Contains a plain bearing (piston pin bearing).</li>
-                                <li><strong>Crankpin End:</strong> Contains the crankpin bearing (master rod bearing). A set of <strong>flange holes</strong> are machined around it for articulated rods.</li>
-                                <li><strong>Knuckle Pins:</strong> Hinge each articulated rod to the master rod. Some are <strong>pressed into the master rod</strong> so they do not rotate in the flange holes.</li>
-                                <li><strong>Movement:</strong> Since flange holes encircle the crankpin center, the crankpin is the <strong>only portion that travels in a true circle</strong>. The knuckle pins travel in an <strong>elliptical path</strong>.</li>
-                            </ul>
-                        </li>
-                        <li><strong>Fork and Blade Rod:</strong>
-                            <ul>
-                                <li>Used primarily in <strong>V-type engines</strong>.</li>
-                                <li>Consists of a fork connecting rod and a blade connecting rod. The forked rod is split at the crankpin end to allow space for the blade rod to fit between the prongs. Fastened with a two-piece bearing.</li>
-                            </ul>
-                        </li>
-                    </ol>
+<div class="section">
+  <div class="section-head" onclick="toggleSection(this)">D. Cylinder Bore &amp; Choke Bore <span class="arrow">▼</span></div>
+  <div class="section-body">
+    <ul>
+      <li><b>Cylinder bore</b> = the diameter of each cylinder; inside is machined smooth to a uniform initial dimension, then <span class="key">honed</span> to final dimension.</li>
+      <li><b>Choke bore cylinder</b> — machined with a slight taper; top portion diameter is <span class="key">slightly smaller</span> than diameter at the cylinder skirt.</li>
+      <li>Purpose: compensates for uneven expansion caused by higher operating temperatures/larger mass near the cylinder head, resulting in a uniform diameter at normal operating temperature.</li>
+      <li>Amount of choke: usually between <span class="key">.003 and .005 inches</span>.</li>
+    </ul>
+  </div>
+</div>
 
-                    <hr class="my-8">
+<div class="section">
+  <div class="section-head" onclick="toggleSection(this)">E. Cylinder Head <span class="arrow">▼</span></div>
+  <div class="section-body">
+    <ul>
+      <li>Acts as a <span class="key">lid</span> on the cylinder barrel to provide an enclosed combustion chamber.</li>
+      <li>Contains: <span class="key">intake and exhaust valve ports, spark plugs, valve actuating mechanisms</span>; also conducts heat away from the barrel.</li>
+      <li>Cooling fins are cast or machined onto the outside to transfer heat to the surrounding air.</li>
+    </ul>
+  </div>
+</div>
 
-                    <h2 class="border-b-2 border-slate-100 pb-2 text-brand-700">3. Pistons, Rings & Pins</h2>
-                    
-                    <h3>Pistons</h3>
-                    <p>The piston is a cylindrical plunger moving up and down within a cylinder.</p>
-                    <ul>
-                        <li><strong>Functions:</strong> 1) Draw fuel/air in, compress gases, and purge burned exhaust gases. 2) Transmit the force produced by combustion to the crankshaft.</li>
-                        <li><strong>Material:</strong> Most are machined from <strong>aluminum alloy forgings</strong>.</li>
-                    </ul>
+<div class="section">
+  <div class="section-head" onclick="toggleSection(this)">F. Cylinder Numbering <span class="arrow">▼</span></div>
+  <div class="section-body">
+    <ul>
+      <li><b>Front of engine</b> = propeller shaft end. <b>Rear of engine</b> = accessory end.</li>
+      <li>Right/left side and crankshaft rotation direction are always referenced <span class="key">viewed from the rear (accessory) end</span>.</li>
+      <li><b>Opposed engines</b> — numbering is <span class="key">not standardized</span> across manufacturers:
+        <ul>
+          <li><b>Continental</b> starts numbering with the <span class="key">most rearward</span> cylinder.</li>
+          <li><b>Lycoming</b> starts numbering with the <span class="key">most forward</span> cylinder.</li>
+          <li>Similarity: <span class="key">odd-numbered cylinders on the right</span>, <span class="key">even-numbered on the left</span>.</li>
+        </ul>
+      </li>
+      <li><b>Radial engines</b> — numbered the <span class="key">same way</span> across all types:
+        <ul>
+          <li><b>Single-row</b>: numbered consecutively starting with the <span class="key">top cylinder</span>, progressing <span class="key">clockwise</span> as viewed from the rear.</li>
+          <li><b>Double-row</b>: all <span class="key">odd-numbered</span> cylinders are in the <span class="key">rear row</span>; all <span class="key">even-numbered</span> are in the <span class="key">front row</span>.</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</div>
 
-                    <h4>Piston Anatomy</h4>
-                    <ul>
-                        <li><strong>Ring Grooves:</strong> Cut into the outside surface to hold rings. As many as <strong>six ring grooves</strong> may be machined around a piston.</li>
-                        <li><strong>Ring Land:</strong> The portion of the piston located <strong>between the ring grooves</strong>.</li>
-                        <li><strong>Piston Head:</strong> The top surface, directly exposed to the heat of combustion. Designs include <strong>flat, recessed, cupped, and domed</strong>.</li>
-                        <li><strong>Piston Pin Boss:</strong> An enlarged area inside the piston providing additional bearing area for the piston pin.</li>
-                        <li><strong>Piston Skirt:</strong> The extended base that helps <strong>align a piston in a cylinder</strong>.</li>
-                        <li><strong>Cooling Fins:</strong> Sometimes cast into the <strong>underside/interior</strong> of the piston to help dissipate heat and provide greater heat transfer to the <strong>engine oil</strong>.</li>
-                    </ul>
+<div class="section">
+  <div class="section-head" onclick="toggleSection(this)">G. Valves — Overview <span class="arrow">▼</span></div>
+  <div class="section-body">
+    <ul>
+      <li>Function: regulate flow of gases into and out of a cylinder by opening/closing at <span class="key">predetermined times</span> in the combustion process.</li>
+      <li>Each cylinder has <span class="key">at least one intake and one exhaust valve</span>; some high-powered engines use <span class="key">two intake and two exhaust</span> valves per cylinder.</li>
+      <li>Intake valve controls fuel/air mixture entering through the intake port; exhaust valve allows exhaust gases to exit through the exhaust port.</li>
+      <li>Most common type: <span class="key">poppet valve</span> — named for its "popping" action.</li>
+      <li>Basic components: <span class="key">valve head, valve face, valve neck, valve stem, valve tip</span>.</li>
+    </ul>
+  </div>
+</div>
 
-                    <h4>Cam Ground Piston</h4>
-                    <p>A cam ground piston is machined with a <strong>slightly oval shape</strong>. The diameter of the piston <strong>parallel to the piston boss is slightly less</strong> than the diameter perpendicular to it. Because of the added mass at the piston boss, pistons expand more along the boss when heated. This oval shape <strong>compensates for differential expansion</strong> and produces a perfectly round piston at normal operating temperatures.</p>
+<div class="section">
+  <div class="section-head" onclick="toggleSection(this)">H. Poppet Valve Head Designs <span class="arrow">▼</span></div>
+  <div class="section-body">
+    <table>
+      <tr><th>Type</th><th>Description</th></tr>
+      <tr><td><b>Flat-headed</b></td><td>Flat head; typically used <b>only as an intake valve</b> in aircraft engines</td></tr>
+      <tr><td><b>Semi-tulip</b></td><td>Slightly concave area on the head</td></tr>
+      <tr><td><b>Tulip</b></td><td>Deep, wide indented area on the head</td></tr>
+      <tr><td><b>Mushroom</b></td><td>Convex head; <b>not commonly found</b> on aircraft engines</td></tr>
+    </table>
+    <figure class="review-media">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Poppet%20Valve%20Diagram.jpg?width=560" alt="Valve cross-section diagram" loading="lazy">
+      <figcaption><a href="https://commons.wikimedia.org/wiki/File:Poppet_Valve_Diagram.jpg" target="_blank" rel="noopener">Poppet valve diagram, Lexair, Inc., CC BY-SA 2.5 via Wikimedia Commons</a></figcaption>
+    </figure>
+  </div>
+</div>
 
-                    <h3>Piston Rings</h3>
-                    <p><strong>Functions:</strong> 1) Prevent leakage of gas pressure. 2) Reduce oil seepage into the combustion chamber. 3) Transfer heat from piston to cylinder walls.</p>
-                    
-                    <ul>
-                        <li><strong>Piston Ring Gap:</strong> The point where a ring is split (butt joint, angle joint, step joint).</li>
-                        <li><strong>Clearance:</strong> Because rings expand, they need specified clearance.
-                            <ul>
-                                <li><strong>Too large:</strong> Faces won't close up; inadequate seal.</li>
-                                <li><strong>Insufficient gap:</strong> Ring faces bind against each other and the wall, causing <strong>cylinder wall scoring</strong>.</li>
-                            </ul>
-                        </li>
-                        <li><strong>Staggering (Offsetting):</strong> Ring gaps must be staggered to prevent aligning. This prevents <strong>blow-by</strong> (gases flowing past rings into crankcase), which results in a <strong>loss of power and increased oil consumption</strong>. (e.g., 3 rings staggered 120 degrees apart).</li>
-                    </ul>
+<div class="section">
+  <div class="section-head" onclick="toggleSection(this)">I. Valve Materials <span class="arrow">▼</span></div>
+  <div class="section-body">
+    <ul>
+      <li><b>Intake valves</b> — operate at lower temperatures → made of <span class="key">chrome, nickel, or tungsten steel</span>.</li>
+      <li><b>Exhaust valves</b> — endure much higher temperatures → made of more heat-resistant metals: <span class="key">inconel, silicon-chromium, or cobalt-chromium alloys</span>.</li>
+    </ul>
+  </div>
+</div>
 
-                    <h4>Types of Piston Rings</h4>
-                    <ol>
-                        <li><strong>Compression Rings:</strong> Prevent gas from escaping. Placed in grooves <strong>immediately below the piston head</strong>. Most aircraft engines use <strong>two or three</strong> per piston.</li>
-                        <li><strong>Oil Rings:</strong> Control oil on cylinder walls and prevent it from entering the combustion chamber.
-                            <ul>
-                                <li><strong>Oil Control Rings:</strong> Placed immediately below compression rings. Regulate the <strong>thickness of the oil film</strong>. <strong>Small holes are drilled</strong> in the ring grooves (lands) to allow excess oil to return to the crankcase.</li>
-                                <li><strong>Oil Scraper (Wiper) Ring:</strong> Regulates oil passing between the piston skirt and cylinder wall. Usually has a <strong>beveled face</strong> and is installed in a groove at the <strong>bottom of the piston skirt</strong>.</li>
-                            </ul>
-                        </li>
-                    </ol>
+<div class="section">
+  <div class="section-head" onclick="toggleSection(this)">J. Valve Face, Stem &amp; Split Key <span class="arrow">▼</span></div>
+  <div class="section-body">
+    <ul>
+      <li><b>Valve face</b> — creates a seal at the intake/exhaust ports; ground to an angle of <span class="key">30 to 60 degrees</span> to seal against the valve seat.</li>
+      <li>Valve faces often welded with <span class="key">Stellite</span> (alloy of <b>cobalt and chromium</b>) for durability — resists high temps, corrosion, shock, wear.</li>
+      <li><b>Valve stem</b> — acts as a pilot to keep the valve head aligned; most are surface hardened; joined to the head at the <span class="key">valve neck</span>.</li>
+      <li>Some exhaust valve stems are <span class="key">hollowed and partially filled with metallic sodium</span> to dissipate heat — sodium melts during operation and transfers heat to the stem, conducted away by the cylinder head.</li>
+      <li><b>Split key / keeper key</b> — machined into a groove near the stem tip; acts as a <span class="key">lock ring</span> to keep valve spring retaining washers in place and hold the valve in the cylinder head.</li>
+    </ul>
+  </div>
+</div>
 
-                    <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-lg my-4 text-red-800 text-sm font-medium">
-                        <strong>Warning:</strong> If too much oil enters the combustion chamber, it burns and leaves a thick coating of carbon on the combustion chamber walls, piston head, spark plugs, and valves. This carbon buildup causes <strong>spark plug misfiring, detonation, preignition, or excessive oil consumption</strong>.
-                    </div>
+<div class="section">
+  <div class="section-head" onclick="toggleSection(this)">K. Valve Seating Components <span class="arrow">▼</span></div>
+  <div class="section-body">
+    <ul>
+      <li>Components: <span class="key">valve seats, valve guides, valve springs, valve spring retainers</span>.</li>
+      <li><b>Valve seat</b> — circular ring of hardened metal providing a uniform sealing surface; made of <span class="key">bronze or steel</span>; machined to an oversize fit.</li>
+      <li><b>Valve guide</b> — cylindrical sleeve supporting the stem and keeping the face aligned with the seat; made of <span class="key">steel, tin-bronze, or aluminum-bronze</span>; installed with a shrink fit.</li>
+      <li><b>Valve spring</b> — helical-coiled spring holding the valve face firmly against the seat. Most aircraft engines use <span class="key">two or more springs of different sizes/diameters</span> to prevent <span class="key">valve float (valve surge)</span>.</li>
+      <li><b>Valve float</b> — occurs when a spring's frequency vibrates at its <span class="key">resonant frequency</span> and loses its ability to hold the valve closed. Using two+ differently-sized springs makes it nearly impossible for both to resonate at once — one spring stays free to close the valve.</li>
+    </ul>
+  </div>
+</div>
 
-                    <h3>Piston Pins (Wrist Pins)</h3>
-                    <p>Joins the piston to the connecting rod. Machined in the form of a tube from a <strong>nickel-steel alloy forging that is case-hardened</strong>. Called "wrist pins" because of the similarity of motion to a human arm.</p>
-                    
-                    <ul>
-                        <li><strong>Stationary:</strong> Held tightly in place by a <strong>setscrew</strong> that prevents movement.</li>
-                        <li><strong>Semi-floating:</strong> Retained stationary in the connecting rod by a <strong>set clamp</strong> that engages a slot in the pin.</li>
-                        <li><strong>Full-floating:</strong> Free to <strong>rotate in both</strong> the connecting rod and the piston. Used in <strong>most modern aircraft engines</strong>.</li>
-                    </ul>
+<div class="callout">
+<h3>HIGH-YIELD NUMBERS — MODULE 6</h3>
+<ul>
+  <li>Choke amount: <b>.003 – .005 inches</b></li>
+  <li>Valve face grind angle: <b>30° – 60°</b></li>
+  <li>Stellite = <b>cobalt + chromium</b> alloy</li>
+  <li>Front of engine = <b>propeller shaft end</b>; Rear = <b>accessory end</b></li>
+  <li>Continental = starts numbering at <b>rearmost</b> cylinder; Lycoming = starts at <b>most forward</b></li>
+  <li>Radial single-row = numbered clockwise from <b>top</b>, viewed from rear</li>
+  <li>Radial double-row = odd = <b>rear row</b>, even = <b>front row</b></li>
+</ul>
+</div>
 
-                </div>
-            </div>
-            
-            <div class="mt-8 flex justify-center">
-                <button onclick="switchTab('quiz')" class="bg-slate-900 hover:bg-black text-white font-bold py-4 px-10 rounded-2xl shadow-xl transition-all transform hover:-translate-y-1 flex items-center gap-3">
-                    Start Interactive Quiz &rarr;
-                </button>
-            </div>
-        </section>
+<div class="module-title">MODULE 7 — ACCESSORY SECTION &amp; PROPELLER REDUCTION GEARS</div>
 
-        <!-- QUIZ TAB -->
-        <section id="quiz-tab" class="tab-content px-4 sm:px-6 lg:px-8 py-6 md:py-10">
-            
-            <!-- Sticky Progress Bar -->
-            <div class="bg-white p-4 rounded-2xl shadow-md border border-slate-200 mb-6 flex flex-col md:flex-row justify-between items-center sticky top-20 z-40 gap-4">
-                <div class="w-full md:w-auto text-center md:text-left">
-                    <h2 class="text-xl font-extrabold text-slate-800">Knowledge Check</h2>
-                    <p class="text-sm font-medium text-slate-500">Immediate Feedback Mode</p>
-                </div>
-                
-                <div class="w-full md:w-1/2 bg-slate-100 h-3 rounded-full overflow-hidden flex-shrink-0">
-                    <div id="progress-bar" class="bg-brand-500 h-full w-0 transition-all duration-500 ease-out"></div>
-                </div>
+<div class="section">
+  <div class="section-head" onclick="toggleSection(this)">A. Accessory Section — Overview <span class="arrow">▼</span></div>
+  <div class="section-body">
+    <ul>
+      <li>Located at the <span class="key">rear</span> of the engine; usually of <span class="key">cast construction</span>.</li>
+      <li>Material: most widely <span class="key">aluminum alloy</span>; <span class="key">magnesium</span> used to some extent.</li>
+      <li>Often cast in one piece, with mounting provisions for accessories: <span class="key">magnetos, carburetors, fuel/oil/vacuum pumps, starter, generator, tachometer drive</span>, etc.</li>
+      <li>Accessory drive shafts are mounted in drive arrangements carried out to accessory mounting pads — gear ratios are arranged to give proper drive speed for correct timing/functioning.</li>
+    </ul>
+  </div>
+</div>
 
-                <div class="flex gap-4 font-bold text-sm">
-                    <div class="bg-blue-50 text-blue-700 px-4 py-2 rounded-xl border border-blue-100 flex flex-col items-center">
-                        <span class="text-xs uppercase tracking-wider text-blue-500">Answered</span>
-                        <span class="text-lg"><span id="answered-count">0</span> / 50</span>
-                    </div>
-                    <div class="bg-green-50 text-green-700 px-4 py-2 rounded-xl border border-green-100 flex flex-col items-center">
-                        <span class="text-xs uppercase tracking-wider text-green-500">Score</span>
-                        <span class="text-lg"><span id="current-score">0</span></span>
-                    </div>
-                </div>
-            </div>
+<div class="section">
+  <div class="section-head" onclick="toggleSection(this)">B. Carburetors — Float-Type vs. Pressure-Type <span class="arrow">▼</span></div>
+  <div class="section-body">
+    <ul>
+      <li>Carburetor function: mixes air and fuel to give the proper <span class="key">fuel-air ratio</span>.</li>
+      <li>Two categories: <span class="key">float-type</span> and <span class="key">pressure-type</span>. Key difference = method of <b>fuel delivery</b>; pressure-type delivers fuel <span class="key">under pressure via a fuel pump</span>.</li>
+    </ul>
+    <table>
+      <tr><th>Float-Type</th><th>Pressure-Type</th></tr>
+      <tr><td>Air flows through air filter → <b>venturi</b> (narrow throat) → low pressure created → forces fuel through <b>main fuel jet</b> → mixes with air</td>
+          <td>Discharges fuel <b>above atmospheric pressure</b> — better vaporization; discharge occurs on the engine side of the throttle valve</td></tr>
+      <tr><td>Named for the <b>float</b> resting on fuel in the <b>float chamber</b>; a needle attached to the float meters fuel by opening/closing an opening at the bottom of the bowl</td>
+          <td><b>Diaphragm</b> operation: pressure drop at venturi lowers pressure on one side of diaphragm → diaphragm moves, opening the fuel valve → engine-driven pump forces fuel to the discharge nozzle</td></tr>
+      <tr><td>Throttle valve (controlled by flight-deck throttle) regulates fuel-air mixture flow to combustion chambers</td>
+          <td>Negligible effects from rapid maneuvers/rough air since fuel chambers stay filled under all conditions; fuel discharge rate is proportional to airflow volume</td></tr>
+    </table>
+    <figure class="review-media">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Carburetor%20venturi%20carburateur.png?width=760" alt="Carburetor venturi airflow diagram" loading="lazy">
+      <figcaption><a href="https://commons.wikimedia.org/wiki/File:Carburetor_venturi_carburateur.png" target="_blank" rel="noopener">Carburetor venturi diagram, MADe, CC BY-SA 2.5 via Wikimedia Commons</a></figcaption>
+    </figure>
+  </div>
+</div>
 
-            <div id="questions-container" class="space-y-6">
-                <!-- Questions injected by JS -->
-            </div>
+<div class="section">
+  <div class="section-head" onclick="toggleSection(this)">C. Magnetos &amp; Ignition <span class="arrow">▼</span></div>
+  <div class="section-body">
+    <ul>
+      <li>Magneto uses a <span class="key">permanent magnet</span> to generate current <span class="key">independent</span> of the aircraft's electrical system.</li>
+      <li>Generates sufficient voltage to jump a spark across the spark plug gap in each cylinder.</li>
+      <li>Begins firing when the starter is engaged and crankshaft begins to turn; continues operating whenever the crankshaft is rotating.</li>
+      <li>Most standard certificated aircraft use a <span class="key">dual ignition system</span> — two individual magnetos, separate wires, separate spark plugs — to increase <span class="key">reliability</span>.</li>
+      <li>Each magneto fires <span class="key">one of the two</span> spark plugs per cylinder; firing two plugs improves combustion and gives slightly higher power.</li>
+      <li>If one magneto (or one plug) fails, the other is unaffected — engine keeps running normally with a <span class="key">slight decrease</span> in power.</li>
+    </ul>
+    <figure class="review-media">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Magneto%20components.png?width=700" alt="Magneto component diagram" loading="lazy">
+      <figcaption><a href="https://commons.wikimedia.org/wiki/File:Magneto_components.png" target="_blank" rel="noopener">Magneto components, FAA via Wikimedia Commons</a></figcaption>
+    </figure>
+  </div>
+</div>
 
-            <!-- Finish Quiz Action Area (Hidden until end) -->
-            <div id="finish-quiz-area" class="mt-10 bg-white p-8 rounded-3xl shadow-lg border border-slate-200 text-center hidden">
-                <h3 class="text-2xl font-bold text-slate-900 mb-2">Quiz Completed!</h3>
-                <p class="text-slate-500 mb-6">You have answered all 50 questions.</p>
-                <button onclick="showFinalResults()" class="w-full sm:w-auto bg-brand-600 hover:bg-brand-700 text-white font-bold py-4 px-12 rounded-xl shadow-lg transition-colors text-lg">
-                    View Final Results Card
-                </button>
-            </div>
-        </section>
+<div class="section">
+  <div class="section-head" onclick="toggleSection(this)">D. Starter, Alternator &amp; Battery <span class="arrow">▼</span></div>
+  <div class="section-body">
+    <ul>
+      <li><b>Starter motor</b> — rotates the engine to initiate operation under its own power; engages the flywheel, rotating the engine at a speed allowing it to start and keep running.</li>
+      <li><b>Alternator / generator</b> — engine-driven; supplies electric current to the electrical system and maintains battery charge.</li>
+      <li><b>Battery</b> — stores electrical energy for starting the engine and provides a limited backup supply if the alternator/generator fails.</li>
+    </ul>
+  </div>
+</div>
 
-    </main>
+<div class="section">
+  <div class="section-head" onclick="toggleSection(this)">E. Accessory Gear Trains <span class="arrow">▼</span></div>
+  <div class="section-body">
+    <ul>
+      <li>Gear trains contain both <span class="key">spur-type</span> and <span class="key">bevel-type</span> gears to drive engine components/accessories.</li>
+      <li><b>Spur-type gears</b> — generally drive the <span class="key">heavier loaded</span> accessories, or those requiring the <span class="key">least play/backlash</span>.</li>
+      <li><b>Bevel gears</b> — permit <span class="key">angular location</span> of short stub shafts leading to accessory mounting pads.</li>
+      <li>On opposed, reciprocating engines, accessory gear trains are usually simple arrangements.</li>
+    </ul>
+  </div>
+</div>
 
-    <!-- Custom Final Results Modal -->
-    <div id="results-modal" class="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 p-4">
-        <div class="bg-white rounded-[2rem] shadow-2xl max-w-md w-full p-8 transform scale-90 translate-y-8 transition-all duration-300" id="modal-content">
-            <div class="text-center relative">
-                
-                <button onclick="closeModal()" class="absolute -top-2 -right-2 text-slate-400 hover:text-slate-600 p-2 text-2xl font-bold leading-none">
-                    &times;
-                </button>
-                
-                <h3 class="text-3xl font-extrabold text-slate-900 mb-1 mt-4">Final Score</h3>
-                <p class="text-slate-500 font-medium mb-6">Powerplant 1: Crankshafts & Pistons</p>
-                
-                <div class="bg-slate-50 rounded-2xl p-6 mb-6 border border-slate-100">
-                    <div class="flex justify-center items-baseline gap-2">
-                        <span id="final-score" class="text-7xl font-black text-slate-800">0</span>
-                        <span class="text-2xl font-bold text-slate-400">/ 50</span>
-                    </div>
-                    <div class="mt-2 text-sm font-bold tracking-wide" id="score-percentage">0%</div>
-                </div>
-                
-                <div id="feedback-message" class="font-bold text-lg mb-8 text-slate-700 px-4 leading-snug"></div>
+<div class="section">
+  <div class="section-head" onclick="toggleSection(this)">F. Propeller Reduction Gears — Why They're Needed <span class="arrow">▼</span></div>
+  <div class="section-body">
+    <ul>
+      <li>Purpose: permits the propeller to turn <span class="key">slower than the engine</span> — engine runs fast/efficiently while propeller turns at a more efficient slower speed.</li>
+      <li>Systems used: <span class="key">spur gears, planetary gears, or a combination</span> of the two.</li>
+      <li>Engine power is determined by pressure on the pistons per power stroke and number of power strokes per time period — generally, faster engine speed = more power. This rule <span class="key">does not apply to propellers</span>.</li>
+      <li>As a propeller blade tip approaches the <span class="key">speed of sound</span>, the propeller can no longer efficiently convert engine power into thrust.</li>
+      <li>Most propellers must operate at a specific speed for maximum efficiency — reduction gearing lets the engine run at its max rated power speed while keeping propeller speed reasonable.</li>
+    </ul>
+  </div>
+</div>
 
-                <div class="flex flex-col gap-3">
-                    <button type="button" onclick="closeModal()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3.5 px-4 rounded-xl transition-colors">
-                        Review My Answers
-                    </button>
-                    <button type="button" onclick="resetQuiz()" class="w-full bg-slate-900 hover:bg-black text-white font-bold py-3.5 px-4 rounded-xl transition-colors shadow-lg">
-                        Retake Quiz
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
+<div class="section">
+  <div class="section-head" onclick="toggleSection(this)">G. Spur Gear Reduction Systems <span class="arrow">▼</span></div>
+  <div class="section-body">
+    <ul>
+      <li>Spur gear teeth are cut <span class="key">straight across</span> the circumference; can be external or internal.</li>
+      <li><b>Simplest type</b>: two <span class="key">external</span>-tooth spur gears — small gear on the crankshaft, larger gear on the propeller shaft. The larger the propeller-shaft gear, the slower the propeller turns.</li>
+      <li>Disadvantage: propeller turns <span class="key">opposite</span> direction to the crankshaft; propeller shaft is <span class="key">off-center</span> from the crankshaft, so the propeller acts like a gyroscope and places severe <span class="key">torsional loads</span> on the engine case.</li>
+      <li><b>Ratio example</b>: drive gear = 25 teeth, driven gear = 50 teeth → ratio <span class="key">1:2</span> → propeller turns at <span class="key">half</span> crankshaft speed.</li>
+      <li><b>Improved arrangement</b>: <span class="key">internal-tooth</span> spur gear on the propeller shaft + <span class="key">external-tooth</span> spur gear on the crankshaft → propeller turns in the <span class="key">same direction</span> as the engine, shaft stays more closely aligned with the crankshaft, reducing stress on the crankcase.</li>
+    </ul>
+    <figure class="review-media">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bristol%20Centaurus%2C%20propeller%20reduction%20gears.jpg?width=760" alt="Aircraft propeller reduction gears" loading="lazy">
+      <figcaption><a href="https://commons.wikimedia.org/wiki/File:Bristol_Centaurus,_propeller_reduction_gears.jpg" target="_blank" rel="noopener">Bristol Centaurus propeller reduction gears, Andy Dingley, CC BY-SA 3.0 via Wikimedia Commons</a></figcaption>
+    </figure>
+  </div>
+</div>
 
-    <script>
-        // 50 Questions encompassing EVERY detail mentioned in the PPT text.
-        const quizData = [
-            // CRANKSHAFTS
-            { q: "What is considered the backbone of a reciprocating engine?", options: ["Piston", "Connecting Rod", "Crankshaft", "Cylinder"], answer: 2, exp: "The crankshaft is the backbone of a reciprocating engine." },
-            { q: "What is the main purpose of the crankshaft?", options: ["To mix fuel and air", "To transform reciprocating motion into rotary motion", "To provide attachment for the spark plugs", "To seal the combustion chamber"], answer: 1, exp: "Its main purpose is to transform the reciprocating motion of pistons and connecting rods into rotary motion to turn a propeller." },
-            { q: "How many throws (cranks) can a typical crankshaft have?", options: ["Exactly two", "Between 1 and 8", "Only 4 or 6", "Always one per cylinder"], answer: 1, exp: "A typical crankshaft can have as few as one throw or as many as eight depending on cylinders and engine type." },
-            { q: "Due to high stress, crankshafts are generally forged from which specific material?", options: ["Cast iron", "Aluminum alloy", "Case-hardened nickel-steel", "Chromium-nickel molybdenum steel"], answer: 3, exp: "They are generally forged from a strong alloy such as chromium-nickel molybdenum steel." },
-            { q: "Which of the following are often installed to reduce engine vibration, but are NOT true parts of the crankshaft?", options: ["Crankpins and journals", "Counterweights and dampers", "Knuckle pins and flanges", "Piston pins and bosses"], answer: 1, exp: "Counterweights and dampers are often installed to reduce engine vibration, but they are not considered true parts of the crankshaft." },
-            { q: "Which part represents the centerline of a crankshaft?", options: ["Crank cheek", "Main bearing journal", "Crankpin", "Dynamic damper"], answer: 1, exp: "The main bearing journals represent the centerline of a crankshaft." },
-            { q: "What is the minimum number of main journals required on all crankshafts?", options: ["One", "Two", "Three", "Four"], answer: 1, exp: "All crankshafts require at least two main journals to support the crankshaft and absorb loads." },
-            { q: "Which component serves as the attachment point for a connecting rod?", options: ["Main journal", "Crank cheek", "Crankpin", "Piston pin boss"], answer: 2, exp: "Crankpins, or connecting-rod bearing journals, serve as attachment points for the connecting rods." },
-            { q: "Why are most crankpins forged with an offset design from the main bearing journal?", options: ["To reduce overall engine weight", "So force applied non-parallel to the centerline causes rotation", "To provide space for oil passageways", "To allow clearance for the piston skirt"], answer: 1, exp: "This offset design means that any force applied to a crankpin in a direction other than parallel to the center line causes the crankshaft to rotate." },
-            { q: "Hollow crankpins serve all of the following purposes EXCEPT:", options: ["Reducing total crankshaft weight", "Providing a passage for lubricating oil", "Serving as a collection chamber for sludge/dirt", "Housing the dynamic dampers"], answer: 3, exp: "Hollow crankpins reduce weight, pass oil, and collect sludge/dirt/carbon. Dampers are attached to crank cheeks, not inside crankpins." },
-            
-            { q: "On opposed engines, the number of crankpins must correspond with what?", options: ["The number of main journals", "The number of counterweights", "The engine's cylinder arrangement", "The length of the stroke"], answer: 2, exp: "On opposed engines, the number of crankpins must correspond with an engine's cylinder arrangement." },
-            { q: "What requires exactly two components to connect the crankpin to the main journal?", options: ["Connecting rods", "Crank cheeks (arms)", "Knuckle pins", "Counterweights"], answer: 1, exp: "Two crank cheeks (crank arms) are required to connect the crankpin to the crankshaft main journal." },
-            { q: "In some designs, what does the crank cheek extend beyond the journal to form?", options: ["A flange hole", "A knuckle pin", "A dynamic damper", "A counterweight"], answer: 3, exp: "The cheek extends beyond the journal to form a counterweight that helps balance the crankshaft." },
-            { q: "How does oil flow from the main journal to the crankpin?", options: ["Through the hollow connecting rod", "Through drilled passageways in the crank cheek", "It splashes from the crankcase", "Through the piston ring grooves"], answer: 1, exp: "Most crank cheeks have drilled passageways that allow oil to flow from the main journal to the crankpin." },
-            { q: "A crankshaft is tested for static balance using what specific equipment?", options: ["Centrifugal spin balancer", "Dynamic oscillation dampers", "Two knife edge balancing blocks", "Electronic flex sensors"], answer: 2, exp: "To test for static balance, the outside main journals are placed on two knife edge balancing blocks." },
-            { q: "Dynamic balance addresses the centrifugal forces of rotation and what other force?", options: ["Gravity", "Friction from cylinder walls", "Impact forces created by engine power impulses", "Thermal expansion"], answer: 2, exp: "Dynamic balance refers to balancing centrifugal forces and the impact forces created by an engine's power impulses." },
-            { q: "How does a dynamic damper minimize crankshaft vibrations?", options: ["It stiffens the crank cheek to prevent flexing.", "It oscillates (swings) in opposition to the vibrations when a pulse is received.", "It permanently changes the static weight of the crankshaft.", "It absorbs oil to dampen the sound."], answer: 1, exp: "The dynamic damper oscillates, or swings, each time the crankshaft receives a pulse. These oscillations are opposite the crankshaft vibrations, absorbing the force." },
-            { q: "The simplest type of crankshaft, used on single-row radial engines, is the:", options: ["Two-throw", "Single-throw (360 degree)", "Four-throw", "Master-throw"], answer: 1, exp: "The simplest crankshaft is the single-throw or 360 degree crankshaft used on single-row radial engines." },
-            { q: "A one-piece, single-throw crankshaft is manufactured by:", options: ["Bolting multiple throws together", "Welding two main journals to a crankpin", "Being cast as one solid piece", "Pressing knuckle pins into flanges"], answer: 2, exp: "With a one-piece, single-throw crankshaft, the entire crankshaft is cast as one solid piece." },
-            
-            // CONNECTING RODS
-            { q: "What is the primary function of a connecting rod?", options: ["To pump oil to the cylinder head", "To transmit the force exerted on a piston to a crankshaft", "To dynamically balance the engine", "To house the piston rings"], answer: 1, exp: "The connecting rod is the link which transmits the force exerted on a piston to a crankshaft." },
-            { q: "While most connecting rods are made of steel alloy, what material can be used for low horsepower engines?", options: ["Cast iron", "Aluminum", "Bronze", "Titanium"], answer: 1, exp: "Most are made of a durable steel alloy; however, aluminum can be used with low horsepower engines." },
-            { q: "What type of connecting rod assembly is typically used in opposed and in-line engines?", options: ["Plain connecting rod", "Master-and-articulated rod", "Fork-and-blade rod", "Floating rod"], answer: 0, exp: "Plain connecting rods are used in opposed and in-line engines." },
-            { q: "In a plain connecting rod, what is fitted into the piston end to accommodate the piston pin?", options: ["A roller bearing", "A bronze bushing", "A setscrew", "A case-hardened steel tube"], answer: 1, exp: "The piston end of a plain connecting rod is fitted with a bronze bushing to accommodate the piston pin." },
-            { q: "What connects the remaining pistons to the master rod in a radial engine?", options: ["Plain rods", "Articulated rods", "Blade rods", "Fork rods"], answer: 1, exp: "The remaining pistons are connected to the master rod by articulated rods." },
-            { q: "In a double row 18-cylinder radial engine, how many master rods and articulated rods are there?", options: ["1 master, 17 articulated", "2 master, 16 articulated", "3 master, 15 articulated", "18 plain rods"], answer: 1, exp: "A double row 18-cylinder engine has two master rods and 16 articulating rods." },
-            { q: "What serves as the ONLY connecting link between ALL pistons and the crankpin in a master-and-articulated assembly?", options: ["The knuckle pin", "The articulated rod", "The master rod", "The flange hole"], answer: 2, exp: "The master rod serves as the only connecting link between all the pistons and the crankpin." },
-            { q: "What are machined around the crankpin end of a master rod to provide attachment points for articulated rods?", options: ["Bronze bushings", "Flange holes", "Cooling fins", "Ring grooves"], answer: 1, exp: "A set of flange holes are machined around the crankpin end of a master rod." },
-            { q: "What component hinges each articulated rod to the master rod?", options: ["Piston pin", "Wrist pin", "Knuckle pin", "Crankpin"], answer: 2, exp: "Each articulated rod is hinged to the master rod by a knuckle pin." },
-            { q: "In a master-and-articulated rod assembly, which part is the ONLY portion that travels in a true circle?", options: ["The knuckle pin", "The piston pin", "The crankpin", "The articulated rod"], answer: 2, exp: "The crankpin is the only portion that travels in a true circle as the crankshaft rotates." },
-            { q: "Because flange holes encircle the center of the crankpin, what path do the knuckle pins travel in?", options: ["A true circle", "A figure-eight", "An elliptical path", "A linear path"], answer: 2, exp: "The remaining knuckle pins travel in an elliptical path." },
-            { q: "Which connecting rod assembly is primarily used in V-type engines and consists of a rod split at the crankpin end?", options: ["Plain rod", "Fork-and-blade rod", "Master-and-articulated rod", "Opposed rod"], answer: 1, exp: "The fork-and-blade rod assembly is used primarily in V-type engines. The forked rod is split at the crankpin end." },
-            
-            // PISTONS
-            { q: "Which of the following is NOT a primary function of a piston?", options: ["Draw fuel and air into a cylinder", "Compress gases and purge exhaust", "Transmit combustion force to the crankshaft", "Govern the speed of the propeller"], answer: 3, exp: "Pistons draw fuel/air, compress gases, purge exhaust, and transmit force. They do not govern propeller speed." },
-            { q: "Most aircraft engine pistons are machined from what material?", options: ["Aluminum alloy forgings", "Chromium-nickel molybdenum steel", "Cast iron", "Titanium"], answer: 0, exp: "Most aircraft engine pistons are machined from aluminum alloy forgings." },
-            { q: "How many ring grooves may be machined around a typical piston?", options: ["Exactly two", "Usually three", "As many as six", "Up to ten"], answer: 2, exp: "As many as six ring grooves may be machined around a piston to hold a set of piston rings." },
-            { q: "What is the portion of the piston located between the ring grooves called?", options: ["Piston skirt", "Ring land", "Piston head", "Piston pin boss"], answer: 1, exp: "The portion of the piston between the ring grooves is commonly referred to as a ring land." },
-            { q: "Which part of the piston is directly exposed to the heat of combustion?", options: ["Piston head", "Piston skirt", "Ring land", "Pin boss"], answer: 0, exp: "The piston's top surface is called the piston head and is directly exposed to the heat of combustion." },
-            { q: "What is the enlarged area inside the piston that provides additional bearing area for the piston pin?", options: ["Cooling fin", "Ring groove", "Piston pin boss", "Piston skirt"], answer: 2, exp: "The piston pin boss is an enlarged area inside the piston that provides additional bearing area for a piston pin." },
-            { q: "What extended base helps align a piston within a cylinder?", options: ["Ring land", "Piston skirt", "Piston head", "Flange"], answer: 1, exp: "To help align a piston in a cylinder, the piston base is extended to form the piston skirt." },
-            { q: "What is the purpose of cooling fins cast into the underside of some pistons?", options: ["To reduce piston weight", "To mix air and fuel inside the piston", "To provide greater heat transfer to the engine oil", "To scrape excess oil off the walls"], answer: 2, exp: "Cooling fins are cast into the underside to provide for greater heat transfer to the engine oil." },
-            { q: "Piston heads are classified by design. Which of the following is a common type?", options: ["Flat", "Recessed", "Domed", "All of the above"], answer: 3, exp: "The most common types of head designs are flat, recessed, cupped, and domed." },
-            { q: "A cam ground piston is machined with a slightly oval shape. Which diameter is slightly LESS?", options: ["Diameter perpendicular to the piston boss", "Diameter parallel to the piston boss", "Diameter of the piston skirt", "Diameter of the piston head"], answer: 1, exp: "The diameter of the piston parallel to the piston boss is slightly less than the diameter perpendicular to it." },
-            { q: "Why do pistons expand more along the piston boss as they heat up?", options: ["Because of the added mass at the piston boss", "Because it is closer to the combustion heat", "Because engine oil collects there", "Because the piston pin expands rapidly"], answer: 0, exp: "Due to the added mass at the piston boss, most pistons expand more along the piston boss." },
-            { q: "What is the purpose of the oval shape in a cam ground piston?", options: ["To reduce friction on the cylinder walls", "To allow easier installation of rings", "To compensate for differential expansion and produce a round piston at normal temp", "To prevent blow-by gases"], answer: 2, exp: "This oval shape compensates for any differential expansion and produces a round piston at normal operating temperatures." },
-            
-            // PISTON RINGS & PINS
-            { q: "Piston rings perform all of the following functions EXCEPT:", options: ["Prevent leakage of gas pressure", "Reduce oil seepage into combustion chamber", "Transfer heat from piston to cylinder walls", "Secure the piston pin to the connecting rod"], answer: 3, exp: "Piston rings seal gas, reduce oil seepage, and transfer heat. Piston pins (not rings) secure the piston to the rod." },
-            { q: "If the piston ring gap clearance is insufficient, what will happen when the engine reaches operating temperature?", options: ["The gap will not close up enough to seal", "Ring faces bind against each other causing cylinder wall scoring", "The rings will shatter due to pressure", "Blow-by will increase significantly"], answer: 1, exp: "An insufficient gap will result in the ring faces binding against each other and the cylinder wall causing cylinder wall scoring." },
-            { q: "Why must piston ring gaps be staggered (offset) during installation?", options: ["To maintain the static balance of the piston", "To ensure they do not align and allow blow-by of gases", "To allow oil to flow evenly down the skirt", "To prevent the piston from becoming oval"], answer: 1, exp: "Ring gaps must be staggered to ensure they do not align. This helps prevent combustion gases from flowing past (blow-by)." },
-            { q: "What happens if combustion chamber gases flow past the rings into the crankcase (blow-by)?", options: ["Loss of power and increased oil consumption", "Cooler engine temperatures", "Decreased friction on the cylinder walls", "The engine runs more efficiently"], answer: 0, exp: "Blow-by results in a loss of power and increased oil consumption." },
-            { q: "Where are compression rings placed?", options: ["At the bottom of the piston skirt", "Immediately below the compression rings", "In the ring grooves immediately below the piston head", "Inside the piston pin boss"], answer: 2, exp: "Compression rings prevent gas escape and are placed in the ring grooves immediately below the piston head." },
-            { q: "What is the primary purpose of oil control rings?", options: ["To seal the combustion chamber gases", "To regulate the thickness of the oil film on the cylinder wall", "To scrape all oil off the cylinder wall", "To provide lubrication to the piston pin"], answer: 1, exp: "The primary purpose of oil control rings is to regulate the thickness of the oil film on the cylinder wall." },
-            { q: "How do oil control rings return excess oil to the crankcase?", options: ["Through a hollow passageway in the connecting rod", "By pushing it over the piston head", "Through small holes drilled in the piston ring grooves or ring lands", "By forcing it past the compression rings"], answer: 2, exp: "To allow the ring to remove excess oil and return it, small holes are drilled in the piston ring grooves or lands." },
-            { q: "Which ring usually has a beveled face and is installed in a groove at the bottom of the piston skirt?", options: ["Compression ring", "Oil control ring", "Oil scraper (wiper) ring", "Step joint ring"], answer: 2, exp: "An oil scraper ring (or wiper ring) usually has a beveled face and is installed in a ring groove at the bottom of the piston skirt." },
-            { q: "If too much oil enters the combustion chamber, it burns and leaves a thick carbon coating. This buildup can cause:", options: ["Spark plug misfiring", "Detonation", "Preignition", "All of the above"], answer: 3, exp: "Carbon buildup can cause spark plug misfiring as well as detonation, preignition, or excessive oil consumption." },
-            { q: "A typical piston pin is machined in the form of a tube from what specific material?", options: ["Aluminum alloy", "Solid bronze", "Case-hardened nickel-steel alloy forging", "Cast iron"], answer: 2, exp: "A typical piston pin is machined in the form of a tube from a nickel-steel alloy forging that is case-hardened." },
-            { q: "Why are piston pins sometimes called wrist pins?", options: ["Because they are the size of a human wrist", "Because of the similarity between their relative motions and that of a human arm", "Because they flick back and forth rapidly", "Because early mechanics installed them by hand"], answer: 1, exp: "They are called wrist pins because of the similarity between the relative motions of the piston/rod and that of the human arm." },
-            { q: "Which type of piston pin is held tightly in place by a setscrew that prevents movement?", options: ["Stationary piston pin", "Semi-floating piston pin", "Full-floating piston pin", "Articulated piston pin"], answer: 0, exp: "Stationary piston pins are held tightly in place by a setscrew that prevents movement." },
-            { q: "Which type of piston pin is retained stationary in the connecting rod by a set clamp that engages a slot in the pin?", options: ["Stationary", "Semi-floating", "Full-floating", "Offset"], answer: 1, exp: "Semi-floating piston pins are retained stationary in the connecting rod by a set clamp that engages a slot in the pin." },
-            { q: "Which type of piston pin is free to rotate in BOTH the connecting rod and the piston, and is used in most modern aircraft engines?", options: ["Stationary", "Semi-floating", "Full-floating", "Articulated"], answer: 2, exp: "Full-floating piston pins are free to rotate in both the connecting rod and the piston, and are used in most modern aircraft engines." }
-        ];
+<div class="section">
+  <div class="section-head" onclick="toggleSection(this)">H. Quill Shaft &amp; Planetary Gears <span class="arrow">▼</span></div>
+  <div class="section-body">
+    <ul>
+      <li><b>Quill shaft</b> — a hardened steel shaft, <span class="key">splined on both ends</span>, installed between two gears/shafts to <span class="key">absorb torsional vibration</span> (used when a reduction gear doesn't keep the prop shaft perfectly aligned with the crankshaft).</li>
+      <li><b>Planetary gears</b> — keep the propeller shaft and crankshaft <span class="key">perfectly aligned</span>, reducing vibration.</li>
+      <li>Components: propeller shaft attached to a housing containing several small <span class="key">planetary (planet) gears</span>, which rotate between a <span class="key">sun gear</span> and a <span class="key">ring (bell) gear</span>. The crankshaft drives either the sun gear or the ring gear.</li>
+      <li>Benefits: keeps shafts aligned, transmits power with minimum weight/space, keeps propeller rotation direction <span class="key">same as the engine</span>.</li>
+      <li>Used on: some horizontally opposed engines, plus <span class="key">radial and turboprop</span> engines.</li>
+      <li><b>Reduction rate formula</b>: <span class="key">Gear Ratio = (Teeth on Ring Gear + Teeth on Sun Gear) ÷ Teeth on Ring Gear</span></li>
+      <li><b>Worked example</b>: Ring = 72 teeth, Sun = 36 teeth → (72+36)/72 = <span class="key">1.5 : 1</span>, expressed in whole numbers as a <span class="key">3-to-2 reduction</span> (crankshaft turns 3 revolutions for every 2 revolutions of the propeller shaft).</li>
+    </ul>
+    <figure class="review-media">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Planetary%20gear%20set%20schematic.svg?width=700" alt="Planetary gear schematic" loading="lazy">
+      <figcaption><a href="https://commons.wikimedia.org/wiki/File:Planetary_gear_set_schematic.svg" target="_blank" rel="noopener">Planetary gear set schematic, DaveRcWiki, CC0 via Wikimedia Commons</a></figcaption>
+    </figure>
+  </div>
+</div>
 
-        let answeredQuestions = new Set();
-        let currentScore = 0;
+<div class="section">
+  <div class="section-head" onclick="toggleSection(this)">I. Propeller Shaft Types <span class="arrow">▼</span></div>
+  <div class="section-body">
+    <ul>
+      <li>Function: carries the propeller at its end and transmits power from engine to propeller.</li>
+      <li>Three types: <span class="key">tapered, splined, flanged</span>.</li>
+      <li><b>Tapered</b> — used on most early, <span class="key">low-powered</span> engines; shaft gets smaller in diameter toward the end.</li>
+      <li><b>Splined</b> — used on most <span class="key">high-powered radial</span> engines. A spline is a rectangular groove machined into the shaft. Most splined shafts have a <span class="key">master spline</span> about <span class="key">twice the size</span> of any other spline, ensuring the propeller attaches in one specific orientation to keep vibration minimal.</li>
+      <li><b>Flanged</b> — used on most <span class="key">modern horizontally opposed</span> engines. A flat flange is forged directly onto the crankshaft end; propeller is bolted to the flange. Most flanged shafts include a short shaft forward of the flange plus a series of studs around the flange circumference for extra support.</li>
+    </ul>
+  </div>
+</div>
 
-        // Initialize Application
-        window.onload = () => {
-            renderQuiz();
-        };
+<div class="callout">
+<h3>HIGH-YIELD NUMBERS — MODULE 7</h3>
+<ul>
+  <li>Gear ratio formula: <b>(Ring Teeth + Sun Teeth) ÷ Ring Teeth</b></li>
+  <li>Worked example: <b>72 ring + 36 sun = 1.5:1 → expressed as 3-to-2 reduction</b></li>
+  <li>Spur gear example: <b>25 teeth drive / 50 teeth driven = 1:2 ratio</b> (propeller at half crankshaft speed)</li>
+  <li>Master spline ≈ <b>2x</b> the size of other splines</li>
+  <li>Two external-tooth spur gears → propeller turns <b>opposite</b> crankshaft; internal+external combo → propeller turns <b>same direction</b></li>
+  <li>Accessory section material: mostly <b>aluminum alloy</b>, sometimes <b>magnesium</b></li>
+</ul>
+</div>
 
-        function renderQuiz() {
-            const container = document.getElementById('questions-container');
-            container.innerHTML = '';
-            
-            quizData.forEach((qObj, qIndex) => {
-                const questionDiv = document.createElement('div');
-                questionDiv.className = 'bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-slate-200 transition-all duration-300 relative overflow-hidden';
-                questionDiv.id = `q-card-${qIndex}`;
-                
-                let html = `
-                    <div class="flex items-start gap-4 mb-5 relative z-10">
-                        <div class="flex-shrink-0 bg-brand-50 text-brand-600 font-black rounded-xl w-12 h-12 flex items-center justify-center text-lg border border-brand-100 shadow-inner">
-                            ${qIndex + 1}
-                        </div>
-                        <h3 class="text-lg sm:text-xl font-bold text-slate-800 pt-2 leading-tight">${qObj.q}</h3>
-                    </div>
-                    <div class="space-y-3 pl-0 sm:pl-16 relative z-10">
-                `;
+</div>
 
-                qObj.options.forEach((opt, oIndex) => {
-                    const inputId = `q${qIndex}_o${oIndex}`;
-                    html += `
-                        <label for="${inputId}" id="label-${qIndex}-${oIndex}" class="option-label relative flex items-start cursor-pointer group">
-                            <input type="radio" name="question${qIndex}" id="${inputId}" value="${oIndex}" class="sr-only" onchange="handleAnswer(${qIndex}, ${oIndex})">
-                            <div class="w-full px-5 py-4 rounded-2xl border-2 border-slate-100 group-hover:border-brand-300 group-hover:bg-brand-50/30 transition-all flex items-center gap-4 bg-white shadow-sm" id="box-${qIndex}-${oIndex}">
-                                <div class="radio-indicator w-6 h-6 rounded-full border-2 border-slate-300 flex-shrink-0 relative bg-white"></div>
-                                <span class="text-slate-700 font-medium md:text-lg">${opt}</span>
-                            </div>
-                        </label>
-                    `;
-                });
+<!-- ================= QUIZ TAB ================= -->
+<div id="quiz" class="tab-content">
 
-                html += `</div>
-                    <!-- Feedback Area (Hidden initially) -->
-                    <div id="feedback-${qIndex}" class="hidden pl-0 sm:pl-16 mt-5 relative z-10">
-                        <div class="rounded-2xl p-5 border shadow-sm flex flex-col gap-2" id="feedback-box-${qIndex}">
-                            <div class="flex items-center gap-2 font-bold text-lg" id="feedback-title-${qIndex}"></div>
-                            <p class="text-slate-700 font-medium text-sm md:text-base mt-1" id="feedback-exp-${qIndex}"></p>
-                        </div>
-                    </div>
-                `;
-                
-                questionDiv.innerHTML = html;
-                container.appendChild(questionDiv);
-            });
-        }
+<div class="score-bar">
+  <span id="scoreText">Score: 0 / 0</span>
+  <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
+  <span id="scorePct">0%</span>
+</div>
 
-        function handleAnswer(qIndex, selectedIndex) {
-            // Prevent multiple answers
-            if (answeredQuestions.has(qIndex)) return;
-            
-            const qObj = quizData[qIndex];
-            const isCorrect = (selectedIndex === qObj.answer);
-            
-            // 1. Lock Question Group
-            answeredQuestions.add(qIndex);
-            const radios = document.getElementsByName(`question${qIndex}`);
-            radios.forEach(r => {
-                r.disabled = true;
-                document.getElementById(`label-${qIndex}-${r.value}`).classList.add('disabled', 'cursor-default');
-                document.getElementById(`label-${qIndex}-${r.value}`).classList.remove('cursor-pointer', 'group');
-            });
+<div class="results-banner" id="resultsBanner"></div>
 
-            // 2. Style Options
-            const selectedBox = document.getElementById(`box-${qIndex}-${selectedIndex}`);
-            const correctBox = document.getElementById(`box-${qIndex}-${qObj.answer}`);
-            const qCard = document.getElementById(`q-card-${qIndex}`);
+<div id="quizContainer"></div>
 
-            if (isCorrect) {
-                currentScore++;
-                selectedBox.classList.add('status-correct');
-                selectedBox.classList.remove('border-slate-100');
-                qCard.classList.add('border-green-200');
-            } else {
-                selectedBox.classList.add('status-incorrect');
-                selectedBox.classList.remove('border-slate-100');
-                // Highlight correct answer
-                correctBox.classList.add('status-correct', 'ring-2', 'ring-green-400', 'ring-offset-2');
-                correctBox.classList.remove('border-slate-100');
-                qCard.classList.add('border-red-200');
-            }
+<div class="quiz-controls">
+  <button onclick="checkAllAnswered()">Submit / Show Results</button>
+  <button class="secondary" onclick="resetQuiz()">Reset Quiz</button>
+</div>
 
-            // 3. Show Explanation Feedback
-            const feedbackArea = document.getElementById(`feedback-${qIndex}`);
-            const feedbackBox = document.getElementById(`feedback-box-${qIndex}`);
-            const feedbackTitle = document.getElementById(`feedback-title-${qIndex}`);
-            const feedbackExp = document.getElementById(`feedback-exp-${qIndex}`);
+</div>
 
-            feedbackArea.classList.remove('hidden');
-            feedbackArea.classList.add('animate-[fadeIn_0.3s_ease-out]');
+<script>
+const questions = [
+// ---------- MODULE 6: CYLINDERS & VALVES ----------
+{q:"What is the primary function of a cylinder in a reciprocating engine?",choices:["Store fuel before combustion","Provide the combustion chamber where burning and expansion of gases produce power","Cool the crankcase","Regulate ignition timing"],a:1,note:"The cylinder provides the combustion chamber; it also houses the piston/connecting rod assembly, valves, and spark plugs."},
+{q:"What material property must a cylinder possess for efficient cooling?",choices:["High electrical conductivity","Good heat-conducting properties","Low tensile strength","High magnetic permeability"],a:1,note:"Cylinder materials must have good heat-conducting properties for efficient cooling."},
+{q:"Which of the following is NOT one of the six components of a typical air-cooled cylinder?",choices:["Cylinder head","Barrel","Mounting flange","Fuel injector nozzle"],a:3,note:"The six components are: cylinder head, barrel, mounting flange, skirt, cooling fins, and valve assembly."},
+{q:"On almost all modern engines, how are individual cylinders manufactured relative to the crankcase?",choices:["Cast as one piece with the crankcase","Cast as a separate component from the crankcase, with heads permanently attached","Bolted directly without a head","Forged together with the propeller shaft"],a:1,note:"Cylinders are cast separately from the crankcase, and heads are permanently attached during manufacturing."},
+{q:"A cylinder barrel is machined from what starting material?",choices:["A cast aluminum block","A forged blank","Extruded titanium tubing","Sintered steel powder"],a:1,note:"Cylinder barrels are machined from a forged blank."},
+{q:"What is the function of the skirt on a cylinder barrel?",choices:["It projects into the crankcase","It seals the spark plug port","It houses the valve springs","It mounts the carburetor"],a:0,note:"The skirt projects into the crankcase."},
+{q:"What is the function of the mounting flange on a cylinder barrel?",choices:["Cools the exhaust valve","Attaches the cylinder to the crankcase","Holds the piston rings","Guides the propeller shaft"],a:1,note:"The mounting flange is used to attach the cylinder to the crankcase."},
+{q:"Besides good bearing characteristics, what other property must a cylinder barrel possess?",choices:["High tensile strength","Low melting point","High electrical resistance","Magnetic permeability"],a:0,note:"A cylinder barrel must possess good bearing characteristics as well as high tensile strength."},
+{q:"Why are cylinder walls typically hardened?",choices:["To reduce engine weight","To minimize wear from reciprocating piston rings and increase barrel life","To improve fuel atomization","To increase compression ratio"],a:1,note:"The inside wall is continually subject to piston ring motion, so most cylinder walls are hardened to minimize wear and increase barrel life."},
+{q:"What are the two most common methods for hardening a cylinder barrel's wearing surface?",choices:["Anodizing and galvanizing","Nitriding and chrome plating","Tempering and quenching","Carburizing and shot peening"],a:1,note:"The two most common hardening methods are nitriding and chrome plating."},
+{q:"During nitriding, the cylinder barrel is placed in a furnace filled with what gas?",choices:["Nitrogen gas","Ammonia gas","Oxygen gas","Argon gas"],a:1,note:"After grinding to size and smoothness, the barrel is placed in a furnace filled with ammonia gas."},
+{q:"What is a known problem with nitrided cylinders?",choices:["They corrode quickly","They do not hold oil for extended periods of time","They crack under low temperatures","They are too heavy"],a:1,note:"Nitrided cylinders do not hold oil for extended periods of time."},
+{q:"The process used to chrome plate a cylinder is known as:",choices:["Anodization","Electroplating","Galvanization","Sputtering"],a:1,note:"Chrome plating uses electroplating to apply a thin coating of chromium."},
+{q:"Chromed cylinders are less susceptible to rust or corrosion because of chromium's:",choices:["Low density","Natural corrosion resistance","High thermal conductivity","Magnetic properties"],a:1,note:"Chromium has natural corrosion resistance, making chromed cylinders less susceptible to rust/corrosion."},
+{q:"What is the 'bore' of a cylinder?",choices:["The length of the piston stroke","The diameter of each cylinder","The angle of the valve face","The thickness of the cooling fins"],a:1,note:"The bore (cylinder bore) is the diameter of each cylinder."},
+{q:"How is the inside of a cylinder bore finished after initial machining?",choices:["Painted and cured","Honed to a final dimension","Sandblasted","Left rough for oil retention"],a:1,note:"The bore is machined smooth to a uniform initial dimension, then honed to a final dimension."},
+{q:"A choke bore cylinder is designed with a taper so that:",choices:["The bottom is smaller than the top","The top portion diameter is slightly smaller than the diameter at the skirt","The middle bulges outward","It has no variation in diameter"],a:1,note:"In a choke bore cylinder, the top portion diameter is slightly smaller than the skirt diameter, compensating for uneven thermal expansion."},
+{q:"The amount of choke in a choke bore cylinder is usually between:",choices:[".0003 and .0005 inches",".003 and .005 inches",".03 and .05 inches",".3 and .5 inches"],a:1,note:"The amount of choke is usually between .003 and .005 inches."},
+{q:"What is the primary function of the cylinder head?",choices:["Acts as a lid on the barrel to provide an enclosed combustion chamber","Drives the camshaft","Cools the exhaust manifold","Houses the crankshaft"],a:0,note:"The cylinder head acts as a lid on the cylinder barrel, providing an enclosed chamber for combustion."},
+{q:"Which of the following is contained in the cylinder head?",choices:["Crankshaft counterweights","Intake and exhaust valve ports, spark plugs, and valve actuating mechanisms","Propeller reduction gears","Magneto drive shaft only"],a:1,note:"Cylinder heads contain intake/exhaust valve ports, spark plugs, and valve actuating mechanisms, and conduct heat away from the barrel."},
+{q:"In engine orientation terminology, the 'front' of the engine is always:",choices:["The accessory end","The propeller shaft end","Whichever side faces the pilot","Determined by rotation direction"],a:1,note:"The propeller shaft end is always referred to as the front of an engine."},
+{q:"The 'rear' of an engine is always referred to as:",choices:["The propeller shaft end","The accessory end","The exhaust end","The intake manifold end"],a:1,note:"The accessory end is always the rear of an engine."},
+{q:"When referring to the right or left side of an engine, you should always assume you are viewing it from:",choices:["The front, or propeller, end","The rear, or accessory, end","Directly above","Directly below"],a:1,note:"Right/left references (and crankshaft rotation direction) are always made viewing the engine from the rear, or accessory, end."},
+{q:"On a horizontally opposed engine, which manufacturer starts cylinder numbering with the most rearward cylinder?",choices:["Textron-Lycoming","Teledyne Continental","Pratt & Whitney","Rolls-Royce"],a:1,note:"Continental starts its cylinder numbering with the most rearward cylinder."},
+{q:"On a horizontally opposed engine, which manufacturer begins cylinder numbering with the most forward cylinder?",choices:["Teledyne Continental","Textron-Lycoming","Pratt & Whitney","Rolls-Royce"],a:1,note:"Lycoming begins cylinder numbering with the most forward cylinder."},
+{q:"What is the one similarity between Continental's and Lycoming's opposed-engine numbering systems?",choices:["Both start from the front","Odd-numbered cylinders are on the right, even-numbered on the left","Both number counterclockwise","Both start with the top cylinder"],a:1,note:"In both systems, odd-numbered cylinders are on the right and even-numbered cylinders are on the left."},
+{q:"On a single-row radial engine, cylinder numbering starts at the top cylinder and progresses:",choices:["Counterclockwise, viewed from the front","Clockwise, viewed from the rear","Randomly by manufacturer","Alternating left-right"],a:1,note:"Single-row radial engine cylinders are numbered consecutively starting at the top, progressing clockwise as viewed from the rear."},
+{q:"On a double-row radial engine, which cylinders are located in the rear row?",choices:["Even-numbered cylinders","Odd-numbered cylinders","Only the top three cylinders","Cylinders 1 through 6 only"],a:1,note:"On double-row radial engines, all odd-numbered cylinders are in the rear row and all even-numbered cylinders are in the front row."},
+{q:"What is the function of engine valves?",choices:["Mix fuel and air only","Regulate the flow of gases into and out of a cylinder at predetermined times","Generate ignition spark","Reduce propeller speed"],a:1,note:"Engine valves regulate the flow of gases into and out of a cylinder by opening and closing at predetermined times."},
+{q:"At minimum, how many intake and exhaust valves does each cylinder have?",choices:["Two intake, two exhaust always","At least one intake valve and one exhaust valve","One valve total","Three intake, one exhaust"],a:1,note:"Each cylinder has at least one intake valve and one exhaust valve; some high-powered engines use two of each."},
+{q:"What is the most common type of valve used in aircraft engines?",choices:["Rotary valve","Poppet valve","Sleeve valve","Reed valve"],a:1,note:"The poppet valve is the most common type, named for its popping action."},
+{q:"Which of these is NOT one of the five basic components of a poppet valve?",choices:["Valve head","Valve stem","Valve tip","Valve manifold"],a:3,note:"The basic components are: valve head, valve face, valve neck, valve stem, and valve tip."},
+{q:"Intake valves are typically made of which materials, since they operate at lower temperatures?",choices:["Inconel, silicon-chromium, cobalt-chromium","Chrome, nickel, or tungsten steel","Titanium alloy only","Cast iron"],a:1,note:"Intake valves operate at lower temperatures and are typically made of chrome, nickel, or tungsten steel."},
+{q:"Exhaust valves must endure much higher temperatures, so they are usually made of:",choices:["Chrome, nickel, or tungsten steel","Inconel, silicon-chromium, or cobalt-chromium alloys","Aluminum alloy","Plain carbon steel"],a:1,note:"Exhaust valves are made of more heat-resistant metals such as inconel, silicon-chromium, or cobalt-chromium alloys."},
+{q:"Poppet valves are classified according to which feature?",choices:["Stem length","Head shape","Spring tension","Valve seat material"],a:1,note:"Poppet valves are classified according to their head shape: flat-headed, semi-tulip, tulip, or mushroom."},
+{q:"Which poppet valve head design is typically used ONLY as an intake valve in aircraft engines?",choices:["Tulip valve","Mushroom valve","Flat-headed valve","Semi-tulip valve"],a:2,note:"The flat-head valve has a flat head and is typically used only as an intake valve."},
+{q:"Which poppet valve head design has a deep, wide indented area on its head?",choices:["Flat-headed valve","Tulip valve","Semi-tulip valve","Mushroom valve"],a:1,note:"The tulip design has a deep, wide indented area on its head (semi-tulip has only a slightly concave area)."},
+{q:"Which poppet valve head design has a convex head and is not commonly found on aircraft engines?",choices:["Mushroom valve","Flat-headed valve","Tulip valve","Semi-tulip valve"],a:0,note:"Mushroom valves have convex heads and are not commonly found on aircraft engines."},
+{q:"What portion of the valve creates a seal at the intake and exhaust ports?",choices:["Valve stem","Valve face","Valve tip","Valve neck"],a:1,note:"The valve face is the portion of the valve that creates a seal at the intake and exhaust ports."},
+{q:"A valve face is typically ground to what angle range to seal against the valve seat?",choices:["10° to 20°","30° to 60°","70° to 90°","5° to 15°"],a:1,note:"A valve face is typically ground to an angle of between 30 and 60 degrees."},
+{q:"Stellite, often welded onto valve faces for durability, is an alloy of which two metals?",choices:["Iron and carbon","Cobalt and chromium","Nickel and titanium","Aluminum and magnesium"],a:1,note:"Stellite is an alloy of cobalt and chromium that resists high temperatures, corrosion, shock, and wear."},
+{q:"What is the primary function of the valve stem?",choices:["Create the combustion seal","Act as a pilot to keep the valve head properly aligned as it moves","Generate the ignition spark","Attach the valve to the crankshaft"],a:1,note:"The valve stem acts as a pilot to keep the valve head properly aligned as it moves back and forth."},
+{q:"Where is the valve stem joined to the valve head?",choices:["At the valve tip","At the valve neck","At the valve seat","At the valve guide"],a:1,note:"Most valve stems are joined to the valve head at the valve neck."},
+{q:"Why are some exhaust valve stems hollowed out and partially filled with metallic sodium?",choices:["To reduce manufacturing cost","To help dissipate heat better","To increase valve weight for stability","To reduce noise"],a:1,note:"Sodium-filled stems help dissipate heat better; the sodium melts during operation and transfers heat to the stem."},
+{q:"What is the function of the split key (keeper key)?",choices:["Opens the intake port","Acts as a lock ring to keep valve spring retaining washers in place and hold the valve in the cylinder head","Cools the exhaust valve","Times the ignition spark"],a:1,note:"The split key/keeper key is machined into a groove near the stem tip and acts as a lock ring holding the spring retaining washers and valve in place."},
+{q:"Which of the following is NOT one of the valve seating components?",choices:["Valve seats","Valve guides","Valve springs","Piston rings"],a:3,note:"Valve seating components are: valve seats, valve guides, valve springs, and valve spring retainers."},
+{q:"A valve seat is typically made of which materials?",choices:["Bronze or steel","Aluminum or magnesium","Titanium or carbon fiber","Plastic composite"],a:0,note:"A typical valve seat is made of either bronze or steel and machined to an oversize fit."},
+{q:"A valve guide is typically made of which materials?",choices:["Cast iron only","Steel, tin-bronze, or aluminum-bronze","Pure copper","Ceramic"],a:1,note:"A typical valve guide is made of steel, tin-bronze, or aluminum-bronze, installed with a shrink fit."},
+{q:"Why do most aircraft engines use two or more valve springs of different sizes per valve?",choices:["To reduce manufacturing cost","To prevent valve float (valve surge)","To increase valve seat wear","To reduce combustion temperature"],a:1,note:"Two or more springs of different sizes/diameters prevent valve float, since it is nearly impossible for both to vibrate at their resonant frequency simultaneously."},
+{q:"What is 'valve float'?",choices:["The valve physically floating in oil","A spring vibrating at its resonant frequency, losing its ability to hold the valve closed","The valve sticking open due to carbon buildup","A valve seat cracking under heat"],a:1,note:"Valve float occurs when a valve spring vibrates at its resonant frequency and loses its ability to hold the valve closed."},
 
-            if (isCorrect) {
-                feedbackBox.classList.add('bg-green-50', 'border-green-200');
-                feedbackTitle.innerHTML = `<span class="text-green-800">✓ Correct!</span>`;
-            } else {
-                feedbackBox.classList.add('bg-red-50', 'border-red-200');
-                feedbackTitle.innerHTML = `<span class="text-red-800">✗ Incorrect. The answer is: ${qObj.options[qObj.answer]}</span>`;
-            }
-            
-            feedbackExp.innerHTML = `<strong>Reviewer Note:</strong> ${qObj.exp}`;
+// ---------- MODULE 7: ACCESSORY SECTION & PROPELLER REDUCTION GEARS ----------
+{q:"Where is the accessory section located on a reciprocating engine?",choices:["Front of the engine","Rear of the engine","Top of the crankcase only","Inside the cylinder head"],a:1,note:"The accessory (rear) section is located at the rear of the engine."},
+{q:"What material is most widely used for the accessory section?",choices:["Aluminum alloy","Stainless steel","Titanium","Cast iron"],a:0,note:"Aluminum alloy is used most widely; magnesium has been used to some extent."},
+{q:"Besides aluminum alloy, what other material has been used to some extent for the accessory section?",choices:["Magnesium","Copper","Brass","Zinc"],a:0,note:"Magnesium has been used to some extent for accessory section construction."},
+{q:"Which of the following is typically mounted in/on the accessory section?",choices:["Propeller blades","Magnetos, carburetors, fuel/oil/vacuum pumps, starter, generator, tachometer drive","Piston rings","Cylinder cooling fins"],a:1,note:"The accessory section provides mounting for magnetos, carburetors, fuel/oil/vacuum pumps, starter, generator, tachometer drive, etc."},
+{q:"What is the function of a carburetor?",choices:["Ignites the fuel-air mixture","Mixes air and fuel to give the proper fuel-air ratio","Reduces propeller speed","Cools the cylinder head"],a:1,note:"A carburetor mixes air and fuel for internal combustion engines to give the proper fuel-air ratio."},
+{q:"Aircraft carburetors are separated into which two categories?",choices:["Direct-injection and indirect-injection","Float-type and pressure-type","Single-barrel and dual-barrel","Analog and digital"],a:1,note:"Aircraft carburetors are separated into float-type carburetors and pressure-type carburetors."},
+{q:"What is the basic difference between a float-type and a pressure-type carburetor?",choices:["The number of cylinders they serve","The delivery of fuel — pressure-type delivers fuel under pressure by a fuel pump","The material they are made of","Their physical size only"],a:1,note:"The basic difference is fuel delivery: the pressure-type carburetor delivers fuel under pressure by a fuel pump."},
+{q:"In a float-type carburetor, what creates the low-pressure area that draws fuel into the airstream?",choices:["The throttle valve closing","Air flowing through the venturi","The float rising","The magneto firing"],a:1,note:"As air flows through the venturi (a narrow throat), a low-pressure area is created that forces fuel through the main fuel jet."},
+{q:"In a float-type carburetor, what controls the needle valve that meters fuel into the carburetor?",choices:["The throttle position in the flight deck","The position of the float, controlled by fuel level in the float chamber","Engine RPM directly","Manifold pressure"],a:1,note:"A needle attached to the float opens and closes the fuel opening, metering fuel depending on the float's position (controlled by fuel level)."},
+{q:"In a float-type carburetor, what regulates the flow of the fuel-air mixture to the combustion chambers?",choices:["The float chamber","The throttle valve, controlled by the flight deck throttle","The main fuel jet size","The venturi shape alone"],a:1,note:"The throttle valve, controlled by the throttle in the flight deck, regulates fuel-air mixture flow to the combustion chambers."},
+{q:"A pressure-type carburetor discharges fuel into the airstream at what pressure relative to atmospheric?",choices:["Below atmospheric pressure","Well above atmospheric pressure","Exactly atmospheric pressure","Vacuum pressure"],a:1,note:"A pressure-type carburetor discharges fuel at a pressure well above atmospheric pressure, resulting in better vaporization."},
+{q:"Why are pressure-type carburetors less affected by rapid maneuvers or rough air?",choices:["They have no moving parts","Their fuel chambers remain filled under all operating conditions","They use a larger venturi","They don't use a float at all (this is also true of float-types)"],a:1,note:"Since fuel chambers remain filled under all operating conditions, the effects of maneuvers and rough air are negligible."},
+{q:"In a pressure-type carburetor, what happens when air pressure drops at the venturi throat?",choices:["The diaphragm moves, opening the fuel valve","The float rises","The magneto shuts off","The throttle valve locks closed"],a:0,note:"The pressure drop at the venturi lowers pressure on one side of the diaphragm, causing it to move and open the fuel valve."},
+{q:"In a pressure-type carburetor, the rate of fuel discharge is proportional to:",choices:["Engine oil temperature","The volume of airflow through the carburetor","Battery voltage","Propeller pitch"],a:1,note:"The pressure difference across the diaphragm is proportional to airflow, so airflow volume determines fuel discharge rate."},
+{q:"What does a magneto use to generate electrical current?",choices:["A permanent magnet","The aircraft battery","A generator belt","Solar cells"],a:0,note:"A magneto uses a permanent magnet to generate electrical current completely independent of the aircraft's electrical system."},
+{q:"When does a magneto system begin to fire?",choices:["Only after takeoff","When the starter is engaged and the crankshaft begins to turn","When the throttle is at idle","When the alternator activates"],a:1,note:"The system begins to fire when the starter is engaged and the crankshaft begins to turn, and continues whenever the crankshaft rotates."},
+{q:"Why do most standard certificated aircraft use a dual ignition system with two magnetos?",choices:["To reduce weight","To increase the reliability of the ignition system","To reduce fuel consumption","To simplify maintenance"],a:1,note:"Dual ignition with two individual magnetos, separate wiring, and spark plugs increases ignition system reliability."},
+{q:"In a dual ignition system, what happens if one magneto fails?",choices:["The engine stops immediately","The other magneto is unaffected and the engine continues with a slight decrease in power","Both spark plugs stop firing","The propeller reduction gear disengages"],a:1,note:"Each magneto operates independently; if one fails, the other is unaffected and the engine continues to run with a slight power decrease."},
+{q:"What is the function of the starter motor?",choices:["Maintain battery charge","Rotate the engine to initiate its operation under its own power","Cool the cylinders","Regulate fuel pressure"],a:1,note:"The starter rotates an internal-combustion engine to initiate operation, engaging the flywheel to reach starting speed."},
+{q:"What is the primary function of an engine-driven alternator or generator?",choices:["Supply electric current to the electrical system and maintain battery charge","Cool the exhaust valves","Reduce propeller RPM","Mix fuel and air"],a:0,note:"Alternators/generators supply electric current to the electrical system and maintain sufficient battery charge."},
+{q:"What backup role does the aircraft battery serve?",choices:["None, it is only for starting","Provides limited electrical power if the alternator or generator fails","Powers the propeller reduction gears","Cools the magnetos"],a:1,note:"The battery provides power for starting and a limited supply of electrical power if the alternator/generator fails."},
+{q:"Accessory gear trains contain which two types of gears?",choices:["Spur-type and bevel-type","Worm and helical","Rack and pinion","Planetary and hypoid"],a:0,note:"Gear trains contain both spur-type and bevel-type gears for driving engine components and accessories."},
+{q:"Spur-type gears are generally used to drive accessories that require:",choices:["The most play or backlash","The heaviest loads or least play/backlash","Only low-speed rotation","Only intermittent operation"],a:1,note:"Spur-type gears generally drive heavier loaded accessories or those requiring the least play or backlash."},
+{q:"What do bevel gears permit in an accessory gear train?",choices:["Angular location of short stub shafts leading to accessory mounting pads","Reduction of propeller speed","Direct crankshaft-to-propeller coupling","Increased compression ratio"],a:0,note:"Bevel gears permit angular location of short stub shafts leading to the various accessory mounting pads."},
+{q:"What is the main purpose of a propeller reduction gear system?",choices:["Increase propeller RPM above engine RPM","Permit the propeller to turn slower than the engine","Reverse propeller rotation direction only","Cool the propeller hub"],a:1,note:"A propeller reduction gear system permits the propeller to turn slower than the engine, allowing the engine to run fast while the propeller turns efficiently slower."},
+{q:"What types of gear systems are currently used for propeller reduction?",choices:["Only planetary gears","Spur gears, planetary gears, or a combination of the two","Only worm gears","Hydraulic couplings only"],a:1,note:"Reduction gear systems currently used utilize spur gears, planetary gears, or a combination of the two."},
+{q:"Why doesn't the 'faster engine speed = more power' rule apply directly to propellers?",choices:["Propellers are unaffected by speed","As a propeller blade tip approaches the speed of sound, it can no longer efficiently convert power into thrust","Propellers generate more thrust at any speed","Propeller materials melt at high RPM"],a:1,note:"As a propeller blade tip approaches the speed of sound, the propeller can no longer efficiently convert engine power into thrust."},
+{q:"In the simplest spur gear reduction system (two external-tooth gears), how does the propeller rotate relative to the crankshaft?",choices:["Same direction","Opposite direction","Perpendicular","It does not rotate"],a:1,note:"With two external tooth spur gears, the propeller turns opposite the crankshaft."},
+{q:"What disadvantage results from the propeller shaft being off-center from the crankshaft in a simple spur gear system?",choices:["Reduced fuel efficiency only","The propeller acts like a gyroscope, placing severe torsional loads on the engine case","Increased oil consumption","Lower ignition timing accuracy"],a:1,note:"Since the propeller shaft is off-center, the propeller acts like a gyroscope and places severe torsional loads on the engine case."},
+{q:"If a drive gear has 25 teeth and the driven gear has 50 teeth, what is the resulting gear ratio and propeller speed?",choices:["1:1, same speed as crankshaft","1:2, propeller turns at half crankshaft speed","2:1, propeller turns twice crankshaft speed","1:4, propeller turns at quarter crankshaft speed"],a:1,note:"25:50 teeth gives a ratio of 1:2, so the propeller turns at one-half the crankshaft speed."},
+{q:"What arrangement allows the propeller to turn in the SAME direction as the engine while overcoming spur gear drawbacks?",choices:["Two external-tooth spur gears","An internal-tooth spur gear on the propeller shaft with an external-tooth spur gear on the crankshaft","A single bevel gear","A quill shaft alone"],a:1,note:"Using an internal-tooth gear on the propeller shaft and an external-tooth gear on the crankshaft keeps the propeller shaft aligned and turning in the same direction as the engine."},
+{q:"What is a quill shaft?",choices:["A hollow shaft used to cool the crankshaft","A hardened steel shaft, splined on both ends, installed between two gears/shafts to absorb torsional vibration","A type of propeller blade","A fuel delivery tube"],a:1,note:"A quill shaft is a hardened steel shaft splined on both ends, used to absorb torsional vibration when the prop shaft isn't perfectly aligned with the crankshaft."},
+{q:"What do planetary reduction gears accomplish that simple spur gear systems do not?",choices:["They keep the propeller shaft and crankshaft perfectly aligned, reducing vibration","They eliminate the need for a propeller shaft","They increase propeller RPM above engine RPM","They remove the need for lubrication"],a:0,note:"Planetary reduction gears keep the propeller shaft and crankshaft perfectly aligned, reducing vibration."},
+{q:"In a planetary gear system, the planetary (planet) gears rotate between which two components?",choices:["Two ring gears","A sun gear and a ring (bell) gear","Two sun gears","The crankshaft and the propeller directly"],a:1,note:"The planetary gears rotate between a sun gear and a ring or bell gear; the crankshaft drives either the sun or ring gear."},
+{q:"On which types of engines are planetary gear reduction systems commonly used?",choices:["Only inline engines","Some horizontally opposed engines, as well as radial and turboprop engines","Only turbojet engines","Only two-stroke engines"],a:1,note:"Planetary gears are used on some horizontally opposed engines, as well as radial and turboprop engines."},
+{q:"What is the formula for the reduction rate (gear ratio) of a planetary gear system?",choices:["Teeth on Sun Gear ÷ Teeth on Ring Gear","(Teeth on Ring Gear + Teeth on Sun Gear) ÷ Teeth on Ring Gear","Teeth on Ring Gear ÷ Teeth on Planet Gear","Teeth on Ring Gear − Teeth on Sun Gear"],a:1,note:"Gear Ratio = (Teeth on Ring Gear + Teeth on Sun Gear) ÷ Teeth on Ring Gear."},
+{q:"If a planetary system has 72 teeth on the ring gear and 36 teeth on the sun gear, what is the reduction ratio expressed in whole numbers?",choices:["1-to-1","3-to-2","2-to-1","4-to-3"],a:1,note:"(72+36)/72 = 1.5:1, which is traditionally expressed in whole numbers as a 3-to-2 reduction."},
+{q:"In the 72-ring/36-sun tooth planetary example, how many crankshaft revolutions occur per 2 revolutions of the propeller shaft?",choices:["2 revolutions","3 revolutions","1 revolution","4 revolutions"],a:1,note:"In a 3-to-2 reduction, the crankshaft turns 3 revolutions for every 2 revolutions of the propeller shaft."},
+{q:"What is the function of a propeller shaft?",choices:["Cools the propeller hub","Carries the propeller at its end and transmits power from engine to propeller","Regulates fuel-air ratio","Generates ignition spark"],a:1,note:"The propeller shaft carries a propeller at its end and transmits power from the engine to the propeller."},
+{q:"What are the three types of propeller shafts?",choices:["Tapered, splined, and flanged","Hollow, solid, and composite","Straight, curved, and geared","Short, medium, and long"],a:0,note:"The three types of propeller shafts are tapered, splined, and flanged."},
+{q:"Tapered propeller shafts were primarily used on:",choices:["Modern turboprop engines","Most early, low-powered engines","High-powered radial engines only","Modern horizontally opposed engines"],a:1,note:"Tapered propeller shafts were used on most of the early, low-powered engines."},
+{q:"Splined propeller shafts are most commonly used on:",choices:["Most high-powered radial engines","Early low-powered engines only","Electric aircraft motors","Turbojet engines exclusively"],a:0,note:"Most high-powered radial engines use splined propeller shafts."},
+{q:"What is the purpose of the 'master spline' on a splined propeller shaft?",choices:["It reduces weight","It ensures the propeller is attached in one specific orientation to minimize vibration","It cools the shaft","It increases shaft diameter"],a:1,note:"The master spline (about twice the size of other splines) assures the propeller is attached a specific way, minimizing vibration."},
+{q:"Most modern horizontally opposed aircraft engines use which type of propeller shaft?",choices:["Tapered shaft","Splined shaft","Flanged shaft","Quill shaft"],a:2,note:"Most modern horizontally opposed aircraft engines use a flanged propeller shaft."},
+{q:"On a flanged propeller shaft, how is the propeller attached?",choices:["Bolted to a flat flange forged directly onto the end of the crankshaft","Splined directly into the crankcase","Welded onto a tapered cone","Pressed onto a quill shaft"],a:0,note:"A flat flange is forged directly onto the end of a crankshaft, and the propeller is bolted to the flange."},
+{q:"What additional support features do most flanged propeller shafts incorporate?",choices:["A master spline and keyway","A short shaft forward of the flange and a series of studs around the flange circumference","A quill shaft and sun gear","Twin bevel gears"],a:1,note:"Most flanged propeller shafts incorporate a short shaft forward of the flange and a series of studs around the flange circumference for additional support."}
+];
 
-            // 4. Update Progress
-            updateProgress();
 
-            // 5. Scroll logic (smooth UX)
-            if (qIndex < quizData.length - 1) {
-                setTimeout(() => {
-                    const nextCard = document.getElementById(`q-card-${qIndex + 1}`);
-                    const yOffset = -120; // offset for sticky header
-                    const y = nextCard.getBoundingClientRect().top + window.pageYOffset + yOffset;
-                    window.scrollTo({top: y, behavior: 'smooth'});
-                }, 800);
-            }
-        }
+const balancedChoices = [
+  [
+    "Fuel-air storage chamber",
+    "Combustion power chamber",
+    "Crankcase cooling jacket",
+    "Ignition timing housing"
+  ],
+  [
+    "High electrical flow",
+    "Good heat transfer",
+    "Low tensile capacity",
+    "Strong magnetic response"
+  ],
+  [
+    "Cylinder head assembly",
+    "Cylinder barrel section",
+    "Mounting flange area",
+    "Fuel injector nozzle"
+  ],
+  [
+    "One-piece crankcase casting",
+    "Separate crankcase component",
+    "Bolt-on headless sleeve",
+    "Propeller-shaft forging"
+  ],
+  [
+    "Cast aluminum block",
+    "Forged steel blank",
+    "Extruded titanium tube",
+    "Sintered metal sleeve"
+  ],
+  [
+    "Projects into crankcase",
+    "Seals spark plug port",
+    "Carries valve springs",
+    "Mounts carburetor body"
+  ],
+  [
+    "Cools exhaust valve",
+    "Fastens to crankcase",
+    "Retains piston rings",
+    "Guides propeller shaft"
+  ],
+  [
+    "High tensile strength",
+    "Low melting point",
+    "High electrical resistance",
+    "High magnetic response"
+  ],
+  [
+    "Reduce total engine mass",
+    "Limit ring wear damage",
+    "Improve fuel atomization",
+    "Increase compression ratio"
+  ],
+  [
+    "Anodizing and galvanizing",
+    "Nitriding and chrome plating",
+    "Tempering and quenching",
+    "Carburizing and peening"
+  ],
+  [
+    "Nitrogen gas charge",
+    "Ammonia gas charge",
+    "Oxygen gas charge",
+    "Argon gas charge"
+  ],
+  [
+    "Rapid surface corrosion",
+    "Poor long-term oil hold",
+    "Low-temperature cracking",
+    "Excessive installed weight"
+  ],
+  [
+    "Anodizing process",
+    "Electroplating process",
+    "Galvanizing process",
+    "Sputtering process"
+  ],
+  [
+    "Low material density",
+    "Natural corrosion resistance",
+    "High thermal conductivity",
+    "Strong magnetic behavior"
+  ],
+  [
+    "Piston stroke length",
+    "Cylinder inside diameter",
+    "Valve face angle",
+    "Cooling fin thickness"
+  ],
+  [
+    "Painted and cured",
+    "Honed to final size",
+    "Sandblasted smooth",
+    "Left rough inside"
+  ],
+  [
+    "Bottom smaller than top",
+    "Top smaller than skirt",
+    "Middle wider than ends",
+    "Diameter fully uniform"
+  ],
+  [
+    ".0003 to .0005 inches",
+    ".003 to .005 inches",
+    ".03 to .05 inches",
+    ".3 to .5 inches"
+  ],
+  [
+    "Seals combustion chamber",
+    "Drives camshaft rotation",
+    "Cools exhaust manifold",
+    "Houses crankshaft journals"
+  ],
+  [
+    "Crankshaft counterweights",
+    "Ports, plugs, valve gear",
+    "Propeller reduction gears",
+    "Magneto drive only"
+  ],
+  [
+    "Accessory-drive end",
+    "Propeller-shaft end",
+    "Pilot-facing side",
+    "Rotation-reference side"
+  ],
+  [
+    "Propeller-shaft end",
+    "Accessory-drive end",
+    "Exhaust-outlet side",
+    "Intake-manifold side"
+  ],
+  [
+    "From propeller end",
+    "From accessory end",
+    "From directly above",
+    "From directly below"
+  ],
+  [
+    "Textron-Lycoming",
+    "Teledyne Continental",
+    "Pratt and Whitney",
+    "Rolls-Royce"
+  ],
+  [
+    "Teledyne Continental",
+    "Textron-Lycoming",
+    "Pratt and Whitney",
+    "Rolls-Royce"
+  ],
+  [
+    "Both start forward",
+    "Odd right, even left",
+    "Both number counterclockwise",
+    "Both start at top"
+  ],
+  [
+    "Counterclockwise from front",
+    "Clockwise from rear",
+    "By random manufacturer order",
+    "Alternating left-right"
+  ],
+  [
+    "Even-numbered cylinders",
+    "Odd-numbered cylinders",
+    "Only upper cylinders",
+    "Only cylinders 1 to 6"
+  ],
+  [
+    "Meter incoming fuel only",
+    "Control gas flow timing",
+    "Create ignition spark",
+    "Reduce propeller RPM"
+  ],
+  [
+    "Two intake, two exhaust",
+    "One intake, one exhaust",
+    "One shared valve total",
+    "Three intake, one exhaust"
+  ],
+  [
+    "Rotary valve",
+    "Poppet valve",
+    "Sleeve valve",
+    "Reed valve"
+  ],
+  [
+    "Valve head",
+    "Valve stem",
+    "Valve tip",
+    "Valve manifold"
+  ],
+  [
+    "Inconel alloy group",
+    "Chrome/nickel/tungsten steel",
+    "Titanium alloy group",
+    "Cast iron alloy group"
+  ],
+  [
+    "Chrome/nickel/tungsten steel",
+    "Inconel/silicon/cobalt alloys",
+    "Aluminum alloy group",
+    "Plain carbon steel"
+  ],
+  [
+    "Stem length",
+    "Head shape",
+    "Spring tension",
+    "Seat material"
+  ],
+  [
+    "Tulip valve",
+    "Mushroom valve",
+    "Flat-headed valve",
+    "Semi-tulip valve"
+  ],
+  [
+    "Flat-headed valve",
+    "Tulip valve",
+    "Semi-tulip valve",
+    "Mushroom valve"
+  ],
+  [
+    "Mushroom valve",
+    "Flat-headed valve",
+    "Tulip valve",
+    "Semi-tulip valve"
+  ],
+  [
+    "Valve stem",
+    "Valve face",
+    "Valve tip",
+    "Valve neck"
+  ],
+  [
+    "10 to 20 degrees",
+    "30 to 60 degrees",
+    "70 to 90 degrees",
+    "5 to 15 degrees"
+  ],
+  [
+    "Iron and carbon",
+    "Cobalt and chromium",
+    "Nickel and titanium",
+    "Aluminum and magnesium"
+  ],
+  [
+    "Creates port seal",
+    "Keeps head aligned",
+    "Makes ignition spark",
+    "Connects to crankshaft"
+  ],
+  [
+    "At the valve tip",
+    "At the valve neck",
+    "At the valve seat",
+    "At the valve guide"
+  ],
+  [
+    "Reduce production cost",
+    "Carry heat away",
+    "Increase closing weight",
+    "Reduce valve noise"
+  ],
+  [
+    "Opens intake port",
+    "Locks spring retainers",
+    "Cools exhaust valve",
+    "Times ignition spark"
+  ],
+  [
+    "Valve seats",
+    "Valve guides",
+    "Valve springs",
+    "Piston rings"
+  ],
+  [
+    "Bronze or steel",
+    "Aluminum or magnesium",
+    "Titanium or carbon fiber",
+    "Plastic composite"
+  ],
+  [
+    "Cast iron only",
+    "Steel or bronze alloy",
+    "Pure copper sleeve",
+    "Ceramic insert"
+  ],
+  [
+    "Reduce part cost",
+    "Prevent valve float",
+    "Increase seat wear",
+    "Lower combustion heat"
+  ],
+  [
+    "Valve floating in oil",
+    "Spring resonance loss",
+    "Carbon-stuck valve",
+    "Heat-cracked seat"
+  ],
+  [
+    "Front accessory area",
+    "Rear accessory area",
+    "Top crankcase area",
+    "Cylinder-head area"
+  ],
+  [
+    "Aluminum alloy",
+    "Stainless steel",
+    "Titanium alloy",
+    "Cast iron"
+  ],
+  [
+    "Magnesium alloy",
+    "Copper alloy",
+    "Brass alloy",
+    "Zinc alloy"
+  ],
+  [
+    "Propeller blade set",
+    "Engine accessory group",
+    "Piston ring set",
+    "Cylinder fin set"
+  ],
+  [
+    "Ignites fuel-air charge",
+    "Meters air-fuel mixture",
+    "Reduces propeller speed",
+    "Cools cylinder head"
+  ],
+  [
+    "Direct and indirect type",
+    "Float and pressure type",
+    "Single and dual barrel",
+    "Analog and digital type"
+  ],
+  [
+    "Cylinder service count",
+    "Fuel delivery method",
+    "Body construction metal",
+    "Overall physical size"
+  ],
+  [
+    "Throttle valve closure",
+    "Venturi airflow speed",
+    "Float level rising",
+    "Magneto firing pulse"
+  ],
+  [
+    "Cockpit throttle lever",
+    "Float chamber level",
+    "Engine RPM signal",
+    "Manifold pressure"
+  ],
+  [
+    "Float chamber height",
+    "Throttle valve opening",
+    "Main jet diameter",
+    "Venturi shape alone"
+  ],
+  [
+    "Below atmosphere",
+    "Above atmosphere",
+    "Exactly atmosphere",
+    "Vacuum pressure"
+  ],
+  [
+    "No moving parts",
+    "Fuel chambers stay filled",
+    "Oversized venturi throat",
+    "Float always removed"
+  ],
+  [
+    "Diaphragm opens fuel valve",
+    "Float rises in bowl",
+    "Magneto shuts off",
+    "Throttle locks closed"
+  ],
+  [
+    "Engine oil temperature",
+    "Airflow through carburetor",
+    "Battery voltage level",
+    "Propeller blade pitch"
+  ],
+  [
+    "Permanent magnet",
+    "Aircraft battery",
+    "Generator belt",
+    "Solar cell"
+  ],
+  [
+    "Only after takeoff",
+    "When crankshaft turns",
+    "Only at idle throttle",
+    "When alternator starts"
+  ],
+  [
+    "Reduce installed weight",
+    "Improve ignition reliability",
+    "Reduce fuel consumption",
+    "Simplify maintenance"
+  ],
+  [
+    "Engine stops at once",
+    "Other magneto continues",
+    "Both plugs stop firing",
+    "Gear drive disengages"
+  ],
+  [
+    "Maintain battery charge",
+    "Crank engine for start",
+    "Cool cylinder barrels",
+    "Regulate fuel pressure"
+  ],
+  [
+    "Feed and charge system",
+    "Cool exhaust valves",
+    "Reduce propeller RPM",
+    "Mix fuel and air"
+  ],
+  [
+    "Starting power only",
+    "Limited backup power",
+    "Reduction-gear power",
+    "Magneto cooling power"
+  ],
+  [
+    "Spur and bevel gears",
+    "Worm and helical gears",
+    "Rack and pinion gears",
+    "Planetary and hypoid gears"
+  ],
+  [
+    "Maximum backlash",
+    "Heavy load, low play",
+    "Low-speed only",
+    "Intermittent use only"
+  ],
+  [
+    "Angled stub-shaft drives",
+    "Propeller speed reduction",
+    "Direct shaft coupling",
+    "Higher compression ratio"
+  ],
+  [
+    "Increase propeller RPM",
+    "Lower propeller RPM",
+    "Reverse rotation only",
+    "Cool propeller hub"
+  ],
+  [
+    "Planetary gears only",
+    "Spur or planetary gears",
+    "Worm gears only",
+    "Hydraulic coupling only"
+  ],
+  [
+    "Propellers ignore RPM",
+    "Tip-speed efficiency loss",
+    "Thrust always increases",
+    "Blade material melting"
+  ],
+  [
+    "Same direction",
+    "Opposite direction",
+    "Perpendicular direction",
+    "No rotation occurs"
+  ],
+  [
+    "Lower fuel economy",
+    "High torsional case loads",
+    "Higher oil consumption",
+    "Lower ignition accuracy"
+  ],
+  [
+    "1:1, same speed",
+    "1:2, half speed",
+    "2:1, double speed",
+    "1:4, quarter speed"
+  ],
+  [
+    "Two external gears",
+    "Internal plus external gears",
+    "Single bevel gear",
+    "Quill shaft only"
+  ],
+  [
+    "Hollow cooling shaft",
+    "Splined vibration shaft",
+    "Propeller blade type",
+    "Fuel delivery tube"
+  ],
+  [
+    "Shafts remain aligned",
+    "Prop shaft is removed",
+    "Propeller speed increases",
+    "Lubrication is removed"
+  ],
+  [
+    "Between two ring gears",
+    "Between sun and ring",
+    "Between two sun gears",
+    "Between shaft and propeller"
+  ],
+  [
+    "Inline engines only",
+    "Opposed/radial/turboprop",
+    "Turbojet engines only",
+    "Two-stroke engines only"
+  ],
+  [
+    "Sun teeth divided by ring",
+    "Ring plus sun over ring",
+    "Ring divided by planet",
+    "Ring minus sun teeth"
+  ],
+  [
+    "1-to-1",
+    "3-to-2",
+    "2-to-1",
+    "4-to-3"
+  ],
+  [
+    "2 crankshaft revolutions",
+    "3 crankshaft revolutions",
+    "1 crankshaft revolution",
+    "4 crankshaft revolutions"
+  ],
+  [
+    "Cools propeller hub",
+    "Transmits engine power",
+    "Regulates fuel-air ratio",
+    "Generates ignition spark"
+  ],
+  [
+    "Tapered, splined, flanged",
+    "Hollow, solid, composite",
+    "Straight, curved, geared",
+    "Short, medium, long"
+  ],
+  [
+    "Modern turboprops",
+    "Early low-powered engines",
+    "High-powered radials",
+    "Modern opposed engines"
+  ],
+  [
+    "High-powered radials",
+    "Early low-power engines",
+    "Electric aircraft motors",
+    "Turbojet engines"
+  ],
+  [
+    "Reduces shaft weight",
+    "Sets one prop orientation",
+    "Cools shaft center",
+    "Increases shaft diameter"
+  ],
+  [
+    "Tapered shaft",
+    "Splined shaft",
+    "Flanged shaft",
+    "Quill shaft"
+  ],
+  [
+    "Bolted to forged flange",
+    "Splined into crankcase",
+    "Welded onto taper",
+    "Pressed onto quill shaft"
+  ],
+  [
+    "Master spline and keyway",
+    "Forward stub and studs",
+    "Quill shaft and sun gear",
+    "Twin bevel gears"
+  ]
+];
+balancedChoices.forEach((choices, i) => {
+  if (questions[i]) questions[i].choices = choices;
+});
 
-        function updateProgress() {
-            const count = answeredQuestions.size;
-            const total = quizData.length;
-            
-            document.getElementById('answered-count').innerText = count;
-            document.getElementById('current-score').innerText = currentScore;
-            
-            const percentage = (count / total) * 100;
-            document.getElementById('progress-bar').style.width = `${percentage}%`;
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, ch => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[ch]));
+}
 
-            if (count === total) {
-                document.getElementById('finish-quiz-area').classList.remove('hidden');
-                setTimeout(() => {
-                    document.getElementById('finish-quiz-area').scrollIntoView({behavior: 'smooth', block: 'center'});
-                }, 500);
-            }
-        }
+function shuffledIndexes(length) {
+  const indexes = Array.from({length}, (_, i) => i);
+  for (let i = indexes.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [indexes[i], indexes[j]] = [indexes[j], indexes[i]];
+  }
+  return indexes;
+}
 
-        function showFinalResults() {
-            const modal = document.getElementById('results-modal');
-            const modalContent = document.getElementById('modal-content');
-            const scoreEl = document.getElementById('final-score');
-            const percentageEl = document.getElementById('score-percentage');
-            const feedbackEl = document.getElementById('feedback-message');
 
-            scoreEl.innerText = currentScore;
-            const finalPercent = Math.round((currentScore / 50) * 100);
-            percentageEl.innerText = `${finalPercent}% Accuracy`;
-            
-            if (currentScore >= 45) {
-                feedbackEl.innerText = "Outstanding! You have mastered the details of Crankshafts and Pistons.";
-                percentageEl.className = "mt-2 text-sm font-bold tracking-wide text-green-600";
-            } else if (currentScore >= 38) {
-                feedbackEl.innerText = "Great job! You have a very solid understanding of the material.";
-                percentageEl.className = "mt-2 text-sm font-bold tracking-wide text-blue-600";
-            } else if (currentScore >= 25) {
-                feedbackEl.innerText = "Good effort. Review the explanations on the questions you missed to sharpen your knowledge.";
-                percentageEl.className = "mt-2 text-sm font-bold tracking-wide text-yellow-600";
-            } else {
-                feedbackEl.innerText = "You might need to spend more time with the reviewer tab before your test tomorrow.";
-                percentageEl.className = "mt-2 text-sm font-bold tracking-wide text-red-600";
-            }
+let userAnswers = new Array(questions.length).fill(null);
 
-            modal.classList.remove('opacity-0', 'pointer-events-none');
-            setTimeout(() => {
-                modalContent.classList.remove('scale-90', 'translate-y-8');
-                modalContent.classList.add('scale-100', 'translate-y-0');
-            }, 10);
-        }
+function buildQuiz(){
+  const container = document.getElementById('quizContainer');
+  container.innerHTML = '';
+  questions.forEach((item,i)=>{
+    const div = document.createElement('div');
+    div.className = 'quiz-q';
+    div.id = 'q'+i;
+    const order = shuffledIndexes(item.choices.length);
+    let choicesHTML = '';
+    order.forEach((choiceIndex, displayIndex)=>{
+      const c = item.choices[choiceIndex];
+      choicesHTML += `<button class="choice" data-choice-index="${choiceIndex}" onclick="selectAnswer(${i},${choiceIndex})">${String.fromCharCode(65+displayIndex)}. ${escapeHTML(c)}</button>`;
+    });
+    div.innerHTML = `<div class="qnum">Question ${i+1} of ${questions.length}</div>
+      <div class="qtext">${escapeHTML(item.q)}</div>
+      ${choicesHTML}
+      <div class="explain" id="explain${i}"></div>`;
+    container.appendChild(div);
+  });
+}
 
-        function closeModal() {
-            const modal = document.getElementById('results-modal');
-            const modalContent = document.getElementById('modal-content');
-            
-            modalContent.classList.remove('scale-100', 'translate-y-0');
-            modalContent.classList.add('scale-90', 'translate-y-8');
-            setTimeout(() => {
-                modal.classList.add('opacity-0', 'pointer-events-none');
-            }, 300);
-        }
+function selectAnswer(qIndex,choiceIndex){
+  if(userAnswers[qIndex] !== null) return; // already answered
+  userAnswers[qIndex] = choiceIndex;
+  const qDiv = document.getElementById('q'+qIndex);
+  const buttons = qDiv.querySelectorAll('.choice');
+  buttons.forEach((btn)=>{
+    const actualIndex = Number(btn.dataset.choiceIndex);
+    btn.disabled = true;
+    if(actualIndex === questions[qIndex].a){
+      btn.classList.add('correct');
+    } else if(actualIndex === choiceIndex){
+      btn.classList.add('incorrect');
+    }
+  });
+  const explainDiv = document.getElementById('explain'+qIndex);
+  const marker = choiceIndex === questions[qIndex].a ? 'Correct - ' : 'Incorrect - ';
+  explainDiv.textContent = marker + questions[qIndex].note;
+  explainDiv.classList.add('show');
+  updateScore();
+}
 
-        function resetQuiz() {
-            closeModal();
-            answeredQuestions.clear();
-            currentScore = 0;
-            
-            document.getElementById('answered-count').innerText = '0';
-            document.getElementById('current-score').innerText = '0';
-            document.getElementById('progress-bar').style.width = '0%';
-            document.getElementById('finish-quiz-area').classList.add('hidden');
-            
-            renderQuiz();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+function updateScore(){
+  let answered = userAnswers.filter(a=>a!==null).length;
+  let correct = 0;
+  userAnswers.forEach((a,i)=>{ if(a===questions[i].a) correct++; });
+  document.getElementById('scoreText').textContent = `Score: ${correct} / ${questions.length}`;
+  const pct = questions.length ? Math.round((correct/questions.length)*100) : 0;
+  document.getElementById('scorePct').textContent = pct + '%';
+  document.getElementById('barFill').style.width = (answered ? Math.round((correct/answered)*100) : 0) + '%';
+}
 
-        function switchTab(tabId) {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            
-            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
-            document.getElementById(tabId + '-tab').classList.add('active');
-            
-            const btnReviewer = document.getElementById('tab-btn-reviewer');
-            const btnQuiz = document.getElementById('tab-btn-quiz');
-            const activeClasses = 'flex-1 md:flex-none px-4 md:px-6 py-2.5 rounded-lg text-sm font-bold transition-all bg-white text-brand-600 shadow-sm flex items-center justify-center gap-2';
-            const inactiveClasses = 'flex-1 md:flex-none px-4 md:px-6 py-2.5 rounded-lg text-sm font-bold transition-all text-slate-500 hover:text-slate-700 flex items-center justify-center gap-2';
-            
-            if(tabId === 'reviewer') {
-                btnReviewer.className = activeClasses;
-                btnQuiz.className = inactiveClasses;
-            } else {
-                btnQuiz.className = activeClasses;
-                btnReviewer.className = inactiveClasses;
-            }
-        }
-    </script>
+function checkAllAnswered(){
+  let answered = userAnswers.filter(a=>a!==null).length;
+  let correct = 0;
+  userAnswers.forEach((a,i)=>{ if(a===questions[i].a) correct++; });
+  const banner = document.getElementById('resultsBanner');
+  const pct = Math.round((correct/questions.length)*100);
+  if(answered < questions.length){
+    banner.style.borderColor = 'var(--red)';
+    banner.style.color = 'var(--red)';
+    banner.textContent = `You've answered ${answered} of ${questions.length} questions. Answer all items to see your final result.`;
+  } else {
+    banner.style.borderColor = pct>=75 ? 'var(--green)' : 'var(--red)';
+    banner.style.color = pct>=75 ? 'var(--green)' : 'var(--red)';
+    banner.textContent = `FINAL SCORE: ${correct} / ${questions.length} (${pct}%) — ${pct>=75 ? 'Solid! Skim the missed items once more.' : 'Review the missed sections before your exam.'}`;
+  }
+  banner.classList.add('show');
+  banner.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function resetQuiz(){
+  userAnswers = new Array(questions.length).fill(null);
+  document.getElementById('resultsBanner').classList.remove('show');
+  buildQuiz();
+  updateScore();
+  document.getElementById('quiz').scrollTop = 0;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function switchTab(tab){
+  document.querySelectorAll('.tab-content').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el=>el.classList.remove('active'));
+  document.getElementById(tab).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+function toggleSection(headEl){
+  headEl.parentElement.classList.toggle('collapsed');
+}
+function toggleAll(expand){
+  document.querySelectorAll('.section').forEach(sec=>{
+    if(expand) sec.classList.remove('collapsed');
+    else sec.classList.add('collapsed');
+  });
+}
+
+document.getElementById('quizTabBtn').textContent = 'QUIZ (' + questions.length + ' ITEMS)';
+buildQuiz();
+updateScore();
+</script>
+
 </body>
 </html>
