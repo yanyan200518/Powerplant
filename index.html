@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Powerplant 1 Reviewer — Cylinders/Valves & Accessory Section/Prop Reduction Gears</title>
+<title>Powerplant 1 Reviewer - Carnot, Otto, Diesel, and Brayton Cycles</title>
 <style>
 :root{
   --black:#000000;
@@ -65,8 +65,6 @@ header p{
 }
 .tab-content{display:none;max-width:900px;margin:0 auto;padding:18px 16px 60px;}
 .tab-content.active{display:block;}
-
-/* Reviewer styles */
 .module-title{
   background:var(--black);
   color:var(--white);
@@ -128,8 +126,6 @@ header p{
   border-radius:4px;
 }
 .expand-all-bar button:hover{background:var(--grey);}
-
-/* Quiz styles */
 .score-bar{
   position:sticky;
   top:53px;
@@ -167,7 +163,6 @@ header p{
 }
 .quiz-q .qnum{font-weight:700;margin-bottom:6px;}
 .quiz-q .qtext{margin-bottom:10px;}
-
 .review-media{
   margin-top:10px;
   border:1px solid var(--grey-border);
@@ -188,8 +183,38 @@ header p{
   font-size:0.78rem;
   color:#444444;
 }
-.review-media a{color:#000000;}
-
+.media-row{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:10px;
+  margin-top:10px;
+}
+.media-row .review-media{margin-top:0;}
+.source-gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  gap:10px;
+}
+.source-slide-card{
+  margin:0;
+  border:1px solid var(--grey-border);
+  border-radius:4px;
+  overflow:hidden;
+  background:var(--white);
+}
+.source-slide-card img{
+  width:100%;
+  display:block;
+  max-height:140px;
+  object-fit:contain;
+  background:var(--white);
+}
+.source-slide-card figcaption{
+  border-top:1px solid var(--grey-border);
+  padding:6px 7px;
+  font-size:0.72rem;
+  color:#333333;
+}
 .choice{
   display:block;
   width:100%;
@@ -246,13 +271,24 @@ header p{
   font-size:1.1rem;
 }
 .results-banner.show{display:block;}
+@media(max-width:640px){
+  .tab-btn{font-size:0.9rem;padding:12px 8px;}
+  .score-bar{top:49px;font-size:0.85rem;padding:8px;}
+  .section-body table{font-size:0.82rem;}
+}
+@media print{
+  .tabs,.expand-all-bar,.score-bar,.quiz-controls{display:none;}
+  .tab-content{display:block;max-width:none;padding:8px;}
+  .section.collapsed .section-body{display:block;}
+  .section,.quiz-q,.review-media,.source-slide-card{break-inside:avoid;}
+}
 </style>
 </head>
 <body>
 
 <header>
 <h1>POWERPLANT 1 REVIEWER</h1>
-<p>Module 6: Cylinders &amp; Valves &nbsp;|&nbsp; Module 7: Accessory Section &amp; Propeller Reduction Gears — Engr. Raul Ramiro Silva</p>
+<p>PPT 8: Carnot &amp; Otto Cycles &nbsp;|&nbsp; PPT 9: Diesel &amp; Brayton Cycles</p>
 </header>
 
 <div class="tabs">
@@ -260,7 +296,6 @@ header p{
   <button class="tab-btn" onclick="switchTab('quiz')" id="quizTabBtn">QUIZ</button>
 </div>
 
-<!-- ================= REVIEWER TAB ================= -->
 <div id="reviewer" class="tab-content active">
 
 <div class="expand-all-bar">
@@ -268,1146 +303,1054 @@ header p{
   <button onclick="toggleAll(false)">Collapse All</button>
 </div>
 
-<div class="module-title">MODULE 6 — CYLINDERS &amp; VALVES</div>
+<div class="module-title">PPT 8 — CARNOT CYCLE &amp; OTTO CYCLE</div>
+
 
 <div class="section">
-  <div class="section-head" onclick="toggleSection(this)">A. Cylinder — Overview <span class="arrow">▼</span></div>
+  <div class="section-head" onclick="toggleSection(this)">A. Deck Coverage — What PPT 8 Contains <span class="arrow">▼</span></div>
   <div class="section-body">
     <ul>
-      <li>Function: provides the <span class="key">combustion chamber</span> where burning and expansion of gases produce power.</li>
-      <li>Houses the <span class="key">piston and connecting rod assembly</span>, plus the valves and spark plugs.</li>
-      <li>Material requirement: must have <span class="key">good heat-conducting properties</span> for efficient cooling.</li>
-      <li>A typical air-cooled cylinder consists of: <span class="key">cylinder head, barrel, mounting flange, skirt, cooling fins, and valve assembly</span>.</li>
-      <li>On almost all modern engines, individual cylinders are cast as a component <span class="key">separate from the crankcase</span>; heads are <span class="key">permanently attached</span> during manufacturing.</li>
-    </ul>
+      <li>PPT 8 begins with <span class="key">Powerplant 1</span> and the topic <span class="key">Carnot cycle and Otto cycle</span>.</li>
+      <li>The first main topic is the <span class="key">Carnot cycle</span>, including introduction, history, assumptions, heat-engine parts, and the four thermodynamic processes.</li>
+      <li>The second main topic is the <span class="key">Otto cycle</span>, including spark-ignition engine use, history, phase-by-phase processes, ratios, work, and net work.</li>
+      <li>Use this module as your base for distinguishing <span class="key">reversible heat-engine theory</span> from <span class="key">spark-ignition piston-engine theory</span>.</li>
+    </ul><div class="media-row">
     <figure class="review-media">
-      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cutaway%20of%20Lycoming%20IO-580%20engine%20AERO%20Friedrichshafen%202025-0693.jpg?width=760" alt="Cutaway aircraft piston engine" loading="lazy">
-      <figcaption><a href="https://commons.wikimedia.org/wiki/File:Cutaway_of_Lycoming_IO-580_engine_AERO_Friedrichshafen_2025-0693.jpg" target="_blank" rel="noopener">Cutaway Lycoming IO-580 engine, Wikimedia Commons</a></figcaption>
+      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-02.png" alt="PPT 8 title slide: Carnot cycle and Otto cycle." loading="lazy">
+      <figcaption>PPT 8 title slide: Carnot cycle and Otto cycle.</figcaption>
     </figure>
-  </div>
-</div>
+    
 
-<div class="section">
-  <div class="section-head" onclick="toggleSection(this)">B. Cylinder Barrel <span class="arrow">▼</span></div>
-  <div class="section-body">
-    <ul>
-      <li>Machined from a <span class="key">forged blank</span>.</li>
-      <li><span class="key">Skirt</span> — projects into the crankcase.</li>
-      <li><span class="key">Mounting flange</span> — attaches cylinder to the crankcase.</li>
-      <li>Must possess <span class="key">good bearing characteristics</span> and <span class="key">high tensile strength</span>.</li>
-      <li>Exterior has thin <span class="key">cooling fins</span> machined into the cylinder wall.</li>
-      <li>Threads cut at the top of the barrel so it can be <span class="key">screwed into the cylinder head</span>.</li>
-      <li>Inside wall is continually subject to reciprocating motion of piston rings → most cylinder walls are <span class="key">hardened</span> to reduce wear and increase barrel life.</li>
-      <li>Two most common hardening methods: <span class="key">nitriding</span> and <span class="key">chrome plating</span>.</li>
-    </ul>
-  </div>
-</div>
-
-<div class="section">
-  <div class="section-head" onclick="toggleSection(this)">C. Nitriding vs. Chrome Plating <span class="arrow">▼</span></div>
-  <div class="section-body">
-    <table>
-      <tr><th>Nitriding</th><th>Chrome Plating</th></tr>
-      <tr>
-        <td>Form of <b>case hardening</b> — changes surface strength of steel by infusing metal with a hardening agent</td>
-        <td>Applies a <b>thin coating of chromium</b> to the inside of aircraft cylinder barrels</td>
-      </tr>
-      <tr>
-        <td>Barrel first ground to size/smoothness, then placed in a special furnace filled with <b>ammonia gas</b></td>
-        <td>Process is known as <b>electroplating</b></td>
-      </tr>
-      <tr>
-        <td>Drawback: does <b>not hold oil</b> for extended periods of time</td>
-        <td>Advantage: less susceptible to <b>rust/corrosion</b> due to chromium's natural corrosion resistance</td>
-      </tr>
-    </table>
-  </div>
-</div>
-
-<div class="section">
-  <div class="section-head" onclick="toggleSection(this)">D. Cylinder Bore &amp; Choke Bore <span class="arrow">▼</span></div>
-  <div class="section-body">
-    <ul>
-      <li><b>Cylinder bore</b> = the diameter of each cylinder; inside is machined smooth to a uniform initial dimension, then <span class="key">honed</span> to final dimension.</li>
-      <li><b>Choke bore cylinder</b> — machined with a slight taper; top portion diameter is <span class="key">slightly smaller</span> than diameter at the cylinder skirt.</li>
-      <li>Purpose: compensates for uneven expansion caused by higher operating temperatures/larger mass near the cylinder head, resulting in a uniform diameter at normal operating temperature.</li>
-      <li>Amount of choke: usually between <span class="key">.003 and .005 inches</span>.</li>
-    </ul>
-  </div>
-</div>
-
-<div class="section">
-  <div class="section-head" onclick="toggleSection(this)">E. Cylinder Head <span class="arrow">▼</span></div>
-  <div class="section-body">
-    <ul>
-      <li>Acts as a <span class="key">lid</span> on the cylinder barrel to provide an enclosed combustion chamber.</li>
-      <li>Contains: <span class="key">intake and exhaust valve ports, spark plugs, valve actuating mechanisms</span>; also conducts heat away from the barrel.</li>
-      <li>Cooling fins are cast or machined onto the outside to transfer heat to the surrounding air.</li>
-    </ul>
-  </div>
-</div>
-
-<div class="section">
-  <div class="section-head" onclick="toggleSection(this)">F. Cylinder Numbering <span class="arrow">▼</span></div>
-  <div class="section-body">
-    <ul>
-      <li><b>Front of engine</b> = propeller shaft end. <b>Rear of engine</b> = accessory end.</li>
-      <li>Right/left side and crankshaft rotation direction are always referenced <span class="key">viewed from the rear (accessory) end</span>.</li>
-      <li><b>Opposed engines</b> — numbering is <span class="key">not standardized</span> across manufacturers:
-        <ul>
-          <li><b>Continental</b> starts numbering with the <span class="key">most rearward</span> cylinder.</li>
-          <li><b>Lycoming</b> starts numbering with the <span class="key">most forward</span> cylinder.</li>
-          <li>Similarity: <span class="key">odd-numbered cylinders on the right</span>, <span class="key">even-numbered on the left</span>.</li>
-        </ul>
-      </li>
-      <li><b>Radial engines</b> — numbered the <span class="key">same way</span> across all types:
-        <ul>
-          <li><b>Single-row</b>: numbered consecutively starting with the <span class="key">top cylinder</span>, progressing <span class="key">clockwise</span> as viewed from the rear.</li>
-          <li><b>Double-row</b>: all <span class="key">odd-numbered</span> cylinders are in the <span class="key">rear row</span>; all <span class="key">even-numbered</span> are in the <span class="key">front row</span>.</li>
-        </ul>
-      </li>
-    </ul>
-  </div>
-</div>
-
-<div class="section">
-  <div class="section-head" onclick="toggleSection(this)">G. Valves — Overview <span class="arrow">▼</span></div>
-  <div class="section-body">
-    <ul>
-      <li>Function: regulate flow of gases into and out of a cylinder by opening/closing at <span class="key">predetermined times</span> in the combustion process.</li>
-      <li>Each cylinder has <span class="key">at least one intake and one exhaust valve</span>; some high-powered engines use <span class="key">two intake and two exhaust</span> valves per cylinder.</li>
-      <li>Intake valve controls fuel/air mixture entering through the intake port; exhaust valve allows exhaust gases to exit through the exhaust port.</li>
-      <li>Most common type: <span class="key">poppet valve</span> — named for its "popping" action.</li>
-      <li>Basic components: <span class="key">valve head, valve face, valve neck, valve stem, valve tip</span>.</li>
-    </ul>
-  </div>
-</div>
-
-<div class="section">
-  <div class="section-head" onclick="toggleSection(this)">H. Poppet Valve Head Designs <span class="arrow">▼</span></div>
-  <div class="section-body">
-    <table>
-      <tr><th>Type</th><th>Description</th></tr>
-      <tr><td><b>Flat-headed</b></td><td>Flat head; typically used <b>only as an intake valve</b> in aircraft engines</td></tr>
-      <tr><td><b>Semi-tulip</b></td><td>Slightly concave area on the head</td></tr>
-      <tr><td><b>Tulip</b></td><td>Deep, wide indented area on the head</td></tr>
-      <tr><td><b>Mushroom</b></td><td>Convex head; <b>not commonly found</b> on aircraft engines</td></tr>
-    </table>
     <figure class="review-media">
-      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Poppet%20Valve%20Diagram.jpg?width=560" alt="Valve cross-section diagram" loading="lazy">
-      <figcaption><a href="https://commons.wikimedia.org/wiki/File:Poppet_Valve_Diagram.jpg" target="_blank" rel="noopener">Poppet valve diagram, Lexair, Inc., CC BY-SA 2.5 via Wikimedia Commons</a></figcaption>
+      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-14.png" alt="PPT 8 list of Carnot thermodynamic processes." loading="lazy">
+      <figcaption>PPT 8 list of Carnot thermodynamic processes.</figcaption>
     </figure>
+    </div>
   </div>
 </div>
 
+
+
 <div class="section">
-  <div class="section-head" onclick="toggleSection(this)">I. Valve Materials <span class="arrow">▼</span></div>
+  <div class="section-head" onclick="toggleSection(this)">B. Carnot Cycle — Meaning, History, and Assumptions <span class="arrow">▼</span></div>
   <div class="section-body">
     <ul>
-      <li><b>Intake valves</b> — operate at lower temperatures → made of <span class="key">chrome, nickel, or tungsten steel</span>.</li>
-      <li><b>Exhaust valves</b> — endure much higher temperatures → made of more heat-resistant metals: <span class="key">inconel, silicon-chromium, or cobalt-chromium alloys</span>.</li>
-    </ul>
+      <li>The Carnot cycle is presented as the <span class="key">most powerful and efficient heat cycle</span>.</li>
+      <li>It consists of <span class="key">two isothermal</span> processes and <span class="key">two adiabatic</span> processes.</li>
+      <li>It is an <span class="key">idealization</span> because approaching its efficiency requires all processes to be reversible.</li>
+      <li>The deck notes that the Carnot engine involves <span class="key">no change in entropy</span> in the ideal reversible sense.</li>
+      <li>Proposed by <span class="key">Nicolas Leonard Sadi Carnot</span> in <span class="key">1824</span>.</li>
+      <li>Sadi Carnot is identified as a <span class="key">French engineer</span>, founder of thermodynamics, and among the first to recognize the relationship between work and heat.</li>
+      <li>Common assumptions: isothermal expansion/compression are <span class="key">quasi-equilibrium</span>; no heat losses in pipes/components; no friction; no pressure drops; kinetic and potential energy changes are negligible.</li>
+    </ul><div class="media-row">
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-04.png" alt="Carnot introduction slide." loading="lazy">
+      <figcaption>Carnot introduction slide.</figcaption>
+    </figure>
+    
+
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-06.png" alt="Common assumptions of the Carnot cycle." loading="lazy">
+      <figcaption>Common assumptions of the Carnot cycle.</figcaption>
+    </figure>
+    </div>
   </div>
 </div>
 
+
+
 <div class="section">
-  <div class="section-head" onclick="toggleSection(this)">J. Valve Face, Stem &amp; Split Key <span class="arrow">▼</span></div>
+  <div class="section-head" onclick="toggleSection(this)">C. Heat Engine Parts — Source, Sink, Working Substance, Insulating Stand <span class="arrow">▼</span></div>
   <div class="section-body">
     <ul>
-      <li><b>Valve face</b> — creates a seal at the intake/exhaust ports; ground to an angle of <span class="key">30 to 60 degrees</span> to seal against the valve seat.</li>
-      <li>Valve faces often welded with <span class="key">Stellite</span> (alloy of <b>cobalt and chromium</b>) for durability — resists high temps, corrosion, shock, wear.</li>
-      <li><b>Valve stem</b> — acts as a pilot to keep the valve head aligned; most are surface hardened; joined to the head at the <span class="key">valve neck</span>.</li>
-      <li>Some exhaust valve stems are <span class="key">hollowed and partially filled with metallic sodium</span> to dissipate heat — sodium melts during operation and transfers heat to the stem, conducted away by the cylinder head.</li>
-      <li><b>Split key / keeper key</b> — machined into a groove near the stem tip; acts as a <span class="key">lock ring</span> to keep valve spring retaining washers in place and hold the valve in the cylinder head.</li>
-    </ul>
+      <li><span class="key">Source / hot reservoir</span>: material kept at high temperature with infinite thermal capacity; heat can be taken from it without changing its temperature.</li>
+      <li><span class="key">Sink / cold reservoir</span>: material kept at low temperature with infinite thermal capacity; heat can be given to it without changing its temperature.</li>
+      <li><span class="key">Working substance</span>: material that converts heat energy into work. In the deck, it is an ideal gas in a cylinder fitted with a tight movable frictionless piston.</li>
+      <li>The lower side of the cylinder is <span class="key">thermally conducting</span>.</li>
+      <li><span class="key">Insulating stand</span>: insulates the working substance from thermal contact with surroundings and is used for adiabatic processes.</li>
+    </ul><div class="media-row">
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-11.png" alt="Heat engine diagram with source, sink, heat, and work terms." loading="lazy">
+      <figcaption>Heat engine diagram with source, sink, heat, and work terms.</figcaption>
+    </figure>
+    
+
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-12.png" alt="Heat source and heat sink diagram." loading="lazy">
+      <figcaption>Heat source and heat sink diagram.</figcaption>
+    </figure>
+    </div>
   </div>
 </div>
 
+
+
 <div class="section">
-  <div class="section-head" onclick="toggleSection(this)">K. Valve Seating Components <span class="arrow">▼</span></div>
+  <div class="section-head" onclick="toggleSection(this)">D. Carnot Four Processes — Exact Sequence <span class="arrow">▼</span></div>
   <div class="section-body">
-    <ul>
-      <li>Components: <span class="key">valve seats, valve guides, valve springs, valve spring retainers</span>.</li>
-      <li><b>Valve seat</b> — circular ring of hardened metal providing a uniform sealing surface; made of <span class="key">bronze or steel</span>; machined to an oversize fit.</li>
-      <li><b>Valve guide</b> — cylindrical sleeve supporting the stem and keeping the face aligned with the seat; made of <span class="key">steel, tin-bronze, or aluminum-bronze</span>; installed with a shrink fit.</li>
-      <li><b>Valve spring</b> — helical-coiled spring holding the valve face firmly against the seat. Most aircraft engines use <span class="key">two or more springs of different sizes/diameters</span> to prevent <span class="key">valve float (valve surge)</span>.</li>
-      <li><b>Valve float</b> — occurs when a spring's frequency vibrates at its <span class="key">resonant frequency</span> and loses its ability to hold the valve closed. Using two+ differently-sized springs makes it nearly impossible for both to resonate at once — one spring stays free to close the valve.</li>
-    </ul>
+    <table><tr><th>Process</th><th>What Happens</th><th>P-V Label</th><th>Tiny Detail</th></tr><tr><td>Isothermal expansion</td><td>Working substance contacts the source; piston moves outward; gas expands at constant temperature; heat Q1 is absorbed.</td><td>AB</td><td>Volume increases, pressure decreases, temperature stays constant.</td></tr>
+<tr><td>Adiabatic expansion</td><td>Cylinder contacts the insulating stand; piston moves outward; no heat enters or leaves.</td><td>BC</td><td>Volume increases, pressure decreases, temperature drops from T1 to T2.</td></tr>
+<tr><td>Isothermal compression</td><td>Cylinder contacts the sink; piston moves inward; gas is compressed at constant temperature; excess heat Q2 flows to the sink.</td><td>CD</td><td>Volume decreases, pressure increases, temperature stays constant.</td></tr>
+<tr><td>Adiabatic compression</td><td>Cylinder contacts the insulating stand; piston moves inward; no heat enters or leaves.</td><td>DA</td><td>Volume decreases, pressure increases, temperature rises from T2 to T1.</td></tr></table><div class="media-row">
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-17.png" alt="Isothermal expansion P-V diagram." loading="lazy">
+      <figcaption>Isothermal expansion P-V diagram.</figcaption>
+    </figure>
+    
+
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-19.png" alt="Adiabatic expansion P-V diagram." loading="lazy">
+      <figcaption>Adiabatic expansion P-V diagram.</figcaption>
+    </figure>
+    
+
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-21.png" alt="Isothermal compression P-V diagram." loading="lazy">
+      <figcaption>Isothermal compression P-V diagram.</figcaption>
+    </figure>
+    
+
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-23.png" alt="Adiabatic compression P-V diagram." loading="lazy">
+      <figcaption>Adiabatic compression P-V diagram.</figcaption>
+    </figure>
+    </div>
   </div>
 </div>
+
+
+
+<div class="section">
+  <div class="section-head" onclick="toggleSection(this)">E. Carnot P-V Diagram and Exam Traps <span class="arrow">▼</span></div>
+  <div class="section-body">
+    <ul>
+      <li>Carnot devised an ideal cycle of operation for a heat engine.</li>
+      <li>One complete Carnot cycle contains four thermodynamic processes.</li>
+      <li>Do not say <span class="key">isothermal means no heat transfer</span>. Isothermal means constant temperature; heat can enter or leave to hold that temperature.</li>
+      <li>Do not say <span class="key">adiabatic means constant temperature</span>. Adiabatic means no heat transfer; temperature changes during Carnot adiabatic expansion/compression.</li>
+      <li>The insulating stand belongs to the adiabatic steps, not the isothermal source/sink steps.</li>
+    </ul><div class="media-row">
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-24.png" alt="Carnot cycle P-V diagram." loading="lazy">
+      <figcaption>Carnot cycle P-V diagram.</figcaption>
+    </figure>
+    
+
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-25.png" alt="Carnot cycle slide with source visual area." loading="lazy">
+      <figcaption>Carnot cycle slide with source visual area.</figcaption>
+    </figure>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="section">
+  <div class="section-head" onclick="toggleSection(this)">F. Otto Cycle — Introduction and History <span class="arrow">▼</span></div>
+  <div class="section-body">
+    <ul>
+      <li>The Otto cycle is used by <span class="key">spark-ignition internal combustion engines</span>, including 2-stroke or 4-stroke cycles.</li>
+      <li>The engine sequence in the deck: ingest a mixture of fuel and air, compress it, cause it to react, expand combustion products, eject products, and replace them with a new charge.</li>
+      <li>In <span class="key">1876</span>, German engineer <span class="key">Nikolaus August Otto</span> built the first working four-stroke engine.</li>
+      <li>The slide describes a stationary engine using a <span class="key">coal gas-air mixture</span> for fuel.</li>
+      <li>The Otto cycle is one of the most common thermodynamic cycles in automobile engines and is a typical spark-ignition piston-engine cycle.</li>
+    </ul><div class="media-row">
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-27.png" alt="Otto cycle introduction." loading="lazy">
+      <figcaption>Otto cycle introduction.</figcaption>
+    </figure>
+    
+
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-28.png" alt="Otto cycle history." loading="lazy">
+      <figcaption>Otto cycle history.</figcaption>
+    </figure>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="section">
+  <div class="section-head" onclick="toggleSection(this)">G. Otto Cycle Processes, Ratios, and Work <span class="arrow">▼</span></div>
+  <div class="section-body">
+    <table><tr><th>Deck Phase</th><th>Ideal Process</th><th>Must-Remember Detail</th></tr><tr><td>Phase 2 to 3</td><td>Isentropic compression</td><td>Gas is compressed adiabatically as piston moves from bottom dead center to top dead center. Compression ratio = V2/V3.</td></tr>
+<tr><td>Phase 3 to 4</td><td>Isochoric heat addition / ignition</td><td>Heat transfer occurs while piston is at rest at top dead center. Pressure rises. Explosion ratio = P4/P3.</td></tr>
+<tr><td>Phase 4 to 5</td><td>Isentropic expansion / power stroke</td><td>Gas does work on the piston and moves it to bottom dead center. V5/V4 is the isentropic expansion ratio, equal to compression ratio in Otto.</td></tr>
+<tr><td>Phase 5 to 6</td><td>Isochoric decompression / heat rejection</td><td>Heat is rejected at constant volume while piston is at bottom dead center. Exhaust valve opens at phase 5.</td></tr></table><ul>
+      <li>Work is done <span class="key">on the gas</span> by the piston during phase 2 to 3.</li>
+      <li>Work is done <span class="key">by the gas</span> on the piston during phase 4 to 5.</li>
+      <li>Net work is the difference between work done by the gas and work done on the gas.</li>
+      <li>The net work corresponds to the <span class="key">area enclosed by the cycle curve</span>.</li>
+    </ul><div class="media-row">
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-29.png" alt="Otto isentropic compression." loading="lazy">
+      <figcaption>Otto isentropic compression.</figcaption>
+    </figure>
+    
+
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-30.png" alt="Otto isochoric ignition phase." loading="lazy">
+      <figcaption>Otto isochoric ignition phase.</figcaption>
+    </figure>
+    
+
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-31.png" alt="Otto isentropic expansion." loading="lazy">
+      <figcaption>Otto isentropic expansion.</figcaption>
+    </figure>
+    
+
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-32.png" alt="Otto isochoric decompression." loading="lazy">
+      <figcaption>Otto isochoric decompression.</figcaption>
+    </figure>
+    </div>
+  </div>
+</div>
+
+
 
 <div class="callout">
-<h3>HIGH-YIELD NUMBERS — MODULE 6</h3>
-<ul>
-  <li>Choke amount: <b>.003 – .005 inches</b></li>
-  <li>Valve face grind angle: <b>30° – 60°</b></li>
-  <li>Stellite = <b>cobalt + chromium</b> alloy</li>
-  <li>Front of engine = <b>propeller shaft end</b>; Rear = <b>accessory end</b></li>
-  <li>Continental = starts numbering at <b>rearmost</b> cylinder; Lycoming = starts at <b>most forward</b></li>
-  <li>Radial single-row = numbered clockwise from <b>top</b>, viewed from rear</li>
-  <li>Radial double-row = odd = <b>rear row</b>, even = <b>front row</b></li>
-</ul>
+  <h3>HIGH-YIELD TRAPS — PPT 8</h3>
+  <ul>
+      <li>Carnot = two isothermal + two adiabatic processes.</li>
+      <li>Carnot source and sink have infinite thermal capacity in the ideal explanation.</li>
+      <li>Carnot AB = isothermal expansion; BC = adiabatic expansion; CD = isothermal compression; DA = adiabatic compression.</li>
+      <li>Otto = spark ignition, not compression ignition.</li>
+      <li>Otto heat addition = constant volume; Diesel heat addition = constant pressure.</li>
+      <li>Otto compression ratio = V2/V3; explosion ratio = P4/P3; isentropic expansion ratio = V5/V4.</li>
+      <li>Otto net work = area enclosed by the cycle curve.</li>
+    </ul>
 </div>
 
-<div class="module-title">MODULE 7 — ACCESSORY SECTION &amp; PROPELLER REDUCTION GEARS</div>
+
+<div class="module-title">PPT 9 — DIESEL CYCLE &amp; BRAYTON CYCLE</div>
+
 
 <div class="section">
-  <div class="section-head" onclick="toggleSection(this)">A. Accessory Section — Overview <span class="arrow">▼</span></div>
+  <div class="section-head" onclick="toggleSection(this)">A. Diesel Cycle — Introduction and History <span class="arrow">▼</span></div>
   <div class="section-body">
     <ul>
-      <li>Located at the <span class="key">rear</span> of the engine; usually of <span class="key">cast construction</span>.</li>
-      <li>Material: most widely <span class="key">aluminum alloy</span>; <span class="key">magnesium</span> used to some extent.</li>
-      <li>Often cast in one piece, with mounting provisions for accessories: <span class="key">magnetos, carburetors, fuel/oil/vacuum pumps, starter, generator, tachometer drive</span>, etc.</li>
-      <li>Accessory drive shafts are mounted in drive arrangements carried out to accessory mounting pads — gear ratios are arranged to give proper drive speed for correct timing/functioning.</li>
-    </ul>
-  </div>
-</div>
-
-<div class="section">
-  <div class="section-head" onclick="toggleSection(this)">B. Carburetors — Float-Type vs. Pressure-Type <span class="arrow">▼</span></div>
-  <div class="section-body">
-    <ul>
-      <li>Carburetor function: mixes air and fuel to give the proper <span class="key">fuel-air ratio</span>.</li>
-      <li>Two categories: <span class="key">float-type</span> and <span class="key">pressure-type</span>. Key difference = method of <b>fuel delivery</b>; pressure-type delivers fuel <span class="key">under pressure via a fuel pump</span>.</li>
-    </ul>
-    <table>
-      <tr><th>Float-Type</th><th>Pressure-Type</th></tr>
-      <tr><td>Air flows through air filter → <b>venturi</b> (narrow throat) → low pressure created → forces fuel through <b>main fuel jet</b> → mixes with air</td>
-          <td>Discharges fuel <b>above atmospheric pressure</b> — better vaporization; discharge occurs on the engine side of the throttle valve</td></tr>
-      <tr><td>Named for the <b>float</b> resting on fuel in the <b>float chamber</b>; a needle attached to the float meters fuel by opening/closing an opening at the bottom of the bowl</td>
-          <td><b>Diaphragm</b> operation: pressure drop at venturi lowers pressure on one side of diaphragm → diaphragm moves, opening the fuel valve → engine-driven pump forces fuel to the discharge nozzle</td></tr>
-      <tr><td>Throttle valve (controlled by flight-deck throttle) regulates fuel-air mixture flow to combustion chambers</td>
-          <td>Negligible effects from rapid maneuvers/rough air since fuel chambers stay filled under all conditions; fuel discharge rate is proportional to airflow volume</td></tr>
-    </table>
+      <li>The Diesel cycle is a <span class="key">compression-ignition</span> engine cycle rather than a spark-ignition engine cycle.</li>
+      <li>Fuel is sprayed into the cylinder through <span class="key">fuel injection</span>.</li>
+      <li>The deck stresses that ignition occurs <span class="key">without a spark</span>.</li>
+      <li>The Air Standard Diesel cycle is the ideal cycle for <span class="key">compression-ignition reciprocating engines</span>.</li>
+      <li>It was first proposed by <span class="key">Rudolf Diesel</span>.</li>
+      <li>Rudolf Christian Karl Diesel was born <span class="key">18 March 1858</span> and died <span class="key">29 September 1913</span>; he is identified as a German inventor and mechanical engineer.</li>
+      <li>In the ideal model, combustion is replaced by heat addition to air; exhaust is replaced by heat rejection restoring the air to the initial state.</li>
+    </ul><div class="media-row">
     <figure class="review-media">
-      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Carburetor%20venturi%20carburateur.png?width=760" alt="Carburetor venturi airflow diagram" loading="lazy">
-      <figcaption><a href="https://commons.wikimedia.org/wiki/File:Carburetor_venturi_carburateur.png" target="_blank" rel="noopener">Carburetor venturi diagram, MADe, CC BY-SA 2.5 via Wikimedia Commons</a></figcaption>
+      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-04.png" alt="Diesel cycle introduction." loading="lazy">
+      <figcaption>Diesel cycle introduction.</figcaption>
     </figure>
-  </div>
-</div>
+    
 
-<div class="section">
-  <div class="section-head" onclick="toggleSection(this)">C. Magnetos &amp; Ignition <span class="arrow">▼</span></div>
-  <div class="section-body">
-    <ul>
-      <li>Magneto uses a <span class="key">permanent magnet</span> to generate current <span class="key">independent</span> of the aircraft's electrical system.</li>
-      <li>Generates sufficient voltage to jump a spark across the spark plug gap in each cylinder.</li>
-      <li>Begins firing when the starter is engaged and crankshaft begins to turn; continues operating whenever the crankshaft is rotating.</li>
-      <li>Most standard certificated aircraft use a <span class="key">dual ignition system</span> — two individual magnetos, separate wires, separate spark plugs — to increase <span class="key">reliability</span>.</li>
-      <li>Each magneto fires <span class="key">one of the two</span> spark plugs per cylinder; firing two plugs improves combustion and gives slightly higher power.</li>
-      <li>If one magneto (or one plug) fails, the other is unaffected — engine keeps running normally with a <span class="key">slight decrease</span> in power.</li>
-    </ul>
     <figure class="review-media">
-      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Magneto%20components.png?width=700" alt="Magneto component diagram" loading="lazy">
-      <figcaption><a href="https://commons.wikimedia.org/wiki/File:Magneto_components.png" target="_blank" rel="noopener">Magneto components, FAA via Wikimedia Commons</a></figcaption>
+      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-05.png" alt="Port injection and direct injection." loading="lazy">
+      <figcaption>Port injection and direct injection.</figcaption>
     </figure>
-  </div>
-</div>
+    
 
-<div class="section">
-  <div class="section-head" onclick="toggleSection(this)">D. Starter, Alternator &amp; Battery <span class="arrow">▼</span></div>
-  <div class="section-body">
-    <ul>
-      <li><b>Starter motor</b> — rotates the engine to initiate operation under its own power; engages the flywheel, rotating the engine at a speed allowing it to start and keep running.</li>
-      <li><b>Alternator / generator</b> — engine-driven; supplies electric current to the electrical system and maintains battery charge.</li>
-      <li><b>Battery</b> — stores electrical energy for starting the engine and provides a limited backup supply if the alternator/generator fails.</li>
-    </ul>
-  </div>
-</div>
-
-<div class="section">
-  <div class="section-head" onclick="toggleSection(this)">E. Accessory Gear Trains <span class="arrow">▼</span></div>
-  <div class="section-body">
-    <ul>
-      <li>Gear trains contain both <span class="key">spur-type</span> and <span class="key">bevel-type</span> gears to drive engine components/accessories.</li>
-      <li><b>Spur-type gears</b> — generally drive the <span class="key">heavier loaded</span> accessories, or those requiring the <span class="key">least play/backlash</span>.</li>
-      <li><b>Bevel gears</b> — permit <span class="key">angular location</span> of short stub shafts leading to accessory mounting pads.</li>
-      <li>On opposed, reciprocating engines, accessory gear trains are usually simple arrangements.</li>
-    </ul>
-  </div>
-</div>
-
-<div class="section">
-  <div class="section-head" onclick="toggleSection(this)">F. Propeller Reduction Gears — Why They're Needed <span class="arrow">▼</span></div>
-  <div class="section-body">
-    <ul>
-      <li>Purpose: permits the propeller to turn <span class="key">slower than the engine</span> — engine runs fast/efficiently while propeller turns at a more efficient slower speed.</li>
-      <li>Systems used: <span class="key">spur gears, planetary gears, or a combination</span> of the two.</li>
-      <li>Engine power is determined by pressure on the pistons per power stroke and number of power strokes per time period — generally, faster engine speed = more power. This rule <span class="key">does not apply to propellers</span>.</li>
-      <li>As a propeller blade tip approaches the <span class="key">speed of sound</span>, the propeller can no longer efficiently convert engine power into thrust.</li>
-      <li>Most propellers must operate at a specific speed for maximum efficiency — reduction gearing lets the engine run at its max rated power speed while keeping propeller speed reasonable.</li>
-    </ul>
-  </div>
-</div>
-
-<div class="section">
-  <div class="section-head" onclick="toggleSection(this)">G. Spur Gear Reduction Systems <span class="arrow">▼</span></div>
-  <div class="section-body">
-    <ul>
-      <li>Spur gear teeth are cut <span class="key">straight across</span> the circumference; can be external or internal.</li>
-      <li><b>Simplest type</b>: two <span class="key">external</span>-tooth spur gears — small gear on the crankshaft, larger gear on the propeller shaft. The larger the propeller-shaft gear, the slower the propeller turns.</li>
-      <li>Disadvantage: propeller turns <span class="key">opposite</span> direction to the crankshaft; propeller shaft is <span class="key">off-center</span> from the crankshaft, so the propeller acts like a gyroscope and places severe <span class="key">torsional loads</span> on the engine case.</li>
-      <li><b>Ratio example</b>: drive gear = 25 teeth, driven gear = 50 teeth → ratio <span class="key">1:2</span> → propeller turns at <span class="key">half</span> crankshaft speed.</li>
-      <li><b>Improved arrangement</b>: <span class="key">internal-tooth</span> spur gear on the propeller shaft + <span class="key">external-tooth</span> spur gear on the crankshaft → propeller turns in the <span class="key">same direction</span> as the engine, shaft stays more closely aligned with the crankshaft, reducing stress on the crankcase.</li>
-    </ul>
     <figure class="review-media">
-      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bristol%20Centaurus%2C%20propeller%20reduction%20gears.jpg?width=760" alt="Aircraft propeller reduction gears" loading="lazy">
-      <figcaption><a href="https://commons.wikimedia.org/wiki/File:Bristol_Centaurus,_propeller_reduction_gears.jpg" target="_blank" rel="noopener">Bristol Centaurus propeller reduction gears, Andy Dingley, CC BY-SA 3.0 via Wikimedia Commons</a></figcaption>
+      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-07.png" alt="Rudolf Diesel history slide." loading="lazy">
+      <figcaption>Rudolf Diesel history slide.</figcaption>
     </figure>
+    </div>
   </div>
 </div>
 
+
+
 <div class="section">
-  <div class="section-head" onclick="toggleSection(this)">H. Quill Shaft &amp; Planetary Gears <span class="arrow">▼</span></div>
+  <div class="section-head" onclick="toggleSection(this)">B. Diesel Ideal Cycle — Four Processes <span class="arrow">▼</span></div>
   <div class="section-body">
-    <ul>
-      <li><b>Quill shaft</b> — a hardened steel shaft, <span class="key">splined on both ends</span>, installed between two gears/shafts to <span class="key">absorb torsional vibration</span> (used when a reduction gear doesn't keep the prop shaft perfectly aligned with the crankshaft).</li>
-      <li><b>Planetary gears</b> — keep the propeller shaft and crankshaft <span class="key">perfectly aligned</span>, reducing vibration.</li>
-      <li>Components: propeller shaft attached to a housing containing several small <span class="key">planetary (planet) gears</span>, which rotate between a <span class="key">sun gear</span> and a <span class="key">ring (bell) gear</span>. The crankshaft drives either the sun gear or the ring gear.</li>
-      <li>Benefits: keeps shafts aligned, transmits power with minimum weight/space, keeps propeller rotation direction <span class="key">same as the engine</span>.</li>
-      <li>Used on: some horizontally opposed engines, plus <span class="key">radial and turboprop</span> engines.</li>
-      <li><b>Reduction rate formula</b>: <span class="key">Gear Ratio = (Teeth on Ring Gear + Teeth on Sun Gear) ÷ Teeth on Ring Gear</span></li>
-      <li><b>Worked example</b>: Ring = 72 teeth, Sun = 36 teeth → (72+36)/72 = <span class="key">1.5 : 1</span>, expressed in whole numbers as a <span class="key">3-to-2 reduction</span> (crankshaft turns 3 revolutions for every 2 revolutions of the propeller shaft).</li>
-    </ul>
+    <table><tr><th>Process</th><th>Ideal Name</th><th>Deck Detail</th></tr><tr><td>1-2</td><td>Isentropic compression</td><td>Work W1-2 is required to compress the gas and is shown as the area under the P-V curve.</td></tr>
+<tr><td>2-3</td><td>Constant-pressure heat addition</td><td>Qin occurs by combusting fuel injected in a controlled manner, ideally producing constant-pressure expansion.</td></tr>
+<tr><td>3-4</td><td>Isentropic expansion</td><td>Power stroke; high-pressure gases force the piston down.</td></tr>
+<tr><td>4-1</td><td>Constant-volume heat rejection</td><td>Ideal process restores the air to the initial state; actual engine exhausts gases and admits fresh air.</td></tr></table><div class="media-row">
     <figure class="review-media">
-      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Planetary%20gear%20set%20schematic.svg?width=700" alt="Planetary gear schematic" loading="lazy">
-      <figcaption><a href="https://commons.wikimedia.org/wiki/File:Planetary_gear_set_schematic.svg" target="_blank" rel="noopener">Planetary gear set schematic, DaveRcWiki, CC0 via Wikimedia Commons</a></figcaption>
+      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-08.png" alt="Diesel cycle process list." loading="lazy">
+      <figcaption>Diesel cycle process list.</figcaption>
     </figure>
+    
+
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-12.png" alt="Compression work W1-2 on P-V curve." loading="lazy">
+      <figcaption>Compression work W1-2 on P-V curve.</figcaption>
+    </figure>
+    
+
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-14.png" alt="Diesel heat input Qin at constant pressure." loading="lazy">
+      <figcaption>Diesel heat input Qin at constant pressure.</figcaption>
+    </figure>
+    
+
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-19.png" alt="Diesel-cycle diagram." loading="lazy">
+      <figcaption>Diesel-cycle diagram.</figcaption>
+    </figure>
+    </div>
   </div>
 </div>
 
+
+
 <div class="section">
-  <div class="section-head" onclick="toggleSection(this)">I. Propeller Shaft Types <span class="arrow">▼</span></div>
+  <div class="section-head" onclick="toggleSection(this)">C. Diesel Engine Strokes — Induction, Compression, Ignition, Power, Exhaust <span class="arrow">▼</span></div>
   <div class="section-body">
     <ul>
-      <li>Function: carries the propeller at its end and transmits power from engine to propeller.</li>
-      <li>Three types: <span class="key">tapered, splined, flanged</span>.</li>
-      <li><b>Tapered</b> — used on most early, <span class="key">low-powered</span> engines; shaft gets smaller in diameter toward the end.</li>
-      <li><b>Splined</b> — used on most <span class="key">high-powered radial</span> engines. A spline is a rectangular groove machined into the shaft. Most splined shafts have a <span class="key">master spline</span> about <span class="key">twice the size</span> of any other spline, ensuring the propeller attaches in one specific orientation to keep vibration minimal.</li>
-      <li><b>Flanged</b> — used on most <span class="key">modern horizontally opposed</span> engines. A flat flange is forged directly onto the crankshaft end; propeller is bolted to the flange. Most flanged shafts include a short shaft forward of the flange plus a series of studs around the flange circumference for extra support.</li>
-    </ul>
+      <li><span class="key">Induction stroke</span>: draws a new volume of charge air into the cylinder.</li>
+      <li>Power depends on fuel burned; fuel burned depends on oxygen present; many diesel engines use turbochargers to force more air into the cylinder during induction.</li>
+      <li><span class="key">Compression stroke</span>: begins as the inlet valve closes; piston is driven upward by crankshaft and flywheel momentum.</li>
+      <li>The purpose of compression is to raise charge-air temperature until injected fuel spontaneously ignites.</li>
+      <li><span class="key">Compression ignition</span>: fuel from the high-pressure injector spontaneously ignites in the cylinder.</li>
+      <li>At top dead center, compressed air has high pressure and temperature; the injector sprays atomized fuel to provide combustion.</li>
+      <li><span class="key">Power stroke</span>: injected fuel ignites with air, high pressure forces the piston downward, and the crankshaft converts linear motion into rotary motion.</li>
+      <li><span class="key">Exhaust stroke</span>: combustion gases are ejected; incomplete exhaust leaves gases that displace new charge air and reduce maximum possible power.</li>
+    </ul><div class="media-row">
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-09.png" alt="Diesel induction stroke." loading="lazy">
+      <figcaption>Diesel induction stroke.</figcaption>
+    </figure>
+    
+
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-11.png" alt="Diesel compression stroke." loading="lazy">
+      <figcaption>Diesel compression stroke.</figcaption>
+    </figure>
+    
+
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-13.png" alt="Compression ignition." loading="lazy">
+      <figcaption>Compression ignition.</figcaption>
+    </figure>
+    
+
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-15.png" alt="Diesel power stroke." loading="lazy">
+      <figcaption>Diesel power stroke.</figcaption>
+    </figure>
+    
+
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-17.png" alt="Diesel exhaust stroke." loading="lazy">
+      <figcaption>Diesel exhaust stroke.</figcaption>
+    </figure>
+    </div>
   </div>
 </div>
+
+
+
+<div class="section">
+  <div class="section-head" onclick="toggleSection(this)">D. Diesel Actual-vs-Ideal Wording <span class="arrow">▼</span></div>
+  <div class="section-body">
+    <ul>
+      <li>Air-standard Diesel cycle: all processes are ideal.</li>
+      <li>Combustion is replaced by <span class="key">heat addition to the air</span>.</li>
+      <li>Exhaust is replaced by a <span class="key">heat rejection process</span> that restores the air to the initial state.</li>
+      <li>Actual Diesel engine: gas is simply exhausted from the cylinder and a fresh charge of air is introduced.</li>
+      <li>This is a likely trick question: do not confuse the ideal cycle's process 4-1 with the actual exhaust stroke.</li>
+    </ul><div class="media-row">
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-18.png" alt="Diesel process 4-1 and actual engine note." loading="lazy">
+      <figcaption>Diesel process 4-1 and actual engine note.</figcaption>
+    </figure>
+    
+
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-06.png" alt="Diesel engine illustration from image-only slide." loading="lazy">
+      <figcaption>Diesel engine illustration from image-only slide.</figcaption>
+    </figure>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="section">
+  <div class="section-head" onclick="toggleSection(this)">E. Brayton Cycle — Introduction, History, and Components <span class="arrow">▼</span></div>
+  <div class="section-body">
+    <ul>
+      <li>The Brayton cycle consists of <span class="key">two constant-pressure / isobaric processes</span> and <span class="key">two reversible adiabatic / isentropic processes</span>.</li>
+      <li>The deck says the Brayton cycle is now used for <span class="key">gas turbine engines only</span> where compression and expansion occur in rotating machinery.</li>
+      <li>George Brayton designed the first continuous-ignition combustion engine, called <span class="key">Brayton's Ready Motor</span>.</li>
+      <li>The continuous-combustion process became a basis for gas-turbine development.</li>
+      <li>A Brayton-type engine consists of three components: <span class="key">gas compressor</span>, <span class="key">mixing chamber</span>, and <span class="key">expander</span>.</li>
+    </ul><div class="media-row">
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-21.png" alt="Brayton cycle introduction." loading="lazy">
+      <figcaption>Brayton cycle introduction.</figcaption>
+    </figure>
+    
+
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-22.png" alt="George Brayton history." loading="lazy">
+      <figcaption>George Brayton history.</figcaption>
+    </figure>
+    
+
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-23.png" alt="Brayton engine components." loading="lazy">
+      <figcaption>Brayton engine components.</figcaption>
+    </figure>
+    
+
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-24.png" alt="Gas turbine engine." loading="lazy">
+      <figcaption>Gas turbine engine.</figcaption>
+    </figure>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="section">
+  <div class="section-head" onclick="toggleSection(this)">F. Brayton Ideal Processes — Compressor, Combustor, Turbine, Atmosphere <span class="arrow">▼</span></div>
+  <div class="section-body">
+    <table><tr><th>Process</th><th>Ideal Name</th><th>Machine Detail</th></tr><tr><td>1-2</td><td>Isentropic compression</td><td>Ambient/fresh air is drawn into the compressor, where it is pressurized; pressure and temperature rise.</td></tr>
+<tr><td>2-3</td><td>Isobaric heat addition</td><td>Compressed air enters the combustion chamber; fuel burns at constant pressure because the chamber is open to flow in and out.</td></tr>
+<tr><td>3-4</td><td>Isentropic expansion</td><td>Hot pressurized air gives up energy through a turbine or series of turbines; some turbine work drives the compressor.</td></tr>
+<tr><td>4-1</td><td>Isobaric heat rejection</td><td>Constant-pressure heat rejection occurs in the atmosphere for the open cycle.</td></tr></table><ul>
+      <li>High-temperature gases expand to atmospheric pressure through a row of nozzle vanes.</li>
+      <li>Expansion causes turbine blades to spin.</li>
+      <li>The turbine turns a shaft inside a magnetic coil.</li>
+      <li>When the shaft rotates inside the magnetic coil, electrical current is produced.</li>
+      <li>Open-cycle exhaust gases leaving the turbine are <span class="key">not recirculated</span>.</li>
+    </ul><div class="media-row">
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-25.png" alt="Brayton cycle process explanation." loading="lazy">
+      <figcaption>Brayton cycle process explanation.</figcaption>
+    </figure>
+    
+
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-26.png" alt="Brayton process list and P-V diagram." loading="lazy">
+      <figcaption>Brayton process list and P-V diagram.</figcaption>
+    </figure>
+    
+
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-28.png" alt="Brayton constant-pressure heat addition." loading="lazy">
+      <figcaption>Brayton constant-pressure heat addition.</figcaption>
+    </figure>
+    
+
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-29.png" alt="Brayton isentropic expansion." loading="lazy">
+      <figcaption>Brayton isentropic expansion.</figcaption>
+    </figure>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="section">
+  <div class="section-head" onclick="toggleSection(this)">G. Open vs. Closed Brayton Cycle <span class="arrow">▼</span></div>
+  <div class="section-body">
+    <ul>
+      <li><span class="key">Open Brayton cycle</span>: gases are discharged directly into the atmosphere.</li>
+      <li><span class="key">Closed Brayton cycle</span>: working medium recirculates in a loop.</li>
+      <li>In a closed cycle, gas expelled from the turbine is reintroduced into the compressor.</li>
+      <li>Do not say open Brayton recirculates. The deck states the opposite.</li>
+    </ul><div class="media-row">
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-30.png" alt="Brayton constant-pressure heat rejection." loading="lazy">
+      <figcaption>Brayton constant-pressure heat rejection.</figcaption>
+    </figure>
+    
+
+    <figure class="review-media">
+      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-31.png" alt="Open and closed Brayton cycle." loading="lazy">
+      <figcaption>Open and closed Brayton cycle.</figcaption>
+    </figure>
+    </div>
+  </div>
+</div>
+
+
 
 <div class="callout">
-<h3>HIGH-YIELD NUMBERS — MODULE 7</h3>
-<ul>
-  <li>Gear ratio formula: <b>(Ring Teeth + Sun Teeth) ÷ Ring Teeth</b></li>
-  <li>Worked example: <b>72 ring + 36 sun = 1.5:1 → expressed as 3-to-2 reduction</b></li>
-  <li>Spur gear example: <b>25 teeth drive / 50 teeth driven = 1:2 ratio</b> (propeller at half crankshaft speed)</li>
-  <li>Master spline ≈ <b>2x</b> the size of other splines</li>
-  <li>Two external-tooth spur gears → propeller turns <b>opposite</b> crankshaft; internal+external combo → propeller turns <b>same direction</b></li>
-  <li>Accessory section material: mostly <b>aluminum alloy</b>, sometimes <b>magnesium</b></li>
-</ul>
+  <h3>HIGH-YIELD TRAPS — PPT 9</h3>
+  <ul>
+      <li>Diesel = compression ignition, fuel injection, no spark.</li>
+      <li>Diesel induction draws charge air; it is not the same as Otto's fuel-air mixture intake wording.</li>
+      <li>Diesel heat addition = constant pressure; Diesel heat rejection = constant volume.</li>
+      <li>Brayton heat addition = constant pressure; Brayton heat rejection = constant pressure.</li>
+      <li>Brayton uses compressor + combustion chamber/mixing chamber + turbine/expander.</li>
+      <li>Open Brayton exhaust gases are not recirculated; closed Brayton recirculates the working medium.</li>
+      <li>Some turbine work is used to drive the compressor.</li>
+    </ul>
 </div>
+
+
+<div class="module-title">COMPARISON &amp; FORMULA LAYER</div>
+
+
+<div class="section">
+  <div class="section-head" onclick="toggleSection(this)">A. Cycle Comparison Table <span class="arrow">▼</span></div>
+  <div class="section-body">
+    <table><tr><th>Feature</th><th>Carnot</th><th>Otto</th><th>Diesel</th><th>Brayton</th></tr><tr><td>Main identity</td><td>Ideal reversible heat-engine benchmark</td><td>Spark-ignition piston engine</td><td>Compression-ignition piston engine</td><td>Gas turbine / rotating machinery</td></tr>
+<tr><td>Heat addition</td><td>Isothermal expansion</td><td>Constant volume</td><td>Constant pressure</td><td>Constant pressure</td></tr>
+<tr><td>Heat rejection</td><td>Isothermal compression</td><td>Constant volume</td><td>Constant volume</td><td>Constant pressure</td></tr>
+<tr><td>Compression</td><td>Adiabatic compression DA</td><td>Isentropic compression 2-3</td><td>Isentropic compression 1-2</td><td>Isentropic compression 1-2</td></tr>
+<tr><td>Expansion</td><td>Adiabatic expansion BC</td><td>Isentropic expansion 4-5</td><td>Isentropic expansion 3-4</td><td>Isentropic expansion 3-4</td></tr>
+<tr><td>Machine clue</td><td>Source, sink, working substance, insulating stand</td><td>Fuel-air mixture, spark ignition, piston</td><td>Injector, charge air, compression ignition</td><td>Compressor, chamber, turbine</td></tr></table>
+  </div>
+</div>
+
+
+
+<div class="section">
+  <div class="section-head" onclick="toggleSection(this)">B. Process Name Dictionary <span class="arrow">▼</span></div>
+  <div class="section-body">
+    <ul>
+      <li><span class="key">Isothermal</span> = constant temperature.</li>
+      <li><span class="key">Adiabatic</span> = no heat transfer.</li>
+      <li><span class="key">Isentropic</span> = constant entropy; in these cycles it usually means ideal reversible adiabatic compression/expansion.</li>
+      <li><span class="key">Isochoric</span> = constant volume.</li>
+      <li><span class="key">Isobaric</span> = constant pressure.</li>
+      <li><span class="key">Boundary work</span> = area under a P-V process curve.</li>
+      <li><span class="key">Net cycle work</span> = area enclosed by the full P-V loop.</li>
+    </ul>
+  </div>
+</div>
+
+
+
+<div class="section">
+  <div class="section-head" onclick="toggleSection(this)">C. Standard Formula Layer Often Paired With These Cycles <span class="arrow">▼</span></div>
+  <div class="section-body">
+    <ul>
+      <li>Carnot efficiency: <span class="key">eta = 1 - TL/TH</span> using absolute temperatures.</li>
+      <li>Otto ideal efficiency: <span class="key">eta = 1 - 1/r^(k-1)</span>.</li>
+      <li>Diesel ideal efficiency: <span class="key">eta = 1 - [1/r^(k-1)] * [(rho^k - 1)/(k(rho - 1))]</span>.</li>
+      <li>Brayton ideal efficiency: <span class="key">eta = 1 - 1/rp^((k-1)/k)</span>.</li>
+      <li>Formula variables are easy traps: Otto uses compression ratio r; Brayton commonly uses pressure ratio rp; Diesel adds cutoff ratio rho.</li>
+    </ul>
+  </div>
+</div>
+
+
+
+<div class="callout">
+  <h3>LAST-MINUTE MEMORY LOCK</h3>
+  <ul>
+      <li>Carnot: isothermal + adiabatic; source/sink/insulating stand.</li>
+      <li>Otto: spark ignition; constant-volume heat addition; explosion ratio P4/P3.</li>
+      <li>Diesel: compression ignition; fuel injection; constant-pressure heat addition; constant-volume heat rejection.</li>
+      <li>Brayton: gas turbine; constant-pressure heat addition and rejection; open cycle exhausts to atmosphere.</li>
+      <li>If the question mentions top dead center and piston at rest during heat addition, think Otto.</li>
+      <li>If the question mentions air being compressed hot enough for fuel to ignite without spark, think Diesel.</li>
+      <li>If the question mentions turbine blades, nozzle vanes, magnetic coil, or compressor work, think Brayton.</li>
+    </ul>
+</div>
+
+
+<div class="module-title">SOURCE SLIDE TRACE</div>
+
+
+<div class="section collapsed">
+  <div class="section-head" onclick="toggleSection(this)">A. Complete PPT 8 Slide Trace — Carnot and Otto <span class="arrow">▼</span></div>
+  <div class="section-body">
+    <div class="source-gallery">
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-01.png" alt="ppt8 slide 1" loading="lazy">
+        <figcaption><b>Slide 1:</b> Powerplant 1</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-02.png" alt="ppt8 slide 2" loading="lazy">
+        <figcaption><b>Slide 2:</b> Carnot cycle and Otto cycle</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-03.png" alt="ppt8 slide 3" loading="lazy">
+        <figcaption><b>Slide 3:</b> Carnot cycle</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-04.png" alt="ppt8 slide 4" loading="lazy">
+        <figcaption><b>Slide 4:</b> Introduction | The most powerful and efficient heat cycle consisting of two isothermal and two adiabatic processes. | This actually is the idealization because in order to approach it’s efficiency the processes involved must be reversible and this cycle is called “Carnot | Engine”, involves no change in entropy. | A system undergoing Carnot</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-05.png" alt="ppt8 slide 5" loading="lazy">
+        <figcaption><b>Slide 5:</b> History | Proposed by Nicolas Léonard | Sadi | Carnot in 1824. | He was a French Engineer. | Founder of the science of thermodynamics. | First one to recognize the relationship between work and heat.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-06.png" alt="ppt8 slide 6" loading="lazy">
+        <figcaption><b>Slide 6:</b> Common assumptions of Carnot cycle | Isothermal expansions and compressions are considered quasi-equilibrium. | No heat losses in pipes and other components. | The cycles do not have any friction. Thus, no pressure drops in the working fluid. | Changes in kinetic and potential energies are negligible.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-07.png" alt="ppt8 slide 7" loading="lazy">
+        <figcaption><b>Slide 7:</b> Parts of a heat engine | Source | Hot reservoir or Source is a material kept at high temperature and having infinite thermal capacity. Any amount of heat can be taken from it without changing its temperature.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-08.png" alt="ppt8 slide 8" loading="lazy">
+        <figcaption><b>Slide 8:</b> Parts of a heat engine | Sink | Cold reservoir or Sink is a material kept at low temperature and having infinite thermal capacity. Any amount of heat can be given to it without changing its temperature.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-09.png" alt="ppt8 slide 9" loading="lazy">
+        <figcaption><b>Slide 9:</b> Parts of a heat engine | Working substance | Working substance is a material which converts heat energy in to work. It is taken in a cylinder fitted with tight movable frictionless piston. The lower side of the cylinder will be thermally conducting. | The working substance is an ideal gas.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-10.png" alt="ppt8 slide 10" loading="lazy">
+        <figcaption><b>Slide 10:</b> Parts of a heat engine | Insulating stand | It insulates the working substance from thermal contact with the surroundings. That is used for performing the adiabatic process.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-11.png" alt="ppt8 slide 11" loading="lazy">
+        <figcaption><b>Slide 11:</b> Image-only or blank slide.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-12.png" alt="ppt8 slide 12" loading="lazy">
+        <figcaption><b>Slide 12:</b> Image-only or blank slide.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-13.png" alt="ppt8 slide 13" loading="lazy">
+        <figcaption><b>Slide 13:</b> Carnot cycle | Carnot devised an ideal cycle of operation for a heat engine and is know as Carnot cycle. | In one complete cycle of operation, there are four different thermodynamic processes.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-14.png" alt="ppt8 slide 14" loading="lazy">
+        <figcaption><b>Slide 14:</b> Thermodynamic process | Isothermal Expansion | Adiabatic Expansion | Isothermal Compression | Adiabatic Compression</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-15.png" alt="ppt8 slide 15" loading="lazy">
+        <figcaption><b>Slide 15:</b> Image-only or blank slide.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-16.png" alt="ppt8 slide 16" loading="lazy">
+        <figcaption><b>Slide 16:</b> Isothermal Expansion | At first, the working substance is kept in contact with the source. The piston of the cylinder is moved outwards. The gas expands at constant temperature. The amount of heat(Q1) is absorbed from the source to make the temperature constant. The volume increases and pressure decreases. | This is called isothermal expansion. It is represented by the curve AB in the p-V diagram.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-17.png" alt="ppt8 slide 17" loading="lazy">
+        <figcaption><b>Slide 17:</b> Image-only or blank slide.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-18.png" alt="ppt8 slide 18" loading="lazy">
+        <figcaption><b>Slide 18:</b> Adiabatic Expansion | The lower conducting side of the cylinder is kept in contact with the insulating stand. The piston of the cylinder is moved outwards. The gas expands such that no heat enters the system or leaves from it. The volume increases and pressure decreases. The temperature is decreased from T1 to T2. | This is called adiabatic expansion. It is represented by the curve BC in the p-V diagram.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-19.png" alt="ppt8 slide 19" loading="lazy">
+        <figcaption><b>Slide 19:</b> Image-only or blank slide.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-20.png" alt="ppt8 slide 20" loading="lazy">
+        <figcaption><b>Slide 20:</b> Isothermal Compression | The cylinder is kept in contact with the sink. The piston of the cylinder is moved inwards. The gas is compressed at constant temperature. The excess heat produced(Q2) will flow to the sink to make the temperature constant. The volume decreases and pressure increases. | This is called isothermal compression. It is represented by the curve CD in the p-V diagram.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-21.png" alt="ppt8 slide 21" loading="lazy">
+        <figcaption><b>Slide 21:</b> Image-only or blank slide.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-22.png" alt="ppt8 slide 22" loading="lazy">
+        <figcaption><b>Slide 22:</b> Adiabatic Compression | The cylinder is kept in contact with the insulating stand. The piston of the cylinder is moved inwards. The gas is compressed such that no heat enters the system or leaves from it. The volume decreases and pressure increases. The temperature increases from T2 to T1. | This is called | adiabatic compression. | It is represented by the curve DA in the p-V diagram.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-23.png" alt="ppt8 slide 23" loading="lazy">
+        <figcaption><b>Slide 23:</b> Image-only or blank slide.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-24.png" alt="ppt8 slide 24" loading="lazy">
+        <figcaption><b>Slide 24:</b> Carnot cycle P-V Diagram</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-25.png" alt="ppt8 slide 25" loading="lazy">
+        <figcaption><b>Slide 25:</b> Carnot Cycle</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-26.png" alt="ppt8 slide 26" loading="lazy">
+        <figcaption><b>Slide 26:</b> Otto cycle</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-27.png" alt="ppt8 slide 27" loading="lazy">
+        <figcaption><b>Slide 27:</b> Introduction | The Otto cycle is a set of processes used by spark ignition internal combustion engines (2-stroke or 4-stroke cycles). | These engines a.) ingest a mixture of fuel and air, b.) compress it, c.) cause it to react, thus effectively adding heat through converting chemical energy into thermal energy, d.) expand the combustion products, and then e.) eject the combustion products and replace them with a new charge of fuel and air.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-28.png" alt="ppt8 slide 28" loading="lazy">
+        <figcaption><b>Slide 28:</b> History | In 1876, a German engineer, Nikolaus August Otto built the first working four-stroke engine. | A stationary engine using a coal gas-air mixture for fuel | The cycle of the Otto engine is called the Otto cycle. | It is one of the most common thermodynamic cycles found in automobile engines. | It is a typical spark ignition piston engine.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-29.png" alt="ppt8 slide 29" loading="lazy">
+        <figcaption><b>Slide 29:</b> Isentropic Compression | Compression stroke – The gas is compressed adiabatically from phase 2 to phase 3, as the piston moves from bottom dead center to top dead center. | The change in volume is the ratio (V2/V3), it is known as the compression ratio.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-30.png" alt="ppt8 slide 30" loading="lazy">
+        <figcaption><b>Slide 30:</b> Isochoric compression | Ignition phase (Phase 3 to Phase 4). | Heat transfer to the air from an external source is seen in this phase while the piston is at rest at Top Dead Center. | This process is intended to represent the ignition of the fuel-air mixture injected. | The pressure rises and the ratio (P4/P3) is known as the explosion ratio.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-31.png" alt="ppt8 slide 31" loading="lazy">
+        <figcaption><b>Slide 31:</b> Isentropic expansion | Power stroke (Phase 4 to Phase 5) – The gas expands adiabatically. | The gas does work on the piston and forces it to move to the bottom dead center. | The volume ratio (V5/V4) is known as the isentropic expansion ratio, but for Otto cycle, it is equal to the compression ratio.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-32.png" alt="ppt8 slide 32" loading="lazy">
+        <figcaption><b>Slide 32:</b> Isochoric decompression | Exhaust stroke (Phase 5 to Phase 6), in this phase the cycle is completed by a constant volume process in which heat is rejected from the air while the piston is at the bottom dead center. | The working gas pressures drops instantaneously from phase 5 to phase 6. The exhaust valve opens at phase 5. | At the end when the exhaust valve opens, the gaseous mixture is vented to the atmosphere.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-33.png" alt="ppt8 slide 33" loading="lazy">
+        <figcaption><b>Slide 33:</b> Otto cycle | During the Otto cycle, work is done on the gas by the piston between Phase 2 and 3 (Isentropic compression). | Work is done by the gas on the piston between phases 4 and 5 (Isentropic expansion). | The difference between the work done by the gas and the work done on the gas is the net work produced by the cycle and it corresponds to the area enclosed by the cycle curve.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-34.png" alt="ppt8 slide 34" loading="lazy">
+        <figcaption><b>Slide 34:</b> Image-only or blank slide.</figcaption>
+      </figure>
+            </div>
+  </div>
+</div>
+
+
+
+<div class="section collapsed">
+  <div class="section-head" onclick="toggleSection(this)">B. Complete PPT 9 Slide Trace — Diesel and Brayton <span class="arrow">▼</span></div>
+  <div class="section-body">
+    <div class="source-gallery">
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-01.png" alt="ppt9 slide 1" loading="lazy">
+        <figcaption><b>Slide 1:</b> Powerplant 1</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-02.png" alt="ppt9 slide 2" loading="lazy">
+        <figcaption><b>Slide 2:</b> Diesel cycle and Brayton cycle</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-03.png" alt="ppt9 slide 3" loading="lazy">
+        <figcaption><b>Slide 3:</b> Diesel cycle</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-04.png" alt="ppt9 slide 4" loading="lazy">
+        <figcaption><b>Slide 4:</b> Introduction | The Diesel cycle is a compression ignition rather than spark ignition engine. Fuel is sprayed into the cylinder via fuel injection, compressed, and there is an ignition without a spark. | The Air Standard Diesel cycle is the ideal cycle for Compression-Ignition (CI) reciprocating engines, first proposed by Rudolph Diesel. | All processes are ideal, combustion is replaced by heat addition to the air, and exhaust is replaced by a heat rejection process which restores the air to the initial state.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-05.png" alt="ppt9 slide 5" loading="lazy">
+        <figcaption><b>Slide 5:</b> Port Injection | Direct Injection</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-06.png" alt="ppt9 slide 6" loading="lazy">
+        <figcaption><b>Slide 6:</b> Image-only or blank slide.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-07.png" alt="ppt9 slide 7" loading="lazy">
+        <figcaption><b>Slide 7:</b> History | Rudolf Christian Karl Diesel (18 March 1858 – 29 September 1913) was a German inventor and mechanical engineer, famous for the invention of the Diesel engine.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-08.png" alt="ppt9 slide 8" loading="lazy">
+        <figcaption><b>Slide 8:</b> Diesel Cycle | Process 1- 2 | Isentropic compression | Process 2 - 3 | Constant pressure heat addition | Process 3 - 4 | Isentropic expansion | Process 4 - 1 | Constant volume heat rejection</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-09.png" alt="ppt9 slide 9" loading="lazy">
+        <figcaption><b>Slide 9:</b> Induction Stroke | The induction stroke in a Diesel engine is used to draw in a new volume of charge air into the cylinder. | As the power generated in an engine is dependent on the quantity of fuel burnt during combustion and that in turn is determined by the volume of air (oxygen) present, most diesel engines use turbochargers to force air into the cylinder during the induction stroke.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-10.png" alt="ppt9 slide 10" loading="lazy">
+        <figcaption><b>Slide 10:</b> Image-only or blank slide.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-11.png" alt="ppt9 slide 11" loading="lazy">
+        <figcaption><b>Slide 11:</b> Compression Stroke | The compression stroke begins as the inlet valve closes and the piston is driven upwards in the cylinder bore by the momentum of the crankshaft and flywheel. | The purpose of the compression stroke in a diesel engine is to raise the temperature of the charge air to the point where fuel injected into the cylinder spontaneously ignites.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-12.png" alt="ppt9 slide 12" loading="lazy">
+        <figcaption><b>Slide 12:</b> Work W1-2 required to compress the gas is shown as the area under the P-V curve</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-13.png" alt="ppt9 slide 13" loading="lazy">
+        <figcaption><b>Slide 13:</b> Compression Ignition | Compression ignition takes place when the fuel from the high pressure fuel injector spontaneously ignites in the cylinder. | As the cylinder reaches top dead center, air is compressed to a certain pressure, as a result, temperature rises and the injector sprays atomized fuel providing enough heat for the combustion to take place.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-14.png" alt="ppt9 slide 14" loading="lazy">
+        <figcaption><b>Slide 14:</b> In the Diesel cycle, the heat input Qin occurs by combusting the fuel which is injected in a controlled manner, ideally resulting in a constant pressure expansion process 2-3 as shown.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-15.png" alt="ppt9 slide 15" loading="lazy">
+        <figcaption><b>Slide 15:</b> Power Stroke | The power stroke begins as the injected fuel spontaneously ignites with the air in the cylinder. | As the rapidly burning mixture attempts to expand within the cylinder walls, it generates a high pressure which forces the piston down the cylinder bore. The linear motion of the piston is converted into rotary motion through the crankshaft.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-16.png" alt="ppt9 slide 16" loading="lazy">
+        <figcaption><b>Slide 16:</b> Image-only or blank slide.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-17.png" alt="ppt9 slide 17" loading="lazy">
+        <figcaption><b>Slide 17:</b> Exhaust Stroke | The exhaust stroke is as critical to the smooth and efficient operation of the engine as that of induction. | As the name suggests, it&#x27;s the stroke during which the gases formed during combustion are ejected from the cylinder. This needs to be as complete a process as possible, as any remaining gases displace an equivalent volume of the new charge air and leads to a reduction in the maximum possible power.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-18.png" alt="ppt9 slide 18" loading="lazy">
+        <figcaption><b>Slide 18:</b> Finally, process 4-1 represents the constant volume heat rejection process. In an actual Diesel engine the gas is simply exhausted from the cylinder and a fresh charge of air is introduced.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-19.png" alt="ppt9 slide 19" loading="lazy">
+        <figcaption><b>Slide 19:</b> Image-only or blank slide.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-20.png" alt="ppt9 slide 20" loading="lazy">
+        <figcaption><b>Slide 20:</b> Brayton cycle</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-21.png" alt="ppt9 slide 21" loading="lazy">
+        <figcaption><b>Slide 21:</b> Introduction | Brayton cycle is a thermodynamic cycle consisting of two constant pressure (isobaric) processes with two reversible adiabatic (isentropic) processes. | Now, the Brayton cycle is used for gas turbine engines only where both the compression and expansion processes take place in rotating machinery.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-22.png" alt="ppt9 slide 22" loading="lazy">
+        <figcaption><b>Slide 22:</b> History | George Brayton designed the first continuous ignition combustion engine (Brayton’s ready motor). | The machine he invented introduced the process of continuous combustion (Brayton cycle) which became the basis of for development of gas turbine.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-23.png" alt="ppt9 slide 23" loading="lazy">
+        <figcaption><b>Slide 23:</b> Brayton Engine component | A Brayton-type engine consists of three components: | A gas compressor | A mixing chamber | An expander</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-24.png" alt="ppt9 slide 24" loading="lazy">
+        <figcaption><b>Slide 24:</b> Gas Turbine Engine</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-25.png" alt="ppt9 slide 25" loading="lazy">
+        <figcaption><b>Slide 25:</b> Brayton cycle process | First, Fresh air is drawn into the compressor in which pressure and temperature are raised | The high-pressure air proceeds into the combustion chamber, where the fuel is burned at constant pressure. | The resulting high-temperature gases then enter the turbine, where they expand to the atmospheric pressure through a row of nozzle vanes. | This expansion causes the turbine blade to spin, which then turns a shaft inside a magnetic coil. When the shaft is rotating inside the magnetic coil, electrical current is produced. The exhaust gases leaving the turbine in the open cycle are not recirculated.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-26.png" alt="ppt9 slide 26" loading="lazy">
+        <figcaption><b>Slide 26:</b> Brayton cycle | Isentropic compression | Isobaric process | Isentropic expansion | Isobaric process</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-27.png" alt="ppt9 slide 27" loading="lazy">
+        <figcaption><b>Slide 27:</b> Isentropic compression | Process 1-2 | Ambient air is drawn into the compressor, where it is pressurized.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-28.png" alt="ppt9 slide 28" loading="lazy">
+        <figcaption><b>Slide 28:</b> Isobaric Process | Process 2-3 | Constant pressure heat addition | The compressed air then runs through a combustion chamber, where fuel is burned, heating that air at constant-pressure process, since the chamber is open to flow in and out.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-29.png" alt="ppt9 slide 29" loading="lazy">
+        <figcaption><b>Slide 29:</b> Isentropic expansion | Process 3-4 | The heated, pressurized air then gives up its energy, expanding through a turbine (or series of turbines). Some of the work extracted by the turbine is used to drive the compressor.</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-30.png" alt="ppt9 slide 30" loading="lazy">
+        <figcaption><b>Slide 30:</b> Isobaric Process | Process 4-1 | Constant pressure heat rejection | Heat rejection (in the atmosphere)</figcaption>
+      </figure>
+            
+
+      <figure class="source-slide-card">
+        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-31.png" alt="ppt9 slide 31" loading="lazy">
+        <figcaption><b>Slide 31:</b> Open and Closed Brayton cycle | The open Brayton cycle means that the gases are discharged directly into the atmosphere. In a closed Brayton cycle working medium recirculates in the loop and the gas expelled from the turbine is reintroduced into the compressor.</figcaption>
+      </figure>
+            </div>
+  </div>
+</div>
+
 
 </div>
 
-<!-- ================= QUIZ TAB ================= -->
 <div id="quiz" class="tab-content">
-
-<div class="score-bar">
-  <span id="scoreText">Score: 0 / 0</span>
-  <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
-  <span id="scorePct">0%</span>
-</div>
-
-<div class="results-banner" id="resultsBanner"></div>
-
-<div id="quizContainer"></div>
-
-<div class="quiz-controls">
-  <button onclick="checkAllAnswered()">Submit / Show Results</button>
-  <button class="secondary" onclick="resetQuiz()">Reset Quiz</button>
-</div>
-
+  <div class="score-bar">
+    <span id="scoreText">Score: 0 / 0</span>
+    <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
+    <span id="scorePct">0%</span>
+  </div>
+  <div class="results-banner" id="resultsBanner"></div>
+  <div id="quizContainer"></div>
+  <div class="quiz-controls">
+    <button onclick="checkAllAnswered()">Submit / Show Results</button>
+    <button class="secondary" onclick="resetQuiz()">Reset Quiz</button>
+  </div>
 </div>
 
 <script>
-const questions = [
-// ---------- MODULE 6: CYLINDERS & VALVES ----------
-{q:"What is the primary function of a cylinder in a reciprocating engine?",choices:["Store fuel before combustion","Provide the combustion chamber where burning and expansion of gases produce power","Cool the crankcase","Regulate ignition timing"],a:1,note:"The cylinder provides the combustion chamber; it also houses the piston/connecting rod assembly, valves, and spark plugs."},
-{q:"What material property must a cylinder possess for efficient cooling?",choices:["High electrical conductivity","Good heat-conducting properties","Low tensile strength","High magnetic permeability"],a:1,note:"Cylinder materials must have good heat-conducting properties for efficient cooling."},
-{q:"Which of the following is NOT one of the six components of a typical air-cooled cylinder?",choices:["Cylinder head","Barrel","Mounting flange","Fuel injector nozzle"],a:3,note:"The six components are: cylinder head, barrel, mounting flange, skirt, cooling fins, and valve assembly."},
-{q:"On almost all modern engines, how are individual cylinders manufactured relative to the crankcase?",choices:["Cast as one piece with the crankcase","Cast as a separate component from the crankcase, with heads permanently attached","Bolted directly without a head","Forged together with the propeller shaft"],a:1,note:"Cylinders are cast separately from the crankcase, and heads are permanently attached during manufacturing."},
-{q:"A cylinder barrel is machined from what starting material?",choices:["A cast aluminum block","A forged blank","Extruded titanium tubing","Sintered steel powder"],a:1,note:"Cylinder barrels are machined from a forged blank."},
-{q:"What is the function of the skirt on a cylinder barrel?",choices:["It projects into the crankcase","It seals the spark plug port","It houses the valve springs","It mounts the carburetor"],a:0,note:"The skirt projects into the crankcase."},
-{q:"What is the function of the mounting flange on a cylinder barrel?",choices:["Cools the exhaust valve","Attaches the cylinder to the crankcase","Holds the piston rings","Guides the propeller shaft"],a:1,note:"The mounting flange is used to attach the cylinder to the crankcase."},
-{q:"Besides good bearing characteristics, what other property must a cylinder barrel possess?",choices:["High tensile strength","Low melting point","High electrical resistance","Magnetic permeability"],a:0,note:"A cylinder barrel must possess good bearing characteristics as well as high tensile strength."},
-{q:"Why are cylinder walls typically hardened?",choices:["To reduce engine weight","To minimize wear from reciprocating piston rings and increase barrel life","To improve fuel atomization","To increase compression ratio"],a:1,note:"The inside wall is continually subject to piston ring motion, so most cylinder walls are hardened to minimize wear and increase barrel life."},
-{q:"What are the two most common methods for hardening a cylinder barrel's wearing surface?",choices:["Anodizing and galvanizing","Nitriding and chrome plating","Tempering and quenching","Carburizing and shot peening"],a:1,note:"The two most common hardening methods are nitriding and chrome plating."},
-{q:"During nitriding, the cylinder barrel is placed in a furnace filled with what gas?",choices:["Nitrogen gas","Ammonia gas","Oxygen gas","Argon gas"],a:1,note:"After grinding to size and smoothness, the barrel is placed in a furnace filled with ammonia gas."},
-{q:"What is a known problem with nitrided cylinders?",choices:["They corrode quickly","They do not hold oil for extended periods of time","They crack under low temperatures","They are too heavy"],a:1,note:"Nitrided cylinders do not hold oil for extended periods of time."},
-{q:"The process used to chrome plate a cylinder is known as:",choices:["Anodization","Electroplating","Galvanization","Sputtering"],a:1,note:"Chrome plating uses electroplating to apply a thin coating of chromium."},
-{q:"Chromed cylinders are less susceptible to rust or corrosion because of chromium's:",choices:["Low density","Natural corrosion resistance","High thermal conductivity","Magnetic properties"],a:1,note:"Chromium has natural corrosion resistance, making chromed cylinders less susceptible to rust/corrosion."},
-{q:"What is the 'bore' of a cylinder?",choices:["The length of the piston stroke","The diameter of each cylinder","The angle of the valve face","The thickness of the cooling fins"],a:1,note:"The bore (cylinder bore) is the diameter of each cylinder."},
-{q:"How is the inside of a cylinder bore finished after initial machining?",choices:["Painted and cured","Honed to a final dimension","Sandblasted","Left rough for oil retention"],a:1,note:"The bore is machined smooth to a uniform initial dimension, then honed to a final dimension."},
-{q:"A choke bore cylinder is designed with a taper so that:",choices:["The bottom is smaller than the top","The top portion diameter is slightly smaller than the diameter at the skirt","The middle bulges outward","It has no variation in diameter"],a:1,note:"In a choke bore cylinder, the top portion diameter is slightly smaller than the skirt diameter, compensating for uneven thermal expansion."},
-{q:"The amount of choke in a choke bore cylinder is usually between:",choices:[".0003 and .0005 inches",".003 and .005 inches",".03 and .05 inches",".3 and .5 inches"],a:1,note:"The amount of choke is usually between .003 and .005 inches."},
-{q:"What is the primary function of the cylinder head?",choices:["Acts as a lid on the barrel to provide an enclosed combustion chamber","Drives the camshaft","Cools the exhaust manifold","Houses the crankshaft"],a:0,note:"The cylinder head acts as a lid on the cylinder barrel, providing an enclosed chamber for combustion."},
-{q:"Which of the following is contained in the cylinder head?",choices:["Crankshaft counterweights","Intake and exhaust valve ports, spark plugs, and valve actuating mechanisms","Propeller reduction gears","Magneto drive shaft only"],a:1,note:"Cylinder heads contain intake/exhaust valve ports, spark plugs, and valve actuating mechanisms, and conduct heat away from the barrel."},
-{q:"In engine orientation terminology, the 'front' of the engine is always:",choices:["The accessory end","The propeller shaft end","Whichever side faces the pilot","Determined by rotation direction"],a:1,note:"The propeller shaft end is always referred to as the front of an engine."},
-{q:"The 'rear' of an engine is always referred to as:",choices:["The propeller shaft end","The accessory end","The exhaust end","The intake manifold end"],a:1,note:"The accessory end is always the rear of an engine."},
-{q:"When referring to the right or left side of an engine, you should always assume you are viewing it from:",choices:["The front, or propeller, end","The rear, or accessory, end","Directly above","Directly below"],a:1,note:"Right/left references (and crankshaft rotation direction) are always made viewing the engine from the rear, or accessory, end."},
-{q:"On a horizontally opposed engine, which manufacturer starts cylinder numbering with the most rearward cylinder?",choices:["Textron-Lycoming","Teledyne Continental","Pratt & Whitney","Rolls-Royce"],a:1,note:"Continental starts its cylinder numbering with the most rearward cylinder."},
-{q:"On a horizontally opposed engine, which manufacturer begins cylinder numbering with the most forward cylinder?",choices:["Teledyne Continental","Textron-Lycoming","Pratt & Whitney","Rolls-Royce"],a:1,note:"Lycoming begins cylinder numbering with the most forward cylinder."},
-{q:"What is the one similarity between Continental's and Lycoming's opposed-engine numbering systems?",choices:["Both start from the front","Odd-numbered cylinders are on the right, even-numbered on the left","Both number counterclockwise","Both start with the top cylinder"],a:1,note:"In both systems, odd-numbered cylinders are on the right and even-numbered cylinders are on the left."},
-{q:"On a single-row radial engine, cylinder numbering starts at the top cylinder and progresses:",choices:["Counterclockwise, viewed from the front","Clockwise, viewed from the rear","Randomly by manufacturer","Alternating left-right"],a:1,note:"Single-row radial engine cylinders are numbered consecutively starting at the top, progressing clockwise as viewed from the rear."},
-{q:"On a double-row radial engine, which cylinders are located in the rear row?",choices:["Even-numbered cylinders","Odd-numbered cylinders","Only the top three cylinders","Cylinders 1 through 6 only"],a:1,note:"On double-row radial engines, all odd-numbered cylinders are in the rear row and all even-numbered cylinders are in the front row."},
-{q:"What is the function of engine valves?",choices:["Mix fuel and air only","Regulate the flow of gases into and out of a cylinder at predetermined times","Generate ignition spark","Reduce propeller speed"],a:1,note:"Engine valves regulate the flow of gases into and out of a cylinder by opening and closing at predetermined times."},
-{q:"At minimum, how many intake and exhaust valves does each cylinder have?",choices:["Two intake, two exhaust always","At least one intake valve and one exhaust valve","One valve total","Three intake, one exhaust"],a:1,note:"Each cylinder has at least one intake valve and one exhaust valve; some high-powered engines use two of each."},
-{q:"What is the most common type of valve used in aircraft engines?",choices:["Rotary valve","Poppet valve","Sleeve valve","Reed valve"],a:1,note:"The poppet valve is the most common type, named for its popping action."},
-{q:"Which of these is NOT one of the five basic components of a poppet valve?",choices:["Valve head","Valve stem","Valve tip","Valve manifold"],a:3,note:"The basic components are: valve head, valve face, valve neck, valve stem, and valve tip."},
-{q:"Intake valves are typically made of which materials, since they operate at lower temperatures?",choices:["Inconel, silicon-chromium, cobalt-chromium","Chrome, nickel, or tungsten steel","Titanium alloy only","Cast iron"],a:1,note:"Intake valves operate at lower temperatures and are typically made of chrome, nickel, or tungsten steel."},
-{q:"Exhaust valves must endure much higher temperatures, so they are usually made of:",choices:["Chrome, nickel, or tungsten steel","Inconel, silicon-chromium, or cobalt-chromium alloys","Aluminum alloy","Plain carbon steel"],a:1,note:"Exhaust valves are made of more heat-resistant metals such as inconel, silicon-chromium, or cobalt-chromium alloys."},
-{q:"Poppet valves are classified according to which feature?",choices:["Stem length","Head shape","Spring tension","Valve seat material"],a:1,note:"Poppet valves are classified according to their head shape: flat-headed, semi-tulip, tulip, or mushroom."},
-{q:"Which poppet valve head design is typically used ONLY as an intake valve in aircraft engines?",choices:["Tulip valve","Mushroom valve","Flat-headed valve","Semi-tulip valve"],a:2,note:"The flat-head valve has a flat head and is typically used only as an intake valve."},
-{q:"Which poppet valve head design has a deep, wide indented area on its head?",choices:["Flat-headed valve","Tulip valve","Semi-tulip valve","Mushroom valve"],a:1,note:"The tulip design has a deep, wide indented area on its head (semi-tulip has only a slightly concave area)."},
-{q:"Which poppet valve head design has a convex head and is not commonly found on aircraft engines?",choices:["Mushroom valve","Flat-headed valve","Tulip valve","Semi-tulip valve"],a:0,note:"Mushroom valves have convex heads and are not commonly found on aircraft engines."},
-{q:"What portion of the valve creates a seal at the intake and exhaust ports?",choices:["Valve stem","Valve face","Valve tip","Valve neck"],a:1,note:"The valve face is the portion of the valve that creates a seal at the intake and exhaust ports."},
-{q:"A valve face is typically ground to what angle range to seal against the valve seat?",choices:["10° to 20°","30° to 60°","70° to 90°","5° to 15°"],a:1,note:"A valve face is typically ground to an angle of between 30 and 60 degrees."},
-{q:"Stellite, often welded onto valve faces for durability, is an alloy of which two metals?",choices:["Iron and carbon","Cobalt and chromium","Nickel and titanium","Aluminum and magnesium"],a:1,note:"Stellite is an alloy of cobalt and chromium that resists high temperatures, corrosion, shock, and wear."},
-{q:"What is the primary function of the valve stem?",choices:["Create the combustion seal","Act as a pilot to keep the valve head properly aligned as it moves","Generate the ignition spark","Attach the valve to the crankshaft"],a:1,note:"The valve stem acts as a pilot to keep the valve head properly aligned as it moves back and forth."},
-{q:"Where is the valve stem joined to the valve head?",choices:["At the valve tip","At the valve neck","At the valve seat","At the valve guide"],a:1,note:"Most valve stems are joined to the valve head at the valve neck."},
-{q:"Why are some exhaust valve stems hollowed out and partially filled with metallic sodium?",choices:["To reduce manufacturing cost","To help dissipate heat better","To increase valve weight for stability","To reduce noise"],a:1,note:"Sodium-filled stems help dissipate heat better; the sodium melts during operation and transfers heat to the stem."},
-{q:"What is the function of the split key (keeper key)?",choices:["Opens the intake port","Acts as a lock ring to keep valve spring retaining washers in place and hold the valve in the cylinder head","Cools the exhaust valve","Times the ignition spark"],a:1,note:"The split key/keeper key is machined into a groove near the stem tip and acts as a lock ring holding the spring retaining washers and valve in place."},
-{q:"Which of the following is NOT one of the valve seating components?",choices:["Valve seats","Valve guides","Valve springs","Piston rings"],a:3,note:"Valve seating components are: valve seats, valve guides, valve springs, and valve spring retainers."},
-{q:"A valve seat is typically made of which materials?",choices:["Bronze or steel","Aluminum or magnesium","Titanium or carbon fiber","Plastic composite"],a:0,note:"A typical valve seat is made of either bronze or steel and machined to an oversize fit."},
-{q:"A valve guide is typically made of which materials?",choices:["Cast iron only","Steel, tin-bronze, or aluminum-bronze","Pure copper","Ceramic"],a:1,note:"A typical valve guide is made of steel, tin-bronze, or aluminum-bronze, installed with a shrink fit."},
-{q:"Why do most aircraft engines use two or more valve springs of different sizes per valve?",choices:["To reduce manufacturing cost","To prevent valve float (valve surge)","To increase valve seat wear","To reduce combustion temperature"],a:1,note:"Two or more springs of different sizes/diameters prevent valve float, since it is nearly impossible for both to vibrate at their resonant frequency simultaneously."},
-{q:"What is 'valve float'?",choices:["The valve physically floating in oil","A spring vibrating at its resonant frequency, losing its ability to hold the valve closed","The valve sticking open due to carbon buildup","A valve seat cracking under heat"],a:1,note:"Valve float occurs when a valve spring vibrates at its resonant frequency and loses its ability to hold the valve closed."},
-
-// ---------- MODULE 7: ACCESSORY SECTION & PROPELLER REDUCTION GEARS ----------
-{q:"Where is the accessory section located on a reciprocating engine?",choices:["Front of the engine","Rear of the engine","Top of the crankcase only","Inside the cylinder head"],a:1,note:"The accessory (rear) section is located at the rear of the engine."},
-{q:"What material is most widely used for the accessory section?",choices:["Aluminum alloy","Stainless steel","Titanium","Cast iron"],a:0,note:"Aluminum alloy is used most widely; magnesium has been used to some extent."},
-{q:"Besides aluminum alloy, what other material has been used to some extent for the accessory section?",choices:["Magnesium","Copper","Brass","Zinc"],a:0,note:"Magnesium has been used to some extent for accessory section construction."},
-{q:"Which of the following is typically mounted in/on the accessory section?",choices:["Propeller blades","Magnetos, carburetors, fuel/oil/vacuum pumps, starter, generator, tachometer drive","Piston rings","Cylinder cooling fins"],a:1,note:"The accessory section provides mounting for magnetos, carburetors, fuel/oil/vacuum pumps, starter, generator, tachometer drive, etc."},
-{q:"What is the function of a carburetor?",choices:["Ignites the fuel-air mixture","Mixes air and fuel to give the proper fuel-air ratio","Reduces propeller speed","Cools the cylinder head"],a:1,note:"A carburetor mixes air and fuel for internal combustion engines to give the proper fuel-air ratio."},
-{q:"Aircraft carburetors are separated into which two categories?",choices:["Direct-injection and indirect-injection","Float-type and pressure-type","Single-barrel and dual-barrel","Analog and digital"],a:1,note:"Aircraft carburetors are separated into float-type carburetors and pressure-type carburetors."},
-{q:"What is the basic difference between a float-type and a pressure-type carburetor?",choices:["The number of cylinders they serve","The delivery of fuel — pressure-type delivers fuel under pressure by a fuel pump","The material they are made of","Their physical size only"],a:1,note:"The basic difference is fuel delivery: the pressure-type carburetor delivers fuel under pressure by a fuel pump."},
-{q:"In a float-type carburetor, what creates the low-pressure area that draws fuel into the airstream?",choices:["The throttle valve closing","Air flowing through the venturi","The float rising","The magneto firing"],a:1,note:"As air flows through the venturi (a narrow throat), a low-pressure area is created that forces fuel through the main fuel jet."},
-{q:"In a float-type carburetor, what controls the needle valve that meters fuel into the carburetor?",choices:["The throttle position in the flight deck","The position of the float, controlled by fuel level in the float chamber","Engine RPM directly","Manifold pressure"],a:1,note:"A needle attached to the float opens and closes the fuel opening, metering fuel depending on the float's position (controlled by fuel level)."},
-{q:"In a float-type carburetor, what regulates the flow of the fuel-air mixture to the combustion chambers?",choices:["The float chamber","The throttle valve, controlled by the flight deck throttle","The main fuel jet size","The venturi shape alone"],a:1,note:"The throttle valve, controlled by the throttle in the flight deck, regulates fuel-air mixture flow to the combustion chambers."},
-{q:"A pressure-type carburetor discharges fuel into the airstream at what pressure relative to atmospheric?",choices:["Below atmospheric pressure","Well above atmospheric pressure","Exactly atmospheric pressure","Vacuum pressure"],a:1,note:"A pressure-type carburetor discharges fuel at a pressure well above atmospheric pressure, resulting in better vaporization."},
-{q:"Why are pressure-type carburetors less affected by rapid maneuvers or rough air?",choices:["They have no moving parts","Their fuel chambers remain filled under all operating conditions","They use a larger venturi","They don't use a float at all (this is also true of float-types)"],a:1,note:"Since fuel chambers remain filled under all operating conditions, the effects of maneuvers and rough air are negligible."},
-{q:"In a pressure-type carburetor, what happens when air pressure drops at the venturi throat?",choices:["The diaphragm moves, opening the fuel valve","The float rises","The magneto shuts off","The throttle valve locks closed"],a:0,note:"The pressure drop at the venturi lowers pressure on one side of the diaphragm, causing it to move and open the fuel valve."},
-{q:"In a pressure-type carburetor, the rate of fuel discharge is proportional to:",choices:["Engine oil temperature","The volume of airflow through the carburetor","Battery voltage","Propeller pitch"],a:1,note:"The pressure difference across the diaphragm is proportional to airflow, so airflow volume determines fuel discharge rate."},
-{q:"What does a magneto use to generate electrical current?",choices:["A permanent magnet","The aircraft battery","A generator belt","Solar cells"],a:0,note:"A magneto uses a permanent magnet to generate electrical current completely independent of the aircraft's electrical system."},
-{q:"When does a magneto system begin to fire?",choices:["Only after takeoff","When the starter is engaged and the crankshaft begins to turn","When the throttle is at idle","When the alternator activates"],a:1,note:"The system begins to fire when the starter is engaged and the crankshaft begins to turn, and continues whenever the crankshaft rotates."},
-{q:"Why do most standard certificated aircraft use a dual ignition system with two magnetos?",choices:["To reduce weight","To increase the reliability of the ignition system","To reduce fuel consumption","To simplify maintenance"],a:1,note:"Dual ignition with two individual magnetos, separate wiring, and spark plugs increases ignition system reliability."},
-{q:"In a dual ignition system, what happens if one magneto fails?",choices:["The engine stops immediately","The other magneto is unaffected and the engine continues with a slight decrease in power","Both spark plugs stop firing","The propeller reduction gear disengages"],a:1,note:"Each magneto operates independently; if one fails, the other is unaffected and the engine continues to run with a slight power decrease."},
-{q:"What is the function of the starter motor?",choices:["Maintain battery charge","Rotate the engine to initiate its operation under its own power","Cool the cylinders","Regulate fuel pressure"],a:1,note:"The starter rotates an internal-combustion engine to initiate operation, engaging the flywheel to reach starting speed."},
-{q:"What is the primary function of an engine-driven alternator or generator?",choices:["Supply electric current to the electrical system and maintain battery charge","Cool the exhaust valves","Reduce propeller RPM","Mix fuel and air"],a:0,note:"Alternators/generators supply electric current to the electrical system and maintain sufficient battery charge."},
-{q:"What backup role does the aircraft battery serve?",choices:["None, it is only for starting","Provides limited electrical power if the alternator or generator fails","Powers the propeller reduction gears","Cools the magnetos"],a:1,note:"The battery provides power for starting and a limited supply of electrical power if the alternator/generator fails."},
-{q:"Accessory gear trains contain which two types of gears?",choices:["Spur-type and bevel-type","Worm and helical","Rack and pinion","Planetary and hypoid"],a:0,note:"Gear trains contain both spur-type and bevel-type gears for driving engine components and accessories."},
-{q:"Spur-type gears are generally used to drive accessories that require:",choices:["The most play or backlash","The heaviest loads or least play/backlash","Only low-speed rotation","Only intermittent operation"],a:1,note:"Spur-type gears generally drive heavier loaded accessories or those requiring the least play or backlash."},
-{q:"What do bevel gears permit in an accessory gear train?",choices:["Angular location of short stub shafts leading to accessory mounting pads","Reduction of propeller speed","Direct crankshaft-to-propeller coupling","Increased compression ratio"],a:0,note:"Bevel gears permit angular location of short stub shafts leading to the various accessory mounting pads."},
-{q:"What is the main purpose of a propeller reduction gear system?",choices:["Increase propeller RPM above engine RPM","Permit the propeller to turn slower than the engine","Reverse propeller rotation direction only","Cool the propeller hub"],a:1,note:"A propeller reduction gear system permits the propeller to turn slower than the engine, allowing the engine to run fast while the propeller turns efficiently slower."},
-{q:"What types of gear systems are currently used for propeller reduction?",choices:["Only planetary gears","Spur gears, planetary gears, or a combination of the two","Only worm gears","Hydraulic couplings only"],a:1,note:"Reduction gear systems currently used utilize spur gears, planetary gears, or a combination of the two."},
-{q:"Why doesn't the 'faster engine speed = more power' rule apply directly to propellers?",choices:["Propellers are unaffected by speed","As a propeller blade tip approaches the speed of sound, it can no longer efficiently convert power into thrust","Propellers generate more thrust at any speed","Propeller materials melt at high RPM"],a:1,note:"As a propeller blade tip approaches the speed of sound, the propeller can no longer efficiently convert engine power into thrust."},
-{q:"In the simplest spur gear reduction system (two external-tooth gears), how does the propeller rotate relative to the crankshaft?",choices:["Same direction","Opposite direction","Perpendicular","It does not rotate"],a:1,note:"With two external tooth spur gears, the propeller turns opposite the crankshaft."},
-{q:"What disadvantage results from the propeller shaft being off-center from the crankshaft in a simple spur gear system?",choices:["Reduced fuel efficiency only","The propeller acts like a gyroscope, placing severe torsional loads on the engine case","Increased oil consumption","Lower ignition timing accuracy"],a:1,note:"Since the propeller shaft is off-center, the propeller acts like a gyroscope and places severe torsional loads on the engine case."},
-{q:"If a drive gear has 25 teeth and the driven gear has 50 teeth, what is the resulting gear ratio and propeller speed?",choices:["1:1, same speed as crankshaft","1:2, propeller turns at half crankshaft speed","2:1, propeller turns twice crankshaft speed","1:4, propeller turns at quarter crankshaft speed"],a:1,note:"25:50 teeth gives a ratio of 1:2, so the propeller turns at one-half the crankshaft speed."},
-{q:"What arrangement allows the propeller to turn in the SAME direction as the engine while overcoming spur gear drawbacks?",choices:["Two external-tooth spur gears","An internal-tooth spur gear on the propeller shaft with an external-tooth spur gear on the crankshaft","A single bevel gear","A quill shaft alone"],a:1,note:"Using an internal-tooth gear on the propeller shaft and an external-tooth gear on the crankshaft keeps the propeller shaft aligned and turning in the same direction as the engine."},
-{q:"What is a quill shaft?",choices:["A hollow shaft used to cool the crankshaft","A hardened steel shaft, splined on both ends, installed between two gears/shafts to absorb torsional vibration","A type of propeller blade","A fuel delivery tube"],a:1,note:"A quill shaft is a hardened steel shaft splined on both ends, used to absorb torsional vibration when the prop shaft isn't perfectly aligned with the crankshaft."},
-{q:"What do planetary reduction gears accomplish that simple spur gear systems do not?",choices:["They keep the propeller shaft and crankshaft perfectly aligned, reducing vibration","They eliminate the need for a propeller shaft","They increase propeller RPM above engine RPM","They remove the need for lubrication"],a:0,note:"Planetary reduction gears keep the propeller shaft and crankshaft perfectly aligned, reducing vibration."},
-{q:"In a planetary gear system, the planetary (planet) gears rotate between which two components?",choices:["Two ring gears","A sun gear and a ring (bell) gear","Two sun gears","The crankshaft and the propeller directly"],a:1,note:"The planetary gears rotate between a sun gear and a ring or bell gear; the crankshaft drives either the sun or ring gear."},
-{q:"On which types of engines are planetary gear reduction systems commonly used?",choices:["Only inline engines","Some horizontally opposed engines, as well as radial and turboprop engines","Only turbojet engines","Only two-stroke engines"],a:1,note:"Planetary gears are used on some horizontally opposed engines, as well as radial and turboprop engines."},
-{q:"What is the formula for the reduction rate (gear ratio) of a planetary gear system?",choices:["Teeth on Sun Gear ÷ Teeth on Ring Gear","(Teeth on Ring Gear + Teeth on Sun Gear) ÷ Teeth on Ring Gear","Teeth on Ring Gear ÷ Teeth on Planet Gear","Teeth on Ring Gear − Teeth on Sun Gear"],a:1,note:"Gear Ratio = (Teeth on Ring Gear + Teeth on Sun Gear) ÷ Teeth on Ring Gear."},
-{q:"If a planetary system has 72 teeth on the ring gear and 36 teeth on the sun gear, what is the reduction ratio expressed in whole numbers?",choices:["1-to-1","3-to-2","2-to-1","4-to-3"],a:1,note:"(72+36)/72 = 1.5:1, which is traditionally expressed in whole numbers as a 3-to-2 reduction."},
-{q:"In the 72-ring/36-sun tooth planetary example, how many crankshaft revolutions occur per 2 revolutions of the propeller shaft?",choices:["2 revolutions","3 revolutions","1 revolution","4 revolutions"],a:1,note:"In a 3-to-2 reduction, the crankshaft turns 3 revolutions for every 2 revolutions of the propeller shaft."},
-{q:"What is the function of a propeller shaft?",choices:["Cools the propeller hub","Carries the propeller at its end and transmits power from engine to propeller","Regulates fuel-air ratio","Generates ignition spark"],a:1,note:"The propeller shaft carries a propeller at its end and transmits power from the engine to the propeller."},
-{q:"What are the three types of propeller shafts?",choices:["Tapered, splined, and flanged","Hollow, solid, and composite","Straight, curved, and geared","Short, medium, and long"],a:0,note:"The three types of propeller shafts are tapered, splined, and flanged."},
-{q:"Tapered propeller shafts were primarily used on:",choices:["Modern turboprop engines","Most early, low-powered engines","High-powered radial engines only","Modern horizontally opposed engines"],a:1,note:"Tapered propeller shafts were used on most of the early, low-powered engines."},
-{q:"Splined propeller shafts are most commonly used on:",choices:["Most high-powered radial engines","Early low-powered engines only","Electric aircraft motors","Turbojet engines exclusively"],a:0,note:"Most high-powered radial engines use splined propeller shafts."},
-{q:"What is the purpose of the 'master spline' on a splined propeller shaft?",choices:["It reduces weight","It ensures the propeller is attached in one specific orientation to minimize vibration","It cools the shaft","It increases shaft diameter"],a:1,note:"The master spline (about twice the size of other splines) assures the propeller is attached a specific way, minimizing vibration."},
-{q:"Most modern horizontally opposed aircraft engines use which type of propeller shaft?",choices:["Tapered shaft","Splined shaft","Flanged shaft","Quill shaft"],a:2,note:"Most modern horizontally opposed aircraft engines use a flanged propeller shaft."},
-{q:"On a flanged propeller shaft, how is the propeller attached?",choices:["Bolted to a flat flange forged directly onto the end of the crankshaft","Splined directly into the crankcase","Welded onto a tapered cone","Pressed onto a quill shaft"],a:0,note:"A flat flange is forged directly onto the end of a crankshaft, and the propeller is bolted to the flange."},
-{q:"What additional support features do most flanged propeller shafts incorporate?",choices:["A master spline and keyway","A short shaft forward of the flange and a series of studs around the flange circumference","A quill shaft and sun gear","Twin bevel gears"],a:1,note:"Most flanged propeller shafts incorporate a short shaft forward of the flange and a series of studs around the flange circumference for additional support."}
-];
-
-
-const balancedChoices = [
-  [
-    "Fuel-air storage chamber",
-    "Combustion power chamber",
-    "Crankcase cooling jacket",
-    "Ignition timing housing"
-  ],
-  [
-    "High electrical flow",
-    "Good heat transfer",
-    "Low tensile capacity",
-    "Strong magnetic response"
-  ],
-  [
-    "Cylinder head assembly",
-    "Cylinder barrel section",
-    "Mounting flange area",
-    "Fuel injector nozzle"
-  ],
-  [
-    "One-piece crankcase casting",
-    "Separate crankcase component",
-    "Bolt-on headless sleeve",
-    "Propeller-shaft forging"
-  ],
-  [
-    "Cast aluminum block",
-    "Forged steel blank",
-    "Extruded titanium tube",
-    "Sintered metal sleeve"
-  ],
-  [
-    "Projects into crankcase",
-    "Seals spark plug port",
-    "Carries valve springs",
-    "Mounts carburetor body"
-  ],
-  [
-    "Cools exhaust valve",
-    "Fastens to crankcase",
-    "Retains piston rings",
-    "Guides propeller shaft"
-  ],
-  [
-    "High tensile strength",
-    "Low melting point",
-    "High electrical resistance",
-    "High magnetic response"
-  ],
-  [
-    "Reduce total engine mass",
-    "Limit ring wear damage",
-    "Improve fuel atomization",
-    "Increase compression ratio"
-  ],
-  [
-    "Anodizing and galvanizing",
-    "Nitriding and chrome plating",
-    "Tempering and quenching",
-    "Carburizing and peening"
-  ],
-  [
-    "Nitrogen gas charge",
-    "Ammonia gas charge",
-    "Oxygen gas charge",
-    "Argon gas charge"
-  ],
-  [
-    "Rapid surface corrosion",
-    "Poor long-term oil hold",
-    "Low-temperature cracking",
-    "Excessive installed weight"
-  ],
-  [
-    "Anodizing process",
-    "Electroplating process",
-    "Galvanizing process",
-    "Sputtering process"
-  ],
-  [
-    "Low material density",
-    "Natural corrosion resistance",
-    "High thermal conductivity",
-    "Strong magnetic behavior"
-  ],
-  [
-    "Piston stroke length",
-    "Cylinder inside diameter",
-    "Valve face angle",
-    "Cooling fin thickness"
-  ],
-  [
-    "Painted and cured",
-    "Honed to final size",
-    "Sandblasted smooth",
-    "Left rough inside"
-  ],
-  [
-    "Bottom smaller than top",
-    "Top smaller than skirt",
-    "Middle wider than ends",
-    "Diameter fully uniform"
-  ],
-  [
-    ".0003 to .0005 inches",
-    ".003 to .005 inches",
-    ".03 to .05 inches",
-    ".3 to .5 inches"
-  ],
-  [
-    "Seals combustion chamber",
-    "Drives camshaft rotation",
-    "Cools exhaust manifold",
-    "Houses crankshaft journals"
-  ],
-  [
-    "Crankshaft counterweights",
-    "Ports, plugs, valve gear",
-    "Propeller reduction gears",
-    "Magneto drive only"
-  ],
-  [
-    "Accessory-drive end",
-    "Propeller-shaft end",
-    "Pilot-facing side",
-    "Rotation-reference side"
-  ],
-  [
-    "Propeller-shaft end",
-    "Accessory-drive end",
-    "Exhaust-outlet side",
-    "Intake-manifold side"
-  ],
-  [
-    "From propeller end",
-    "From accessory end",
-    "From directly above",
-    "From directly below"
-  ],
-  [
-    "Textron-Lycoming",
-    "Teledyne Continental",
-    "Pratt and Whitney",
-    "Rolls-Royce"
-  ],
-  [
-    "Teledyne Continental",
-    "Textron-Lycoming",
-    "Pratt and Whitney",
-    "Rolls-Royce"
-  ],
-  [
-    "Both start forward",
-    "Odd right, even left",
-    "Both number counterclockwise",
-    "Both start at top"
-  ],
-  [
-    "Counterclockwise from front",
-    "Clockwise from rear",
-    "By random manufacturer order",
-    "Alternating left-right"
-  ],
-  [
-    "Even-numbered cylinders",
-    "Odd-numbered cylinders",
-    "Only upper cylinders",
-    "Only cylinders 1 to 6"
-  ],
-  [
-    "Meter incoming fuel only",
-    "Control gas flow timing",
-    "Create ignition spark",
-    "Reduce propeller RPM"
-  ],
-  [
-    "Two intake, two exhaust",
-    "One intake, one exhaust",
-    "One shared valve total",
-    "Three intake, one exhaust"
-  ],
-  [
-    "Rotary valve",
-    "Poppet valve",
-    "Sleeve valve",
-    "Reed valve"
-  ],
-  [
-    "Valve head",
-    "Valve stem",
-    "Valve tip",
-    "Valve manifold"
-  ],
-  [
-    "Inconel alloy group",
-    "Chrome/nickel/tungsten steel",
-    "Titanium alloy group",
-    "Cast iron alloy group"
-  ],
-  [
-    "Chrome/nickel/tungsten steel",
-    "Inconel/silicon/cobalt alloys",
-    "Aluminum alloy group",
-    "Plain carbon steel"
-  ],
-  [
-    "Stem length",
-    "Head shape",
-    "Spring tension",
-    "Seat material"
-  ],
-  [
-    "Tulip valve",
-    "Mushroom valve",
-    "Flat-headed valve",
-    "Semi-tulip valve"
-  ],
-  [
-    "Flat-headed valve",
-    "Tulip valve",
-    "Semi-tulip valve",
-    "Mushroom valve"
-  ],
-  [
-    "Mushroom valve",
-    "Flat-headed valve",
-    "Tulip valve",
-    "Semi-tulip valve"
-  ],
-  [
-    "Valve stem",
-    "Valve face",
-    "Valve tip",
-    "Valve neck"
-  ],
-  [
-    "10 to 20 degrees",
-    "30 to 60 degrees",
-    "70 to 90 degrees",
-    "5 to 15 degrees"
-  ],
-  [
-    "Iron and carbon",
-    "Cobalt and chromium",
-    "Nickel and titanium",
-    "Aluminum and magnesium"
-  ],
-  [
-    "Creates port seal",
-    "Keeps head aligned",
-    "Makes ignition spark",
-    "Connects to crankshaft"
-  ],
-  [
-    "At the valve tip",
-    "At the valve neck",
-    "At the valve seat",
-    "At the valve guide"
-  ],
-  [
-    "Reduce production cost",
-    "Carry heat away",
-    "Increase closing weight",
-    "Reduce valve noise"
-  ],
-  [
-    "Opens intake port",
-    "Locks spring retainers",
-    "Cools exhaust valve",
-    "Times ignition spark"
-  ],
-  [
-    "Valve seats",
-    "Valve guides",
-    "Valve springs",
-    "Piston rings"
-  ],
-  [
-    "Bronze or steel",
-    "Aluminum or magnesium",
-    "Titanium or carbon fiber",
-    "Plastic composite"
-  ],
-  [
-    "Cast iron only",
-    "Steel or bronze alloy",
-    "Pure copper sleeve",
-    "Ceramic insert"
-  ],
-  [
-    "Reduce part cost",
-    "Prevent valve float",
-    "Increase seat wear",
-    "Lower combustion heat"
-  ],
-  [
-    "Valve floating in oil",
-    "Spring resonance loss",
-    "Carbon-stuck valve",
-    "Heat-cracked seat"
-  ],
-  [
-    "Front accessory area",
-    "Rear accessory area",
-    "Top crankcase area",
-    "Cylinder-head area"
-  ],
-  [
-    "Aluminum alloy",
-    "Stainless steel",
-    "Titanium alloy",
-    "Cast iron"
-  ],
-  [
-    "Magnesium alloy",
-    "Copper alloy",
-    "Brass alloy",
-    "Zinc alloy"
-  ],
-  [
-    "Propeller blade set",
-    "Engine accessory group",
-    "Piston ring set",
-    "Cylinder fin set"
-  ],
-  [
-    "Ignites fuel-air charge",
-    "Meters air-fuel mixture",
-    "Reduces propeller speed",
-    "Cools cylinder head"
-  ],
-  [
-    "Direct and indirect type",
-    "Float and pressure type",
-    "Single and dual barrel",
-    "Analog and digital type"
-  ],
-  [
-    "Cylinder service count",
-    "Fuel delivery method",
-    "Body construction metal",
-    "Overall physical size"
-  ],
-  [
-    "Throttle valve closure",
-    "Venturi airflow speed",
-    "Float level rising",
-    "Magneto firing pulse"
-  ],
-  [
-    "Cockpit throttle lever",
-    "Float chamber level",
-    "Engine RPM signal",
-    "Manifold pressure"
-  ],
-  [
-    "Float chamber height",
-    "Throttle valve opening",
-    "Main jet diameter",
-    "Venturi shape alone"
-  ],
-  [
-    "Below atmosphere",
-    "Above atmosphere",
-    "Exactly atmosphere",
-    "Vacuum pressure"
-  ],
-  [
-    "No moving parts",
-    "Fuel chambers stay filled",
-    "Oversized venturi throat",
-    "Float always removed"
-  ],
-  [
-    "Diaphragm opens fuel valve",
-    "Float rises in bowl",
-    "Magneto shuts off",
-    "Throttle locks closed"
-  ],
-  [
-    "Engine oil temperature",
-    "Airflow through carburetor",
-    "Battery voltage level",
-    "Propeller blade pitch"
-  ],
-  [
-    "Permanent magnet",
-    "Aircraft battery",
-    "Generator belt",
-    "Solar cell"
-  ],
-  [
-    "Only after takeoff",
-    "When crankshaft turns",
-    "Only at idle throttle",
-    "When alternator starts"
-  ],
-  [
-    "Reduce installed weight",
-    "Improve ignition reliability",
-    "Reduce fuel consumption",
-    "Simplify maintenance"
-  ],
-  [
-    "Engine stops at once",
-    "Other magneto continues",
-    "Both plugs stop firing",
-    "Gear drive disengages"
-  ],
-  [
-    "Maintain battery charge",
-    "Crank engine for start",
-    "Cool cylinder barrels",
-    "Regulate fuel pressure"
-  ],
-  [
-    "Feed and charge system",
-    "Cool exhaust valves",
-    "Reduce propeller RPM",
-    "Mix fuel and air"
-  ],
-  [
-    "Starting power only",
-    "Limited backup power",
-    "Reduction-gear power",
-    "Magneto cooling power"
-  ],
-  [
-    "Spur and bevel gears",
-    "Worm and helical gears",
-    "Rack and pinion gears",
-    "Planetary and hypoid gears"
-  ],
-  [
-    "Maximum backlash",
-    "Heavy load, low play",
-    "Low-speed only",
-    "Intermittent use only"
-  ],
-  [
-    "Angled stub-shaft drives",
-    "Propeller speed reduction",
-    "Direct shaft coupling",
-    "Higher compression ratio"
-  ],
-  [
-    "Increase propeller RPM",
-    "Lower propeller RPM",
-    "Reverse rotation only",
-    "Cool propeller hub"
-  ],
-  [
-    "Planetary gears only",
-    "Spur or planetary gears",
-    "Worm gears only",
-    "Hydraulic coupling only"
-  ],
-  [
-    "Propellers ignore RPM",
-    "Tip-speed efficiency loss",
-    "Thrust always increases",
-    "Blade material melting"
-  ],
-  [
-    "Same direction",
-    "Opposite direction",
-    "Perpendicular direction",
-    "No rotation occurs"
-  ],
-  [
-    "Lower fuel economy",
-    "High torsional case loads",
-    "Higher oil consumption",
-    "Lower ignition accuracy"
-  ],
-  [
-    "1:1, same speed",
-    "1:2, half speed",
-    "2:1, double speed",
-    "1:4, quarter speed"
-  ],
-  [
-    "Two external gears",
-    "Internal plus external gears",
-    "Single bevel gear",
-    "Quill shaft only"
-  ],
-  [
-    "Hollow cooling shaft",
-    "Splined vibration shaft",
-    "Propeller blade type",
-    "Fuel delivery tube"
-  ],
-  [
-    "Shafts remain aligned",
-    "Prop shaft is removed",
-    "Propeller speed increases",
-    "Lubrication is removed"
-  ],
-  [
-    "Between two ring gears",
-    "Between sun and ring",
-    "Between two sun gears",
-    "Between shaft and propeller"
-  ],
-  [
-    "Inline engines only",
-    "Opposed/radial/turboprop",
-    "Turbojet engines only",
-    "Two-stroke engines only"
-  ],
-  [
-    "Sun teeth divided by ring",
-    "Ring plus sun over ring",
-    "Ring divided by planet",
-    "Ring minus sun teeth"
-  ],
-  [
-    "1-to-1",
-    "3-to-2",
-    "2-to-1",
-    "4-to-3"
-  ],
-  [
-    "2 crankshaft revolutions",
-    "3 crankshaft revolutions",
-    "1 crankshaft revolution",
-    "4 crankshaft revolutions"
-  ],
-  [
-    "Cools propeller hub",
-    "Transmits engine power",
-    "Regulates fuel-air ratio",
-    "Generates ignition spark"
-  ],
-  [
-    "Tapered, splined, flanged",
-    "Hollow, solid, composite",
-    "Straight, curved, geared",
-    "Short, medium, long"
-  ],
-  [
-    "Modern turboprops",
-    "Early low-powered engines",
-    "High-powered radials",
-    "Modern opposed engines"
-  ],
-  [
-    "High-powered radials",
-    "Early low-power engines",
-    "Electric aircraft motors",
-    "Turbojet engines"
-  ],
-  [
-    "Reduces shaft weight",
-    "Sets one prop orientation",
-    "Cools shaft center",
-    "Increases shaft diameter"
-  ],
-  [
-    "Tapered shaft",
-    "Splined shaft",
-    "Flanged shaft",
-    "Quill shaft"
-  ],
-  [
-    "Bolted to forged flange",
-    "Splined into crankcase",
-    "Welded onto taper",
-    "Pressed onto quill shaft"
-  ],
-  [
-    "Master spline and keyway",
-    "Forward stub and studs",
-    "Quill shaft and sun gear",
-    "Twin bevel gears"
-  ]
-];
-balancedChoices.forEach((choices, i) => {
-  if (questions[i]) questions[i].choices = choices;
-});
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, ch => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  }[ch]));
-}
-
-function shuffledIndexes(length) {
-  const indexes = Array.from({length}, (_, i) => i);
-  for (let i = indexes.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [indexes[i], indexes[j]] = [indexes[j], indexes[i]];
-  }
-  return indexes;
-}
-
-
+const questions = [{"q": "A cycle has two isothermal processes and two adiabatic processes. Which cycle is being described most exactly?", "choices": ["Carnot cycle", "Otto cycle", "Diesel cycle", "Brayton cycle"], "a": 0, "note": "Carnot is the ideal heat-engine cycle made of two isothermal and two adiabatic processes."}, {"q": "In the Carnot cycle, the working substance is in contact with the heat source and the piston moves outward. What must stay constant?", "choices": ["Pressure", "Temperature", "Volume", "Entropy of the surroundings"], "a": 1, "note": "This is isothermal expansion. Heat Q1 is absorbed so the gas temperature remains constant while volume increases and pressure decreases."}, {"q": "Which Carnot process lowers the temperature from T1 to T2 without heat entering or leaving the gas?", "choices": ["Isothermal expansion AB", "Isothermal compression CD", "Adiabatic expansion BC", "Adiabatic compression DA"], "a": 2, "note": "During adiabatic expansion, the cylinder is on the insulating stand, no heat crosses the boundary, and temperature falls from T1 to T2."}, {"q": "The Carnot process represented by CD in the deck is best described as:", "choices": ["Heat absorbed from the source at constant temperature", "Expansion with no heat transfer", "Compression with no heat transfer that raises temperature", "Compression at constant temperature while excess heat goes to the sink"], "a": 3, "note": "CD is isothermal compression. The gas is compressed while in contact with the sink, so excess heat Q2 is rejected."}, {"q": "Which item belongs to the heat-engine parts list and is used specifically for adiabatic processes in the Carnot discussion?", "choices": ["Insulating stand", "Mixing chamber", "Fuel injector", "Turbine nozzle vane"], "a": 0, "note": "The insulating stand isolates the working substance from thermal contact with surroundings, allowing adiabatic expansion or compression."}, {"q": "A hot reservoir in the deck is not just a warm object. What detail makes it an ideal source?", "choices": ["It changes temperature quickly to match the gas", "It has infinite thermal capacity, so heat can be taken without changing its temperature", "It prevents all work interaction", "It absorbs rejected heat from the engine"], "a": 1, "note": "The source is treated as a high-temperature reservoir with infinite thermal capacity."}, {"q": "Which statement contradicts the Carnot-cycle assumptions in the slides?", "choices": ["Kinetic and potential energy changes are negligible", "The cycle has no friction", "Pressure drops occur in pipes and other components", "Isothermal expansion and compression are quasi-equilibrium"], "a": 2, "note": "The slides state no friction and no pressure drops in the working fluid."}, {"q": "Which process in the Carnot cycle raises temperature from T2 back to T1?", "choices": ["AB isothermal expansion", "BC adiabatic expansion", "CD isothermal compression", "DA adiabatic compression"], "a": 3, "note": "Adiabatic compression on the insulating stand increases temperature from T2 to T1."}, {"q": "The working substance in the Carnot heat-engine explanation is treated as:", "choices": ["An ideal gas in a cylinder with a tight movable frictionless piston", "Steam only", "Fuel-air mixture in a carburetor", "Combustion gases recirculating in a turbine"], "a": 0, "note": "The slides define it as an ideal gas in a cylinder fitted with a tight movable frictionless piston."}, {"q": "The Otto cycle is the ideal cycle for engines that primarily use:", "choices": ["Compression ignition", "Spark ignition", "Gas-turbine continuous combustion", "External heat reservoirs only"], "a": 1, "note": "Otto is associated with spark-ignition internal combustion engines."}, {"q": "In the Otto deck, the gas is compressed adiabatically from phase 2 to phase 3. Which ratio is identified there?", "choices": ["Cutoff ratio V3/V2", "Explosion ratio P3/P4", "Compression ratio V2/V3", "Pressure ratio P2/P1"], "a": 2, "note": "The compression ratio is V2/V3 in the slide wording."}, {"q": "The Otto ignition phase, phase 3 to phase 4, is modeled as what kind of heat-addition process?", "choices": ["Constant pressure", "Constant entropy", "Constant temperature", "Constant volume"], "a": 3, "note": "The slide calls it isochoric compression/ignition: heat transfer occurs while the piston is at rest at top dead center."}, {"q": "In Otto cycle terminology from the deck, P4/P3 is called the:", "choices": ["Explosion ratio", "Compression ratio", "Isentropic expansion ratio", "Cutoff ratio"], "a": 0, "note": "The pressure rises during constant-volume ignition, and P4/P3 is called the explosion ratio."}, {"q": "Which Otto-cycle ratio equals the compression ratio according to the slide?", "choices": ["P4/P3", "V5/V4", "Qin/Qout", "T1/T2"], "a": 1, "note": "The isentropic expansion ratio V5/V4 is equal to the compression ratio in the Otto cycle."}, {"q": "During which Otto-cycle interval is work done on the gas by the piston?", "choices": ["Phase 3 to 4", "Phase 4 to 5", "Phase 2 to 3", "Phase 5 to 6"], "a": 2, "note": "The compression stroke from phase 2 to 3 requires work input to the gas."}, {"q": "During which Otto-cycle interval does the gas do work on the piston?", "choices": ["Phase 2 to 3", "Phase 3 to 4", "Phase 5 to 6", "Phase 4 to 5"], "a": 3, "note": "Power stroke phase 4 to 5 is the isentropic expansion where gas work forces the piston downward."}, {"q": "In the Otto-cycle exhaust/decompression phase, heat rejection is idealized as occurring at:", "choices": ["Constant volume at bottom dead center", "Constant pressure at top dead center", "Constant temperature during outward piston motion", "No heat transfer on an insulating stand"], "a": 0, "note": "The deck states phase 5 to 6 is constant-volume heat rejection while the piston is at bottom dead center."}, {"q": "Which statement best matches the actual Otto engine intake-combustion-exhaust sequence described in the introduction?", "choices": ["Only air is compressed, then fuel is injected after top dead center", "A fuel-air mixture is ingested, compressed, reacted, expanded, then ejected and replaced", "Gas circulates continuously through compressor, chamber, and turbine", "Heat is taken from and rejected to ideal reservoirs only"], "a": 1, "note": "The Otto introduction lists fuel-air mixture intake, compression, reaction, expansion, exhaust, and replacement."}, {"q": "The net work of the Otto cycle corresponds to what on the cycle diagram?", "choices": ["Only the area under 2-3", "Only the area under 4-5", "The area enclosed by the cycle curve", "The height of the constant-volume line"], "a": 2, "note": "The deck explicitly connects net work to the difference between expansion and compression work, represented by the enclosed area."}, {"q": "The Diesel cycle is different from the Otto cycle mainly because the Diesel cycle uses:", "choices": ["Spark ignition of a premixed charge", "External heat reservoirs only", "A turbine instead of a cylinder", "Compression ignition with fuel injection"], "a": 3, "note": "Diesel is compression ignition; fuel is sprayed into the cylinder and ignites without a spark."}, {"q": "Which process order matches the air-standard Diesel cycle slide?", "choices": ["Isentropic compression, constant-pressure heat addition, isentropic expansion, constant-volume heat rejection", "Isentropic compression, constant-volume heat addition, isentropic expansion, constant-volume heat rejection", "Isothermal expansion, adiabatic expansion, isothermal compression, adiabatic compression", "Isentropic compression, isobaric heat rejection, isentropic expansion, isobaric heat addition"], "a": 0, "note": "The Diesel slide lists 1-2 isentropic compression, 2-3 constant-pressure heat addition, 3-4 isentropic expansion, and 4-1 constant-volume heat rejection."}, {"q": "In a Diesel engine, the compression stroke is especially important because it:", "choices": ["Keeps pressure constant while fuel burns", "Raises charge-air temperature until injected fuel can spontaneously ignite", "Lets exhaust gases remain for better power", "Draws a fuel-air mixture through the spark plug"], "a": 1, "note": "The slide says the purpose of compression is to raise charge-air temperature to the spontaneous-ignition point."}, {"q": "What does the Diesel induction stroke draw into the cylinder according to the slide?", "choices": ["A premixed gasoline-air charge", "Only exhaust gases", "A new volume of charge air", "Fuel vapor from the sink"], "a": 2, "note": "The induction stroke draws in charge air. Fuel is injected later in the Diesel explanation."}, {"q": "Why do many diesel engines use turbochargers during induction?", "choices": ["To reduce oxygen content and prevent knocking", "To create constant-volume heat rejection", "To replace the exhaust valve", "To force more air into the cylinder, allowing more fuel to burn and more power"], "a": 3, "note": "The deck links engine power to fuel burned, fuel burned to oxygen present, and turbocharging to forcing more air into the cylinder."}, {"q": "Diesel-cycle heat input Qin is ideally represented by which process?", "choices": ["2-3 constant-pressure expansion", "1-2 isentropic compression", "3-4 isentropic expansion", "4-1 constant-volume heat rejection"], "a": 0, "note": "Controlled fuel injection makes the ideal Diesel heat-addition process 2-3 occur at constant pressure."}, {"q": "Which Diesel-cycle statement is a trap because it describes the ideal cycle, not the real cylinder exchange?", "choices": ["Fuel is sprayed via injection", "Process 4-1 restores the air to the initial state by constant-volume heat rejection", "The power stroke forces the piston down", "The exhaust stroke removes combustion gases"], "a": 1, "note": "The ideal air-standard cycle uses heat rejection to restore the air. The actual engine exhausts gas and introduces fresh air."}, {"q": "If remaining exhaust gases are not removed well in a Diesel engine, what detail from the slide explains the power loss?", "choices": ["They cool the source too much", "They make the Brayton compressor stall", "They displace an equivalent volume of new charge air", "They eliminate the explosion ratio"], "a": 2, "note": "The exhaust-stroke slide says remaining gases displace new charge air, reducing maximum possible power."}, {"q": "The Diesel power stroke begins when:", "choices": ["The exhaust valve opens at bottom dead center", "A spark plug ignites a premixed charge", "Ambient air enters a compressor", "Injected fuel spontaneously ignites with air in the cylinder"], "a": 3, "note": "The Diesel power-stroke slide begins with spontaneous ignition of injected fuel with air."}, {"q": "The Brayton cycle consists of:", "choices": ["Two constant-pressure processes and two reversible adiabatic processes", "Two isothermal processes and two adiabatic processes", "Two constant-volume processes and two isentropic processes", "Only one compression and one expansion process"], "a": 0, "note": "The Brayton introduction states two isobaric processes with two reversible adiabatic, or isentropic, processes."}, {"q": "The Brayton cycle is now mainly used for engines where compression and expansion take place in:", "choices": ["A reciprocating piston only", "Rotating machinery", "A thermally conducting cylinder on a sink", "An insulating stand"], "a": 1, "note": "The deck states Brayton is used for gas turbine engines, where compression and expansion occur in rotating machinery."}, {"q": "Which component list matches the Brayton-type engine slide?", "choices": ["Source, sink, working substance, insulating stand", "Spark plug, piston, crankshaft, exhaust valve", "Gas compressor, mixing chamber, expander", "Fuel injector, turbocharger, cylinder bore, flywheel"], "a": 2, "note": "The Brayton component slide lists a gas compressor, mixing chamber, and expander."}, {"q": "In the Brayton process, what happens first to fresh air?", "choices": ["It is burned at constant volume", "It is exhausted directly from the turbine", "It contacts the cold reservoir for isothermal compression", "It is drawn into the compressor, where pressure and temperature are raised"], "a": 3, "note": "The process slide begins with fresh air drawn into the compressor, where pressure and temperature rise."}, {"q": "Brayton process 2-3 is tricky because combustion occurs while the chamber is open to flow. What is the idealized process?", "choices": ["Constant-pressure heat addition", "Constant-volume heat addition", "Constant-temperature heat rejection", "No-heat-transfer expansion"], "a": 0, "note": "The combustion chamber heats compressed air at constant pressure because flow enters and leaves the chamber."}, {"q": "During Brayton process 3-4, some turbine work is used to:", "choices": ["Open the exhaust valve", "Drive the compressor", "Move the piston to top dead center", "Heat the source reservoir"], "a": 1, "note": "The slide states some turbine work drives the compressor."}, {"q": "Brayton process 4-1 in the open-cycle slide is best read as:", "choices": ["Constant-volume heat rejection inside a cylinder", "Isothermal compression against the sink", "Constant-pressure heat rejection to the atmosphere", "Adiabatic compression in the compressor"], "a": 2, "note": "The Brayton slide calls 4-1 an isobaric process: constant-pressure heat rejection in the atmosphere."}, {"q": "Which statement correctly distinguishes open and closed Brayton cycles?", "choices": ["Open Brayton recirculates the working medium; closed Brayton exhausts it", "Open Brayton uses pistons; closed Brayton uses turbines", "Open Brayton has constant-volume heat addition; closed Brayton has constant pressure", "Open Brayton discharges gases to atmosphere; closed Brayton recirculates the working medium"], "a": 3, "note": "The final slide states open Brayton discharges gases directly to the atmosphere, while closed Brayton recirculates the working medium."}, {"q": "Which pair both use constant-pressure heat addition in their ideal-cycle descriptions from these decks?", "choices": ["Diesel and Brayton", "Otto and Diesel", "Carnot and Otto", "Carnot and Brayton"], "a": 0, "note": "Diesel 2-3 and Brayton 2-3 are both idealized as constant-pressure heat addition."}, {"q": "Which pair both include constant-volume heat rejection in the ideal descriptions used in the decks?", "choices": ["Diesel and Brayton", "Otto and Diesel", "Carnot and Brayton", "Brayton and Otto only through the compressor"], "a": 1, "note": "Otto phase 5-6 and Diesel process 4-1 are constant-volume heat-rejection steps."}, {"q": "A graph segment on a P-V diagram is vertical. Which process label should make you suspicious of a mismatch?", "choices": ["Isochoric", "Constant volume", "Isobaric", "Volume unchanged"], "a": 2, "note": "On a P-V diagram, a vertical line means volume is fixed. Isobaric means pressure is fixed and is often drawn horizontally."}, {"q": "Which label means no heat crosses the system boundary?", "choices": ["Isothermal", "Isochoric", "Isobaric", "Adiabatic"], "a": 3, "note": "Adiabatic means no heat transfer. If the process is reversible too, it is isentropic."}, {"q": "Which label means volume stays constant, even if pressure changes sharply?", "choices": ["Isochoric", "Isobaric", "Isentropic", "Isothermal"], "a": 0, "note": "Isochoric means constant volume. The Otto ignition and heat rejection phases use this idea."}, {"q": "Which historical pairing also appears in the decks?", "choices": ["Rudolf Diesel built the first four-stroke engine in 1876", "Sadi Carnot proposed the Carnot cycle in 1824", "Nikolaus Otto invented the gas turbine cycle", "George Brayton created the compression-ignition engine"], "a": 1, "note": "The Carnot history slide states Sadi Carnot proposed the Carnot idea in 1824."}, {"q": "Which process is not one of the four listed Carnot thermodynamic processes in PPT 8?", "choices": ["Isothermal expansion", "Adiabatic expansion", "Constant-pressure heat addition", "Adiabatic compression"], "a": 2, "note": "Constant-pressure heat addition belongs to Diesel and Brayton discussions, not the Carnot four-process list."}, {"q": "Which statement is the most precise comparison of Otto and Diesel heat addition?", "choices": ["Otto and Diesel both add heat at constant pressure", "Otto adds heat isothermally; Diesel adds heat adiabatically", "Otto rejects heat at constant pressure; Diesel rejects heat at constant temperature", "Otto adds heat at constant volume; Diesel adds heat at constant pressure"], "a": 3, "note": "Otto ignition is constant-volume heat addition; Diesel controlled combustion is idealized as constant-pressure heat addition."}, {"q": "Which statement is the most precise comparison of Diesel and Brayton heat rejection in these decks?", "choices": ["Diesel rejects heat at constant volume; Brayton rejects heat at constant pressure", "Both reject heat at constant volume", "Diesel rejects heat at constant pressure; Brayton rejects heat at constant volume", "Neither cycle includes heat rejection"], "a": 0, "note": "Diesel 4-1 is constant-volume heat rejection, while Brayton 4-1 is constant-pressure heat rejection."}, {"q": "A process is described as reversible adiabatic. Which term can be used as the shorthand in these cycle slides?", "choices": ["Isochoric", "Isentropic", "Isobaric", "Isothermal"], "a": 1, "note": "The Brayton introduction equates reversible adiabatic processes with isentropic processes."}, {"q": "Which detail about the Diesel injector is easy to miss in the compression-ignition slide?", "choices": ["It replaces the need for charge air", "It cools the air below ignition temperature", "It sprays atomized fuel after the air has reached high pressure and temperature", "It operates during Brayton heat rejection"], "a": 2, "note": "The slide says compressed air reaches high pressure/temperature and the injector sprays atomized fuel so combustion can occur."}, {"q": "In the Brayton process slide, the electrical-current detail appears after which chain of events?", "choices": ["Piston reaches top dead center, spark plug fires", "Source absorbs Q2 from the sink", "Exhaust gases recirculate in the open cycle", "Turbine blade spins, turning a shaft inside a magnetic coil"], "a": 3, "note": "The slide explains that expansion spins turbine blades, the shaft rotates inside a magnetic coil, and electrical current is produced."}, {"q": "Which statement is false if you follow the slide wording carefully?", "choices": ["Brayton open-cycle exhaust gases are recirculated", "Diesel combustion is replaced by heat addition to air in the air-standard model", "Otto heat addition represents ignition while the piston is at top dead center", "Carnot assumes no friction and no pressure drops"], "a": 0, "note": "The Brayton process slide states that exhaust gases leaving the turbine in the open cycle are not recirculated."}, {"q": "Which answer best separates process area from cycle area on a P-V diagram?", "choices": ["Area under every process curve always equals zero", "Area under a process curve gives boundary work for that process; area enclosed by a complete cycle gives net work", "The enclosed area is only heat rejected", "Vertical constant-volume lines create all net work alone"], "a": 1, "note": "The Diesel slide notes compression work under the P-V curve, while the Otto slide says net cycle work is the enclosed area."}];
 let userAnswers = new Array(questions.length).fill(null);
 
-function buildQuiz(){
+function escapeHtml(text){
+  return String(text)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;')
+    .replace(/'/g,'&#039;');
+}
+
+function renderQuiz(){
   const container = document.getElementById('quizContainer');
   container.innerHTML = '';
   questions.forEach((item,i)=>{
     const div = document.createElement('div');
     div.className = 'quiz-q';
-    div.id = 'q'+i;
-    const order = shuffledIndexes(item.choices.length);
-    let choicesHTML = '';
-    order.forEach((choiceIndex, displayIndex)=>{
-      const c = item.choices[choiceIndex];
-      choicesHTML += `<button class="choice" data-choice-index="${choiceIndex}" onclick="selectAnswer(${i},${choiceIndex})">${String.fromCharCode(65+displayIndex)}. ${escapeHTML(c)}</button>`;
-    });
+    const choices = item.choices.map((choice,idx)=>
+      `<button class="choice" onclick="selectAnswer(${i},${idx},this)">${String.fromCharCode(65+idx)}. ${escapeHtml(choice)}</button>`
+    ).join('');
     div.innerHTML = `<div class="qnum">Question ${i+1} of ${questions.length}</div>
-      <div class="qtext">${escapeHTML(item.q)}</div>
-      ${choicesHTML}
-      <div class="explain" id="explain${i}"></div>`;
+      <div class="qtext">${escapeHtml(item.q)}</div>
+      ${choices}
+      <div class="explain" id="explain-${i}"></div>`;
     container.appendChild(div);
   });
+  updateScore();
 }
 
-function selectAnswer(qIndex,choiceIndex){
-  if(userAnswers[qIndex] !== null) return; // already answered
+function selectAnswer(qIndex, choiceIndex, btn){
+  if(userAnswers[qIndex] !== null) return;
   userAnswers[qIndex] = choiceIndex;
-  const qDiv = document.getElementById('q'+qIndex);
-  const buttons = qDiv.querySelectorAll('.choice');
-  buttons.forEach((btn)=>{
-    const actualIndex = Number(btn.dataset.choiceIndex);
-    btn.disabled = true;
-    if(actualIndex === questions[qIndex].a){
-      btn.classList.add('correct');
-    } else if(actualIndex === choiceIndex){
-      btn.classList.add('incorrect');
-    }
+  const parent = btn.parentElement;
+  parent.querySelectorAll('.choice').forEach((button,idx)=>{
+    button.disabled = true;
+    if(idx === questions[qIndex].a) button.classList.add('correct');
+    if(idx === choiceIndex && idx !== questions[qIndex].a) button.classList.add('incorrect');
   });
-  const explainDiv = document.getElementById('explain'+qIndex);
+  const explain = document.getElementById('explain-' + qIndex);
   const marker = choiceIndex === questions[qIndex].a ? 'Correct - ' : 'Incorrect - ';
-  explainDiv.textContent = marker + questions[qIndex].note;
-  explainDiv.classList.add('show');
+  explain.textContent = marker + questions[qIndex].note;
+  explain.classList.add('show');
   updateScore();
 }
 
 function updateScore(){
-  let answered = userAnswers.filter(a=>a!==null).length;
   let correct = 0;
-  userAnswers.forEach((a,i)=>{ if(a===questions[i].a) correct++; });
-  document.getElementById('scoreText').textContent = `Score: ${correct} / ${questions.length}`;
+  userAnswers.forEach((answer,i)=>{ if(answer === questions[i].a) correct++; });
+  const answered = userAnswers.filter(answer=>answer !== null).length;
   const pct = questions.length ? Math.round((correct/questions.length)*100) : 0;
-  document.getElementById('scorePct').textContent = pct + '%';
-  document.getElementById('barFill').style.width = (answered ? Math.round((correct/answered)*100) : 0) + '%';
+  document.getElementById('scoreText').textContent = `Score: ${correct} / ${questions.length}`;
+  document.getElementById('scorePct').textContent = `${pct}%`;
+  document.getElementById('barFill').style.width = pct + '%';
+  document.getElementById('quizTabBtn').textContent = `QUIZ (${questions.length} ITEMS)`;
+  return {correct, answered, pct};
 }
 
 function checkAllAnswered(){
-  let answered = userAnswers.filter(a=>a!==null).length;
-  let correct = 0;
-  userAnswers.forEach((a,i)=>{ if(a===questions[i].a) correct++; });
   const banner = document.getElementById('resultsBanner');
-  const pct = Math.round((correct/questions.length)*100);
-  if(answered < questions.length){
-    banner.style.borderColor = 'var(--red)';
-    banner.style.color = 'var(--red)';
-    banner.textContent = `You've answered ${answered} of ${questions.length} questions. Answer all items to see your final result.`;
-  } else {
-    banner.style.borderColor = pct>=75 ? 'var(--green)' : 'var(--red)';
-    banner.style.color = pct>=75 ? 'var(--green)' : 'var(--red)';
-    banner.textContent = `FINAL SCORE: ${correct} / ${questions.length} (${pct}%) — ${pct>=75 ? 'Solid! Skim the missed items once more.' : 'Review the missed sections before your exam.'}`;
-  }
+  const result = updateScore();
   banner.classList.add('show');
-  banner.scrollIntoView({behavior:'smooth', block:'start'});
+  if(result.answered < questions.length){
+    banner.textContent = `You've answered ${result.answered} of ${questions.length} questions. Answer all items to see your final result.`;
+  } else {
+    banner.textContent = `FINAL SCORE: ${result.correct} / ${questions.length} (${result.pct}%) - ${result.pct>=75 ? 'Good. Review only your missed details.' : 'Review the missed sections before the exam.'}`;
+  }
 }
 
 function resetQuiz(){
   userAnswers = new Array(questions.length).fill(null);
   document.getElementById('resultsBanner').classList.remove('show');
-  buildQuiz();
-  updateScore();
-  document.getElementById('quiz').scrollTop = 0;
+  document.getElementById('resultsBanner').textContent = '';
+  renderQuiz();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -1416,22 +1359,20 @@ function switchTab(tab){
   document.querySelectorAll('.tab-btn').forEach(el=>el.classList.remove('active'));
   document.getElementById(tab).classList.add('active');
   event.currentTarget.classList.add('active');
+  if(tab === 'quiz') updateScore();
 }
 
-function toggleSection(headEl){
-  headEl.parentElement.classList.toggle('collapsed');
+function toggleSection(head){
+  head.parentElement.classList.toggle('collapsed');
 }
+
 function toggleAll(expand){
-  document.querySelectorAll('.section').forEach(sec=>{
-    if(expand) sec.classList.remove('collapsed');
-    else sec.classList.add('collapsed');
+  document.querySelectorAll('#reviewer .section').forEach(section=>{
+    section.classList.toggle('collapsed', !expand);
   });
 }
 
-document.getElementById('quizTabBtn').textContent = 'QUIZ (' + questions.length + ' ITEMS)';
-buildQuiz();
-updateScore();
+renderQuiz();
 </script>
-
 </body>
 </html>
