@@ -63,7 +63,7 @@ header p{
   background:var(--black);
   color:var(--white);
 }
-.tab-content{display:none;max-width:900px;margin:0 auto;padding:18px 16px 60px;}
+.tab-content{display:none;max-width:900px;margin:0 auto;padding:18px 16px 60px;overflow-wrap:break-word;}
 .tab-content.active{display:block;}
 .module-title{
   background:var(--black);
@@ -94,13 +94,13 @@ header p{
 .section.collapsed .section-head{border-bottom:none;}
 .section.collapsed .section-body{display:none;}
 .section.collapsed .arrow{transform:rotate(-90deg);}
-.section-body{padding:12px 14px;font-size:0.95rem;}
+.section-body{padding:12px 14px;font-size:0.95rem;overflow-x:auto;}
 .section-body ul{margin:6px 0;padding-left:20px;}
 .section-body li{margin-bottom:6px;}
 .section-body table{width:100%;border-collapse:collapse;margin:8px 0;font-size:0.9rem;}
 .section-body th,.section-body td{border:1px solid var(--black);padding:6px 8px;text-align:left;vertical-align:top;}
 .section-body th{background:var(--black);color:var(--white);}
-.key{font-weight:700;background:#fff3cd;padding:0 3px;border:1px solid #e6c200;border-radius:2px;}
+.key{font-weight:700;background:#fff3cd;padding:0 3px;border:1px solid #e6c200;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone;}
 .callout{
   border:2px solid var(--red);
   background:var(--red-bg);
@@ -170,13 +170,8 @@ header p{
   overflow:hidden;
   background:var(--white);
 }
-.review-media img{
-  display:block;
-  width:100%;
-  max-height:300px;
-  object-fit:contain;
-  background:var(--white);
-}
+.review-media .illustration{background:var(--white);}
+.diagram-svg{display:block;width:100%;height:auto;background:var(--white);}
 .review-media figcaption{
   border-top:1px solid var(--grey-border);
   padding:7px 9px;
@@ -185,36 +180,11 @@ header p{
 }
 .media-row{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
   gap:10px;
   margin-top:10px;
 }
 .media-row .review-media{margin-top:0;}
-.source-gallery{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
-  gap:10px;
-}
-.source-slide-card{
-  margin:0;
-  border:1px solid var(--grey-border);
-  border-radius:4px;
-  overflow:hidden;
-  background:var(--white);
-}
-.source-slide-card img{
-  width:100%;
-  display:block;
-  max-height:140px;
-  object-fit:contain;
-  background:var(--white);
-}
-.source-slide-card figcaption{
-  border-top:1px solid var(--grey-border);
-  padding:6px 7px;
-  font-size:0.72rem;
-  color:#333333;
-}
 .choice{
   display:block;
   width:100%;
@@ -272,15 +242,25 @@ header p{
 }
 .results-banner.show{display:block;}
 @media(max-width:640px){
+  header{padding:18px 12px;}
+  header h1{font-size:1.25rem;}
+  header p{font-size:0.78rem;}
   .tab-btn{font-size:0.9rem;padding:12px 8px;}
+  .tab-content{padding:14px 10px 48px;}
+  .module-title{font-size:1.02rem;padding:9px 10px;margin:20px 0 10px;}
+  .section-head{padding:10px;font-size:0.93rem;}
+  .section-body{padding:10px;font-size:0.9rem;}
   .score-bar{top:49px;font-size:0.85rem;padding:8px;}
   .section-body table{font-size:0.82rem;}
+  .media-row{grid-template-columns:1fr;gap:8px;}
+  .review-media{margin-top:8px;}
+  .diagram-svg{max-height:220px;}
 }
 @media print{
   .tabs,.expand-all-bar,.score-bar,.quiz-controls{display:none;}
   .tab-content{display:block;max-width:none;padding:8px;}
   .section.collapsed .section-body{display:block;}
-  .section,.quiz-q,.review-media,.source-slide-card{break-inside:avoid;}
+  .section,.quiz-q,.review-media{break-inside:avoid;}
 }
 </style>
 </head>
@@ -303,6 +283,25 @@ header p{
   <button onclick="toggleAll(false)">Collapse All</button>
 </div>
 
+<div class="module-title">NAMES &amp; CONTRIBUTIONS — QUICK ID GUIDE</div>
+
+
+<div class="section">
+  <div class="section-head" onclick="toggleSection(this)">A. People Behind the Cycles <span class="arrow">▼</span></div>
+  <div class="section-body">
+    <table><tr><th>Name</th><th>Date(s)</th><th>Contribution</th></tr><tr><td>Nicolas Leonard Sadi Carnot</td><td>1824</td><td>Proposed the Carnot cycle. The slides identify him as a French engineer, founder of thermodynamics, and one of the first to recognize the relationship between work and heat.</td></tr>
+<tr><td>Nikolaus August Otto</td><td>1876</td><td>Built the first working four-stroke engine. The slides describe it as a stationary engine using a coal gas-air mixture for fuel.</td></tr>
+<tr><td>Rudolf Christian Karl Diesel</td><td>18 March 1858 - 29 September 1913</td><td>German inventor and mechanical engineer famous for the invention of the Diesel engine. The Diesel cycle is tied to compression-ignition reciprocating engines.</td></tr>
+<tr><td>George Brayton</td><td>No specific date stated in the slide</td><td>Designed the first continuous-ignition combustion engine, Brayton's Ready Motor. The continuous-combustion process became a basis for gas-turbine development.</td></tr></table><ul>
+      <li><span class="key">Carnot</span>: proposed the ideal reversible heat-engine cycle.</li>
+      <li><span class="key">Otto</span>: built the first working four-stroke engine.</li>
+      <li><span class="key">Diesel</span>: invented the Diesel engine; tied to compression ignition.</li>
+      <li><span class="key">Brayton</span>: created the continuous-combustion engine basis for gas turbines.</li>
+    </ul>
+  </div>
+</div>
+
+
 <div class="module-title">PPT 8 — CARNOT CYCLE &amp; OTTO CYCLE</div>
 
 
@@ -316,13 +315,15 @@ header p{
       <li>Use this module as your base for distinguishing <span class="key">reversible heat-engine theory</span> from <span class="key">spark-ignition piston-engine theory</span>.</li>
     </ul><div class="media-row">
     <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-02.png" alt="PPT 8 title slide: Carnot cycle and Otto cycle." loading="lazy">
-      <figcaption>PPT 8 title slide: Carnot cycle and Otto cycle.</figcaption>
-    </figure>
-    
-
-    <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-14.png" alt="PPT 8 list of Carnot thermodynamic processes." loading="lazy">
+      <div class="illustration">
+<svg class="diagram-svg" viewBox="0 0 520 300" role="img" aria-label="PPT 8 list of Carnot thermodynamic processes.">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs>
+  <rect x="8" y="8" width="504" height="284" rx="8" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="260" y="58" text-anchor="middle" font-size="22" font-weight="800" fill="#111">PPT 8 list of Carnot thermodynamic processes.</text>
+  <path d="M138.0 151 H134.0" fill="none" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/><path d="M238.0 151 H234.0" fill="none" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/><path d="M338.0 151 H334.0" fill="none" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="42.0" y="122" width="92" height="58" rx="6" fill="#f2f2f2" stroke="#111" stroke-width="2"/><text x="88.0" y="146" text-anchor="middle" font-size="13" font-weight="800" fill="#111">1</text><text x="88.0" y="166" text-anchor="middle" font-size="11" font-weight="650" fill="#333">Compress</text><rect x="142.0" y="122" width="92" height="58" rx="6" fill="#f2f2f2" stroke="#111" stroke-width="2"/><text x="188.0" y="146" text-anchor="middle" font-size="13" font-weight="800" fill="#111">2</text><text x="188.0" y="166" text-anchor="middle" font-size="11" font-weight="650" fill="#333">Add heat</text><rect x="242.0" y="122" width="92" height="58" rx="6" fill="#f2f2f2" stroke="#111" stroke-width="2"/><text x="288.0" y="146" text-anchor="middle" font-size="13" font-weight="800" fill="#111">3</text><text x="288.0" y="166" text-anchor="middle" font-size="11" font-weight="650" fill="#333">Expand</text><rect x="342.0" y="122" width="92" height="58" rx="6" fill="#f2f2f2" stroke="#111" stroke-width="2"/><text x="388.0" y="146" text-anchor="middle" font-size="13" font-weight="800" fill="#111">4</text><text x="388.0" y="166" text-anchor="middle" font-size="11" font-weight="650" fill="#333">Reject heat</text>
+</svg>
+</div>
       <figcaption>PPT 8 list of Carnot thermodynamic processes.</figcaption>
     </figure>
     </div>
@@ -342,18 +343,7 @@ header p{
       <li>Proposed by <span class="key">Nicolas Leonard Sadi Carnot</span> in <span class="key">1824</span>.</li>
       <li>Sadi Carnot is identified as a <span class="key">French engineer</span>, founder of thermodynamics, and among the first to recognize the relationship between work and heat.</li>
       <li>Common assumptions: isothermal expansion/compression are <span class="key">quasi-equilibrium</span>; no heat losses in pipes/components; no friction; no pressure drops; kinetic and potential energy changes are negligible.</li>
-    </ul><div class="media-row">
-    <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-04.png" alt="Carnot introduction slide." loading="lazy">
-      <figcaption>Carnot introduction slide.</figcaption>
-    </figure>
-    
-
-    <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-06.png" alt="Common assumptions of the Carnot cycle." loading="lazy">
-      <figcaption>Common assumptions of the Carnot cycle.</figcaption>
-    </figure>
-    </div>
+    </ul>
   </div>
 </div>
 
@@ -370,13 +360,49 @@ header p{
       <li><span class="key">Insulating stand</span>: insulates the working substance from thermal contact with surroundings and is used for adiabatic processes.</li>
     </ul><div class="media-row">
     <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-11.png" alt="Heat engine diagram with source, sink, heat, and work terms." loading="lazy">
+      <div class="illustration">
+<svg class="diagram-svg" viewBox="0 0 520 300" role="img" aria-label="Heat engine with source, sink, and work output">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs>
+  <rect x="8" y="8" width="504" height="284" rx="8" fill="#fff" stroke="#111" stroke-width="2"/>
+  <rect x="160" y="36" width="200" height="48" rx="4" fill="#fdecea" stroke="#111" stroke-width="2"/>
+  <text x="260" y="66" text-anchor="middle" font-size="17" font-weight="800">Hot reservoir / Source</text>
+  <circle cx="260" cy="150" r="48" fill="#f2f2f2" stroke="#111" stroke-width="2"/>
+  <text x="260" y="146" text-anchor="middle" font-size="16" font-weight="800">Heat</text>
+  <text x="260" y="166" text-anchor="middle" font-size="16" font-weight="800">Engine</text>
+  <rect x="160" y="224" width="200" height="48" rx="4" fill="#eafaf1" stroke="#111" stroke-width="2"/>
+  <text x="260" y="254" text-anchor="middle" font-size="17" font-weight="800">Cold reservoir / Sink</text>
+  <path d="M260 86 V105" stroke="#111" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="292" y="105" font-size="15" font-weight="800">Qin</text>
+  <path d="M260 198 V219" stroke="#111" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="292" y="218" font-size="15" font-weight="800">Qout</text>
+  <path d="M310 150 H430" stroke="#111" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="374" y="138" text-anchor="middle" font-size="15" font-weight="800">Work output</text>
+</svg>
+</div>
       <figcaption>Heat engine diagram with source, sink, heat, and work terms.</figcaption>
     </figure>
     
 
     <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-12.png" alt="Heat source and heat sink diagram." loading="lazy">
+      <div class="illustration">
+<svg class="diagram-svg" viewBox="0 0 520 300" role="img" aria-label="Heat engine with source, sink, and work output">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs>
+  <rect x="8" y="8" width="504" height="284" rx="8" fill="#fff" stroke="#111" stroke-width="2"/>
+  <rect x="160" y="36" width="200" height="48" rx="4" fill="#fdecea" stroke="#111" stroke-width="2"/>
+  <text x="260" y="66" text-anchor="middle" font-size="17" font-weight="800">Hot reservoir / Source</text>
+  <circle cx="260" cy="150" r="48" fill="#f2f2f2" stroke="#111" stroke-width="2"/>
+  <text x="260" y="146" text-anchor="middle" font-size="16" font-weight="800">Heat</text>
+  <text x="260" y="166" text-anchor="middle" font-size="16" font-weight="800">Engine</text>
+  <rect x="160" y="224" width="200" height="48" rx="4" fill="#eafaf1" stroke="#111" stroke-width="2"/>
+  <text x="260" y="254" text-anchor="middle" font-size="17" font-weight="800">Cold reservoir / Sink</text>
+  <path d="M260 86 V105" stroke="#111" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="292" y="105" font-size="15" font-weight="800">Qin</text>
+  <path d="M260 198 V219" stroke="#111" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="292" y="218" font-size="15" font-weight="800">Qout</text>
+  <path d="M310 150 H430" stroke="#111" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="374" y="138" text-anchor="middle" font-size="15" font-weight="800">Work output</text>
+</svg>
+</div>
       <figcaption>Heat source and heat sink diagram.</figcaption>
     </figure>
     </div>
@@ -393,25 +419,85 @@ header p{
 <tr><td>Isothermal compression</td><td>Cylinder contacts the sink; piston moves inward; gas is compressed at constant temperature; excess heat Q2 flows to the sink.</td><td>CD</td><td>Volume decreases, pressure increases, temperature stays constant.</td></tr>
 <tr><td>Adiabatic compression</td><td>Cylinder contacts the insulating stand; piston moves inward; no heat enters or leaves.</td><td>DA</td><td>Volume decreases, pressure increases, temperature rises from T2 to T1.</td></tr></table><div class="media-row">
     <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-17.png" alt="Isothermal expansion P-V diagram." loading="lazy">
+      <div class="illustration">
+<svg class="diagram-svg" viewBox="0 0 520 300" role="img" aria-label="Isothermal expansion P-V diagram.">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs>
+  <rect x="8" y="8" width="504" height="284" rx="8" fill="#fff" stroke="#111" stroke-width="2"/>
+  <path d="M78 248 V48 M78 248 H462" fill="none" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="62" y="55" font-size="18" font-weight="800">P</text><text x="452" y="270" font-size="18" font-weight="800">V</text>
+  <path d="M145 72 C205 86 275 102 350 118" fill="none" stroke="#c0392b" stroke-width="4"/>
+  <path d="M350 118 C384 158 402 196 422 230" fill="none" stroke="#777" stroke-width="2"/>
+  <path d="M422 230 C330 210 245 194 168 176" fill="none" stroke="#777" stroke-width="2"/>
+  <path d="M168 176 C148 138 137 101 145 72" fill="none" stroke="#777" stroke-width="2"/>
+  <circle cx="145" cy="72" r="6" fill="#111"/><circle cx="350" cy="118" r="6" fill="#111"/><circle cx="422" cy="230" r="6" fill="#111"/><circle cx="168" cy="176" r="6" fill="#111"/>
+  <text x="128" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#111">A</text> <text x="368" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#111">B</text> <text x="440" y="232" text-anchor="middle" font-size="13" font-weight="700" fill="#111">C</text> <text x="150" y="180" text-anchor="middle" font-size="13" font-weight="700" fill="#111">D</text>
+  <text x="260" y="40" text-anchor="middle" font-size="21" font-weight="800">Isothermal expansion P-V diagram.</text>
+  <text x="260" y="282" text-anchor="middle" font-size="15" font-weight="800">AB isothermal expansion</text>
+</svg>
+</div>
       <figcaption>Isothermal expansion P-V diagram.</figcaption>
     </figure>
     
 
     <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-19.png" alt="Adiabatic expansion P-V diagram." loading="lazy">
+      <div class="illustration">
+<svg class="diagram-svg" viewBox="0 0 520 300" role="img" aria-label="Adiabatic expansion P-V diagram.">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs>
+  <rect x="8" y="8" width="504" height="284" rx="8" fill="#fff" stroke="#111" stroke-width="2"/>
+  <path d="M78 248 V48 M78 248 H462" fill="none" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="62" y="55" font-size="18" font-weight="800">P</text><text x="452" y="270" font-size="18" font-weight="800">V</text>
+  <path d="M145 72 C205 86 275 102 350 118" fill="none" stroke="#777" stroke-width="2"/>
+  <path d="M350 118 C384 158 402 196 422 230" fill="none" stroke="#1e8449" stroke-width="4"/>
+  <path d="M422 230 C330 210 245 194 168 176" fill="none" stroke="#777" stroke-width="2"/>
+  <path d="M168 176 C148 138 137 101 145 72" fill="none" stroke="#777" stroke-width="2"/>
+  <circle cx="145" cy="72" r="6" fill="#111"/><circle cx="350" cy="118" r="6" fill="#111"/><circle cx="422" cy="230" r="6" fill="#111"/><circle cx="168" cy="176" r="6" fill="#111"/>
+  <text x="128" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#111">A</text> <text x="368" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#111">B</text> <text x="440" y="232" text-anchor="middle" font-size="13" font-weight="700" fill="#111">C</text> <text x="150" y="180" text-anchor="middle" font-size="13" font-weight="700" fill="#111">D</text>
+  <text x="260" y="40" text-anchor="middle" font-size="21" font-weight="800">Adiabatic expansion P-V diagram.</text>
+  <text x="260" y="282" text-anchor="middle" font-size="15" font-weight="800">BC adiabatic expansion</text>
+</svg>
+</div>
       <figcaption>Adiabatic expansion P-V diagram.</figcaption>
     </figure>
     
 
     <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-21.png" alt="Isothermal compression P-V diagram." loading="lazy">
+      <div class="illustration">
+<svg class="diagram-svg" viewBox="0 0 520 300" role="img" aria-label="Isothermal compression P-V diagram.">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs>
+  <rect x="8" y="8" width="504" height="284" rx="8" fill="#fff" stroke="#111" stroke-width="2"/>
+  <path d="M78 248 V48 M78 248 H462" fill="none" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="62" y="55" font-size="18" font-weight="800">P</text><text x="452" y="270" font-size="18" font-weight="800">V</text>
+  <path d="M145 72 C205 86 275 102 350 118" fill="none" stroke="#777" stroke-width="2"/>
+  <path d="M350 118 C384 158 402 196 422 230" fill="none" stroke="#777" stroke-width="2"/>
+  <path d="M422 230 C330 210 245 194 168 176" fill="none" stroke="#c0392b" stroke-width="4"/>
+  <path d="M168 176 C148 138 137 101 145 72" fill="none" stroke="#777" stroke-width="2"/>
+  <circle cx="145" cy="72" r="6" fill="#111"/><circle cx="350" cy="118" r="6" fill="#111"/><circle cx="422" cy="230" r="6" fill="#111"/><circle cx="168" cy="176" r="6" fill="#111"/>
+  <text x="128" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#111">A</text> <text x="368" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#111">B</text> <text x="440" y="232" text-anchor="middle" font-size="13" font-weight="700" fill="#111">C</text> <text x="150" y="180" text-anchor="middle" font-size="13" font-weight="700" fill="#111">D</text>
+  <text x="260" y="40" text-anchor="middle" font-size="21" font-weight="800">Isothermal compression P-V diagram.</text>
+  <text x="260" y="282" text-anchor="middle" font-size="15" font-weight="800">CD isothermal compression</text>
+</svg>
+</div>
       <figcaption>Isothermal compression P-V diagram.</figcaption>
     </figure>
     
 
     <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-23.png" alt="Adiabatic compression P-V diagram." loading="lazy">
+      <div class="illustration">
+<svg class="diagram-svg" viewBox="0 0 520 300" role="img" aria-label="Adiabatic compression P-V diagram.">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs>
+  <rect x="8" y="8" width="504" height="284" rx="8" fill="#fff" stroke="#111" stroke-width="2"/>
+  <path d="M78 248 V48 M78 248 H462" fill="none" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="62" y="55" font-size="18" font-weight="800">P</text><text x="452" y="270" font-size="18" font-weight="800">V</text>
+  <path d="M145 72 C205 86 275 102 350 118" fill="none" stroke="#777" stroke-width="2"/>
+  <path d="M350 118 C384 158 402 196 422 230" fill="none" stroke="#777" stroke-width="2"/>
+  <path d="M422 230 C330 210 245 194 168 176" fill="none" stroke="#777" stroke-width="2"/>
+  <path d="M168 176 C148 138 137 101 145 72" fill="none" stroke="#1e8449" stroke-width="4"/>
+  <circle cx="145" cy="72" r="6" fill="#111"/><circle cx="350" cy="118" r="6" fill="#111"/><circle cx="422" cy="230" r="6" fill="#111"/><circle cx="168" cy="176" r="6" fill="#111"/>
+  <text x="128" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#111">A</text> <text x="368" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#111">B</text> <text x="440" y="232" text-anchor="middle" font-size="13" font-weight="700" fill="#111">C</text> <text x="150" y="180" text-anchor="middle" font-size="13" font-weight="700" fill="#111">D</text>
+  <text x="260" y="40" text-anchor="middle" font-size="21" font-weight="800">Adiabatic compression P-V diagram.</text>
+  <text x="260" y="282" text-anchor="middle" font-size="15" font-weight="800">DA adiabatic compression</text>
+</svg>
+</div>
       <figcaption>Adiabatic compression P-V diagram.</figcaption>
     </figure>
     </div>
@@ -431,13 +517,43 @@ header p{
       <li>The insulating stand belongs to the adiabatic steps, not the isothermal source/sink steps.</li>
     </ul><div class="media-row">
     <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-24.png" alt="Carnot cycle P-V diagram." loading="lazy">
+      <div class="illustration">
+<svg class="diagram-svg" viewBox="0 0 520 300" role="img" aria-label="Carnot cycle P-V diagram.">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs>
+  <rect x="8" y="8" width="504" height="284" rx="8" fill="#fff" stroke="#111" stroke-width="2"/>
+  <path d="M78 248 V48 M78 248 H462" fill="none" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="62" y="55" font-size="18" font-weight="800">P</text><text x="452" y="270" font-size="18" font-weight="800">V</text>
+  <path d="M145 72 C205 86 275 102 350 118" fill="none" stroke="#111" stroke-width="4"/>
+  <path d="M350 118 C384 158 402 196 422 230" fill="none" stroke="#111" stroke-width="4"/>
+  <path d="M422 230 C330 210 245 194 168 176" fill="none" stroke="#111" stroke-width="4"/>
+  <path d="M168 176 C148 138 137 101 145 72" fill="none" stroke="#111" stroke-width="4"/>
+  <circle cx="145" cy="72" r="6" fill="#111"/><circle cx="350" cy="118" r="6" fill="#111"/><circle cx="422" cy="230" r="6" fill="#111"/><circle cx="168" cy="176" r="6" fill="#111"/>
+  <text x="128" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#111">A</text> <text x="368" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#111">B</text> <text x="440" y="232" text-anchor="middle" font-size="13" font-weight="700" fill="#111">C</text> <text x="150" y="180" text-anchor="middle" font-size="13" font-weight="700" fill="#111">D</text>
+  <text x="260" y="40" text-anchor="middle" font-size="21" font-weight="800">Carnot cycle P-V diagram.</text>
+  <text x="260" y="282" text-anchor="middle" font-size="15" font-weight="800">Carnot cycle</text>
+</svg>
+</div>
       <figcaption>Carnot cycle P-V diagram.</figcaption>
     </figure>
     
 
     <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-25.png" alt="Carnot cycle slide with source visual area." loading="lazy">
+      <div class="illustration">
+<svg class="diagram-svg" viewBox="0 0 520 300" role="img" aria-label="Carnot cycle slide with source visual area.">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs>
+  <rect x="8" y="8" width="504" height="284" rx="8" fill="#fff" stroke="#111" stroke-width="2"/>
+  <path d="M78 248 V48 M78 248 H462" fill="none" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="62" y="55" font-size="18" font-weight="800">P</text><text x="452" y="270" font-size="18" font-weight="800">V</text>
+  <path d="M145 72 C205 86 275 102 350 118" fill="none" stroke="#111" stroke-width="4"/>
+  <path d="M350 118 C384 158 402 196 422 230" fill="none" stroke="#111" stroke-width="4"/>
+  <path d="M422 230 C330 210 245 194 168 176" fill="none" stroke="#111" stroke-width="4"/>
+  <path d="M168 176 C148 138 137 101 145 72" fill="none" stroke="#111" stroke-width="4"/>
+  <circle cx="145" cy="72" r="6" fill="#111"/><circle cx="350" cy="118" r="6" fill="#111"/><circle cx="422" cy="230" r="6" fill="#111"/><circle cx="168" cy="176" r="6" fill="#111"/>
+  <text x="128" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#111">A</text> <text x="368" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#111">B</text> <text x="440" y="232" text-anchor="middle" font-size="13" font-weight="700" fill="#111">C</text> <text x="150" y="180" text-anchor="middle" font-size="13" font-weight="700" fill="#111">D</text>
+  <text x="260" y="40" text-anchor="middle" font-size="21" font-weight="800">Carnot cycle slide with source visual area.</text>
+  <text x="260" y="282" text-anchor="middle" font-size="15" font-weight="800">Carnot cycle</text>
+</svg>
+</div>
       <figcaption>Carnot cycle slide with source visual area.</figcaption>
     </figure>
     </div>
@@ -455,18 +571,7 @@ header p{
       <li>In <span class="key">1876</span>, German engineer <span class="key">Nikolaus August Otto</span> built the first working four-stroke engine.</li>
       <li>The slide describes a stationary engine using a <span class="key">coal gas-air mixture</span> for fuel.</li>
       <li>The Otto cycle is one of the most common thermodynamic cycles in automobile engines and is a typical spark-ignition piston-engine cycle.</li>
-    </ul><div class="media-row">
-    <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-27.png" alt="Otto cycle introduction." loading="lazy">
-      <figcaption>Otto cycle introduction.</figcaption>
-    </figure>
-    
-
-    <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-28.png" alt="Otto cycle history." loading="lazy">
-      <figcaption>Otto cycle history.</figcaption>
-    </figure>
-    </div>
+    </ul>
   </div>
 </div>
 
@@ -485,25 +590,89 @@ header p{
       <li>The net work corresponds to the <span class="key">area enclosed by the cycle curve</span>.</li>
     </ul><div class="media-row">
     <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-29.png" alt="Otto isentropic compression." loading="lazy">
+      <div class="illustration">
+<svg class="diagram-svg" viewBox="0 0 520 300" role="img" aria-label="Otto isentropic compression.">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs>
+  <rect x="8" y="8" width="504" height="284" rx="8" fill="#fff" stroke="#111" stroke-width="2"/>
+  <path d="M78 248 V48 M78 248 H462" fill="none" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="260" y="40" text-anchor="middle" font-size="21" font-weight="800">Otto isentropic compression.</text>
+  <path d="M395 222 C330 188 285 146 245 92" fill="none" stroke="#1e8449" stroke-width="4"/>
+  <path d="M245 92 V54" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <path d="M245 54 C285 100 338 152 395 222" fill="none" stroke="#1e8449" stroke-width="2"/>
+  <path d="M395 222 V250" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <text x="218" y="76" font-size="13" font-weight="800">Heat in</text>
+  <text x="405" y="242" font-size="13" font-weight="800">Heat out</text>
+  <text x="318" y="139" font-size="13" font-weight="800">Work out</text>
+  <text x="298" y="210" font-size="13" font-weight="800">Work in</text>
+  <text x="88" y="58" font-size="18" font-weight="800">P</text><text x="452" y="270" font-size="18" font-weight="800">V</text>
+</svg>
+</div>
       <figcaption>Otto isentropic compression.</figcaption>
     </figure>
     
 
     <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-30.png" alt="Otto isochoric ignition phase." loading="lazy">
+      <div class="illustration">
+<svg class="diagram-svg" viewBox="0 0 520 300" role="img" aria-label="Otto isochoric ignition phase.">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs>
+  <rect x="8" y="8" width="504" height="284" rx="8" fill="#fff" stroke="#111" stroke-width="2"/>
+  <path d="M78 248 V48 M78 248 H462" fill="none" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="260" y="40" text-anchor="middle" font-size="21" font-weight="800">Otto isochoric ignition phase.</text>
+  <path d="M395 222 C330 188 285 146 245 92" fill="none" stroke="#1e8449" stroke-width="2"/>
+  <path d="M245 92 V54" fill="none" stroke="#c0392b" stroke-width="4"/>
+  <path d="M245 54 C285 100 338 152 395 222" fill="none" stroke="#1e8449" stroke-width="2"/>
+  <path d="M395 222 V250" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <text x="218" y="76" font-size="13" font-weight="800">Heat in</text>
+  <text x="405" y="242" font-size="13" font-weight="800">Heat out</text>
+  <text x="318" y="139" font-size="13" font-weight="800">Work out</text>
+  <text x="298" y="210" font-size="13" font-weight="800">Work in</text>
+  <text x="88" y="58" font-size="18" font-weight="800">P</text><text x="452" y="270" font-size="18" font-weight="800">V</text>
+</svg>
+</div>
       <figcaption>Otto isochoric ignition phase.</figcaption>
     </figure>
     
 
     <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-31.png" alt="Otto isentropic expansion." loading="lazy">
+      <div class="illustration">
+<svg class="diagram-svg" viewBox="0 0 520 300" role="img" aria-label="Otto isentropic expansion.">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs>
+  <rect x="8" y="8" width="504" height="284" rx="8" fill="#fff" stroke="#111" stroke-width="2"/>
+  <path d="M78 248 V48 M78 248 H462" fill="none" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="260" y="40" text-anchor="middle" font-size="21" font-weight="800">Otto isentropic expansion.</text>
+  <path d="M395 222 C330 188 285 146 245 92" fill="none" stroke="#1e8449" stroke-width="2"/>
+  <path d="M245 92 V54" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <path d="M245 54 C285 100 338 152 395 222" fill="none" stroke="#1e8449" stroke-width="4"/>
+  <path d="M395 222 V250" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <text x="218" y="76" font-size="13" font-weight="800">Heat in</text>
+  <text x="405" y="242" font-size="13" font-weight="800">Heat out</text>
+  <text x="318" y="139" font-size="13" font-weight="800">Work out</text>
+  <text x="298" y="210" font-size="13" font-weight="800">Work in</text>
+  <text x="88" y="58" font-size="18" font-weight="800">P</text><text x="452" y="270" font-size="18" font-weight="800">V</text>
+</svg>
+</div>
       <figcaption>Otto isentropic expansion.</figcaption>
     </figure>
     
 
     <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt8-slide-32.png" alt="Otto isochoric decompression." loading="lazy">
+      <div class="illustration">
+<svg class="diagram-svg" viewBox="0 0 520 300" role="img" aria-label="Otto isochoric decompression.">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs>
+  <rect x="8" y="8" width="504" height="284" rx="8" fill="#fff" stroke="#111" stroke-width="2"/>
+  <path d="M78 248 V48 M78 248 H462" fill="none" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="260" y="40" text-anchor="middle" font-size="21" font-weight="800">Otto isochoric decompression.</text>
+  <path d="M395 222 C330 188 285 146 245 92" fill="none" stroke="#1e8449" stroke-width="2"/>
+  <path d="M245 92 V54" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <path d="M245 54 C285 100 338 152 395 222" fill="none" stroke="#1e8449" stroke-width="2"/>
+  <path d="M395 222 V250" fill="none" stroke="#c0392b" stroke-width="4"/>
+  <text x="218" y="76" font-size="13" font-weight="800">Heat in</text>
+  <text x="405" y="242" font-size="13" font-weight="800">Heat out</text>
+  <text x="318" y="139" font-size="13" font-weight="800">Work out</text>
+  <text x="298" y="210" font-size="13" font-weight="800">Work in</text>
+  <text x="88" y="58" font-size="18" font-weight="800">P</text><text x="452" y="270" font-size="18" font-weight="800">V</text>
+</svg>
+</div>
       <figcaption>Otto isochoric decompression.</figcaption>
     </figure>
     </div>
@@ -542,20 +711,29 @@ header p{
       <li>In the ideal model, combustion is replaced by heat addition to air; exhaust is replaced by heat rejection restoring the air to the initial state.</li>
     </ul><div class="media-row">
     <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-04.png" alt="Diesel cycle introduction." loading="lazy">
-      <figcaption>Diesel cycle introduction.</figcaption>
-    </figure>
-    
-
-    <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-05.png" alt="Port injection and direct injection." loading="lazy">
+      <div class="illustration">
+<svg class="diagram-svg" viewBox="0 0 520 300" role="img" aria-label="Port injection versus direct injection">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#c0392b"/></marker></defs>
+  <rect x="8" y="8" width="504" height="284" rx="8" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="260" y="40" text-anchor="middle" font-size="21" font-weight="800">Fuel Injection Comparison</text>
+  <g transform="translate(50 72)">
+    <text x="90" y="0" text-anchor="middle" font-size="16" font-weight="800">Port Injection</text>
+    <rect x="35" y="34" width="110" height="120" rx="8" fill="#f2f2f2" stroke="#111" stroke-width="2"/>
+    <path d="M8 52 H64" stroke="#111" stroke-width="8"/>
+    <path d="M16 20 L76 76" stroke="#c0392b" stroke-width="4" marker-end="url(#arrow)"/>
+    <circle cx="90" cy="126" r="22" fill="#bbb" stroke="#111"/>
+    <text x="90" y="184" text-anchor="middle" font-size="12" font-weight="700">Fuel mixes before cylinder</text>
+  </g>
+  <g transform="translate(280 72)">
+    <text x="90" y="0" text-anchor="middle" font-size="16" font-weight="800">Direct Injection</text>
+    <rect x="35" y="34" width="110" height="120" rx="8" fill="#f2f2f2" stroke="#111" stroke-width="2"/>
+    <path d="M90 18 V92" stroke="#c0392b" stroke-width="4" marker-end="url(#arrow)"/>
+    <circle cx="90" cy="126" r="22" fill="#bbb" stroke="#111"/>
+    <text x="90" y="184" text-anchor="middle" font-size="12" font-weight="700">Fuel sprays into cylinder</text>
+  </g>
+</svg>
+</div>
       <figcaption>Port injection and direct injection.</figcaption>
-    </figure>
-    
-
-    <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-07.png" alt="Rudolf Diesel history slide." loading="lazy">
-      <figcaption>Rudolf Diesel history slide.</figcaption>
     </figure>
     </div>
   </div>
@@ -571,25 +749,81 @@ header p{
 <tr><td>3-4</td><td>Isentropic expansion</td><td>Power stroke; high-pressure gases force the piston down.</td></tr>
 <tr><td>4-1</td><td>Constant-volume heat rejection</td><td>Ideal process restores the air to the initial state; actual engine exhausts gases and admits fresh air.</td></tr></table><div class="media-row">
     <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-08.png" alt="Diesel cycle process list." loading="lazy">
+      <div class="illustration">
+<svg class="diagram-svg" viewBox="0 0 520 300" role="img" aria-label="Diesel cycle process list.">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs>
+  <rect x="8" y="8" width="504" height="284" rx="8" fill="#fff" stroke="#111" stroke-width="2"/>
+  <path d="M78 248 V48 M78 248 H462" fill="none" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="260" y="40" text-anchor="middle" font-size="21" font-weight="800">Diesel cycle process list.</text>
+  <path d="M398 230 C330 184 280 130 232 82" fill="none" stroke="#1e8449" stroke-width="2"/>
+  <path d="M232 82 H326" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <path d="M326 82 C368 126 401 176 432 230" fill="none" stroke="#1e8449" stroke-width="2"/>
+  <path d="M432 230 V250 H398 V230" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <text x="279" y="74" text-anchor="middle" font-size="13" font-weight="800">Qin at constant P</text>
+  <text x="445" y="242" font-size="13" font-weight="800">Qout</text>
+  <text x="88" y="58" font-size="18" font-weight="800">P</text><text x="452" y="270" font-size="18" font-weight="800">V</text>
+</svg>
+</div>
       <figcaption>Diesel cycle process list.</figcaption>
     </figure>
     
 
     <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-12.png" alt="Compression work W1-2 on P-V curve." loading="lazy">
+      <div class="illustration">
+<svg class="diagram-svg" viewBox="0 0 520 300" role="img" aria-label="Compression work W1-2 on P-V curve.">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs>
+  <rect x="8" y="8" width="504" height="284" rx="8" fill="#fff" stroke="#111" stroke-width="2"/>
+  <path d="M78 248 V48 M78 248 H462" fill="none" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="260" y="40" text-anchor="middle" font-size="21" font-weight="800">Compression work W1-2 on P-V curve.</text>
+  <path d="M398 230 C330 184 280 130 232 82" fill="none" stroke="#1e8449" stroke-width="4"/>
+  <path d="M232 82 H326" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <path d="M326 82 C368 126 401 176 432 230" fill="none" stroke="#1e8449" stroke-width="2"/>
+  <path d="M432 230 V250 H398 V230" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <text x="279" y="74" text-anchor="middle" font-size="13" font-weight="800">Qin at constant P</text>
+  <text x="445" y="242" font-size="13" font-weight="800">Qout</text>
+  <text x="88" y="58" font-size="18" font-weight="800">P</text><text x="452" y="270" font-size="18" font-weight="800">V</text>
+</svg>
+</div>
       <figcaption>Compression work W1-2 on P-V curve.</figcaption>
     </figure>
     
 
     <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-14.png" alt="Diesel heat input Qin at constant pressure." loading="lazy">
+      <div class="illustration">
+<svg class="diagram-svg" viewBox="0 0 520 300" role="img" aria-label="Diesel heat input Qin at constant pressure.">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs>
+  <rect x="8" y="8" width="504" height="284" rx="8" fill="#fff" stroke="#111" stroke-width="2"/>
+  <path d="M78 248 V48 M78 248 H462" fill="none" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="260" y="40" text-anchor="middle" font-size="21" font-weight="800">Diesel heat input Qin at constant pressure.</text>
+  <path d="M398 230 C330 184 280 130 232 82" fill="none" stroke="#1e8449" stroke-width="2"/>
+  <path d="M232 82 H326" fill="none" stroke="#c0392b" stroke-width="4"/>
+  <path d="M326 82 C368 126 401 176 432 230" fill="none" stroke="#1e8449" stroke-width="2"/>
+  <path d="M432 230 V250 H398 V230" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <text x="279" y="74" text-anchor="middle" font-size="13" font-weight="800">Qin at constant P</text>
+  <text x="445" y="242" font-size="13" font-weight="800">Qout</text>
+  <text x="88" y="58" font-size="18" font-weight="800">P</text><text x="452" y="270" font-size="18" font-weight="800">V</text>
+</svg>
+</div>
       <figcaption>Diesel heat input Qin at constant pressure.</figcaption>
     </figure>
     
 
     <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-19.png" alt="Diesel-cycle diagram." loading="lazy">
+      <div class="illustration">
+<svg class="diagram-svg" viewBox="0 0 520 300" role="img" aria-label="Diesel-cycle diagram.">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs>
+  <rect x="8" y="8" width="504" height="284" rx="8" fill="#fff" stroke="#111" stroke-width="2"/>
+  <path d="M78 248 V48 M78 248 H462" fill="none" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="260" y="40" text-anchor="middle" font-size="21" font-weight="800">Diesel-cycle diagram.</text>
+  <path d="M398 230 C330 184 280 130 232 82" fill="none" stroke="#1e8449" stroke-width="2"/>
+  <path d="M232 82 H326" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <path d="M326 82 C368 126 401 176 432 230" fill="none" stroke="#1e8449" stroke-width="2"/>
+  <path d="M432 230 V250 H398 V230" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <text x="279" y="74" text-anchor="middle" font-size="13" font-weight="800">Qin at constant P</text>
+  <text x="445" y="242" font-size="13" font-weight="800">Qout</text>
+  <text x="88" y="58" font-size="18" font-weight="800">P</text><text x="452" y="270" font-size="18" font-weight="800">V</text>
+</svg>
+</div>
       <figcaption>Diesel-cycle diagram.</figcaption>
     </figure>
     </div>
@@ -610,36 +844,7 @@ header p{
       <li>At top dead center, compressed air has high pressure and temperature; the injector sprays atomized fuel to provide combustion.</li>
       <li><span class="key">Power stroke</span>: injected fuel ignites with air, high pressure forces the piston downward, and the crankshaft converts linear motion into rotary motion.</li>
       <li><span class="key">Exhaust stroke</span>: combustion gases are ejected; incomplete exhaust leaves gases that displace new charge air and reduce maximum possible power.</li>
-    </ul><div class="media-row">
-    <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-09.png" alt="Diesel induction stroke." loading="lazy">
-      <figcaption>Diesel induction stroke.</figcaption>
-    </figure>
-    
-
-    <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-11.png" alt="Diesel compression stroke." loading="lazy">
-      <figcaption>Diesel compression stroke.</figcaption>
-    </figure>
-    
-
-    <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-13.png" alt="Compression ignition." loading="lazy">
-      <figcaption>Compression ignition.</figcaption>
-    </figure>
-    
-
-    <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-15.png" alt="Diesel power stroke." loading="lazy">
-      <figcaption>Diesel power stroke.</figcaption>
-    </figure>
-    
-
-    <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-17.png" alt="Diesel exhaust stroke." loading="lazy">
-      <figcaption>Diesel exhaust stroke.</figcaption>
-    </figure>
-    </div>
+    </ul>
   </div>
 </div>
 
@@ -654,18 +859,7 @@ header p{
       <li>Exhaust is replaced by a <span class="key">heat rejection process</span> that restores the air to the initial state.</li>
       <li>Actual Diesel engine: gas is simply exhausted from the cylinder and a fresh charge of air is introduced.</li>
       <li>This is a likely trick question: do not confuse the ideal cycle's process 4-1 with the actual exhaust stroke.</li>
-    </ul><div class="media-row">
-    <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-18.png" alt="Diesel process 4-1 and actual engine note." loading="lazy">
-      <figcaption>Diesel process 4-1 and actual engine note.</figcaption>
-    </figure>
-    
-
-    <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-06.png" alt="Diesel engine illustration from image-only slide." loading="lazy">
-      <figcaption>Diesel engine illustration from image-only slide.</figcaption>
-    </figure>
-    </div>
+    </ul>
   </div>
 </div>
 
@@ -682,25 +876,43 @@ header p{
       <li>A Brayton-type engine consists of three components: <span class="key">gas compressor</span>, <span class="key">mixing chamber</span>, and <span class="key">expander</span>.</li>
     </ul><div class="media-row">
     <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-21.png" alt="Brayton cycle introduction." loading="lazy">
-      <figcaption>Brayton cycle introduction.</figcaption>
-    </figure>
-    
-
-    <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-22.png" alt="George Brayton history." loading="lazy">
-      <figcaption>George Brayton history.</figcaption>
-    </figure>
-    
-
-    <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-23.png" alt="Brayton engine components." loading="lazy">
+      <div class="illustration">
+<svg class="diagram-svg" viewBox="0 0 520 300" role="img" aria-label="Brayton engine components.">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs>
+  <rect x="8" y="8" width="504" height="284" rx="8" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="260" y="38" text-anchor="middle" font-size="21" font-weight="800">Brayton engine components.</text>
+  <path d="M50 150 H470" stroke="#111" stroke-width="4" marker-end="url(#arrow)"/>
+  <rect x="74" y="106" width="90" height="88" rx="8" fill="#eafaf1" stroke="#111" stroke-width="2"/>
+  <polygon points="190,102 262,128 262,172 190,198" fill="#fff3cd" stroke="#111" stroke-width="2"/>
+  <polygon points="298,100 408,128 408,172 298,200" fill="#fdecea" stroke="#111" stroke-width="2"/>
+  <text x="119" y="146" text-anchor="middle" font-size="14" font-weight="800">Compressor</text>
+  <text x="226" y="146" text-anchor="middle" font-size="14" font-weight="800">Combustor</text>
+  <text x="352" y="146" text-anchor="middle" font-size="14" font-weight="800">Turbine</text>
+  <text x="74" y="232" font-size="13" font-weight="800">Air in</text>
+  <text x="392" y="232" font-size="13" font-weight="800">Exhaust / work out</text>
+</svg>
+</div>
       <figcaption>Brayton engine components.</figcaption>
     </figure>
     
 
     <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-24.png" alt="Gas turbine engine." loading="lazy">
+      <div class="illustration">
+<svg class="diagram-svg" viewBox="0 0 520 300" role="img" aria-label="Gas turbine engine.">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs>
+  <rect x="8" y="8" width="504" height="284" rx="8" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="260" y="38" text-anchor="middle" font-size="21" font-weight="800">Gas turbine engine.</text>
+  <path d="M50 150 H470" stroke="#111" stroke-width="4" marker-end="url(#arrow)"/>
+  <rect x="74" y="106" width="90" height="88" rx="8" fill="#eafaf1" stroke="#111" stroke-width="2"/>
+  <polygon points="190,102 262,128 262,172 190,198" fill="#fff3cd" stroke="#111" stroke-width="2"/>
+  <polygon points="298,100 408,128 408,172 298,200" fill="#fdecea" stroke="#111" stroke-width="2"/>
+  <text x="119" y="146" text-anchor="middle" font-size="14" font-weight="800">Compressor</text>
+  <text x="226" y="146" text-anchor="middle" font-size="14" font-weight="800">Combustor</text>
+  <text x="352" y="146" text-anchor="middle" font-size="14" font-weight="800">Turbine</text>
+  <text x="74" y="232" font-size="13" font-weight="800">Air in</text>
+  <text x="392" y="232" font-size="13" font-weight="800">Exhaust / work out</text>
+</svg>
+</div>
       <figcaption>Gas turbine engine.</figcaption>
     </figure>
     </div>
@@ -723,25 +935,82 @@ header p{
       <li>Open-cycle exhaust gases leaving the turbine are <span class="key">not recirculated</span>.</li>
     </ul><div class="media-row">
     <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-25.png" alt="Brayton cycle process explanation." loading="lazy">
+      <div class="illustration">
+<svg class="diagram-svg" viewBox="0 0 520 300" role="img" aria-label="Brayton cycle process explanation.">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs>
+  <rect x="8" y="8" width="504" height="284" rx="8" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="260" y="38" text-anchor="middle" font-size="21" font-weight="800">Brayton cycle process explanation.</text>
+  <path d="M50 150 H470" stroke="#111" stroke-width="4" marker-end="url(#arrow)"/>
+  <rect x="74" y="106" width="90" height="88" rx="8" fill="#eafaf1" stroke="#111" stroke-width="2"/>
+  <polygon points="190,102 262,128 262,172 190,198" fill="#fff3cd" stroke="#111" stroke-width="2"/>
+  <polygon points="298,100 408,128 408,172 298,200" fill="#fdecea" stroke="#111" stroke-width="2"/>
+  <text x="119" y="146" text-anchor="middle" font-size="14" font-weight="800">Compressor</text>
+  <text x="226" y="146" text-anchor="middle" font-size="14" font-weight="800">Combustor</text>
+  <text x="352" y="146" text-anchor="middle" font-size="14" font-weight="800">Turbine</text>
+  <text x="74" y="232" font-size="13" font-weight="800">Air in</text>
+  <text x="392" y="232" font-size="13" font-weight="800">Exhaust / work out</text>
+</svg>
+</div>
       <figcaption>Brayton cycle process explanation.</figcaption>
     </figure>
     
 
     <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-26.png" alt="Brayton process list and P-V diagram." loading="lazy">
+      <div class="illustration">
+<svg class="diagram-svg" viewBox="0 0 520 300" role="img" aria-label="Brayton process list and P-V diagram.">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs>
+  <rect x="8" y="8" width="504" height="284" rx="8" fill="#fff" stroke="#111" stroke-width="2"/>
+  <path d="M78 248 V48 M78 248 H462" fill="none" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="260" y="40" text-anchor="middle" font-size="21" font-weight="800">Brayton process list and P-V diagram.</text>
+  <path d="M160 230 C198 176 218 122 238 82" fill="none" stroke="#1e8449" stroke-width="2"/>
+  <path d="M238 82 H340" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <path d="M340 82 C366 130 395 180 432 230" fill="none" stroke="#1e8449" stroke-width="2"/>
+  <path d="M432 230 H160" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <text x="289" y="74" text-anchor="middle" font-size="13" font-weight="800">Constant P heat in</text>
+  <text x="296" y="248" text-anchor="middle" font-size="13" font-weight="800">Constant P heat rejection</text>
+  <text x="88" y="58" font-size="18" font-weight="800">P</text><text x="452" y="270" font-size="18" font-weight="800">V</text>
+</svg>
+</div>
       <figcaption>Brayton process list and P-V diagram.</figcaption>
     </figure>
     
 
     <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-28.png" alt="Brayton constant-pressure heat addition." loading="lazy">
+      <div class="illustration">
+<svg class="diagram-svg" viewBox="0 0 520 300" role="img" aria-label="Brayton constant-pressure heat addition.">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs>
+  <rect x="8" y="8" width="504" height="284" rx="8" fill="#fff" stroke="#111" stroke-width="2"/>
+  <path d="M78 248 V48 M78 248 H462" fill="none" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="260" y="40" text-anchor="middle" font-size="21" font-weight="800">Brayton constant-pressure heat addition.</text>
+  <path d="M160 230 C198 176 218 122 238 82" fill="none" stroke="#1e8449" stroke-width="2"/>
+  <path d="M238 82 H340" fill="none" stroke="#c0392b" stroke-width="4"/>
+  <path d="M340 82 C366 130 395 180 432 230" fill="none" stroke="#1e8449" stroke-width="2"/>
+  <path d="M432 230 H160" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <text x="289" y="74" text-anchor="middle" font-size="13" font-weight="800">Constant P heat in</text>
+  <text x="296" y="248" text-anchor="middle" font-size="13" font-weight="800">Constant P heat rejection</text>
+  <text x="88" y="58" font-size="18" font-weight="800">P</text><text x="452" y="270" font-size="18" font-weight="800">V</text>
+</svg>
+</div>
       <figcaption>Brayton constant-pressure heat addition.</figcaption>
     </figure>
     
 
     <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-29.png" alt="Brayton isentropic expansion." loading="lazy">
+      <div class="illustration">
+<svg class="diagram-svg" viewBox="0 0 520 300" role="img" aria-label="Brayton isentropic expansion.">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs>
+  <rect x="8" y="8" width="504" height="284" rx="8" fill="#fff" stroke="#111" stroke-width="2"/>
+  <path d="M78 248 V48 M78 248 H462" fill="none" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="260" y="40" text-anchor="middle" font-size="21" font-weight="800">Brayton isentropic expansion.</text>
+  <path d="M160 230 C198 176 218 122 238 82" fill="none" stroke="#1e8449" stroke-width="2"/>
+  <path d="M238 82 H340" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <path d="M340 82 C366 130 395 180 432 230" fill="none" stroke="#1e8449" stroke-width="4"/>
+  <path d="M432 230 H160" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <text x="289" y="74" text-anchor="middle" font-size="13" font-weight="800">Constant P heat in</text>
+  <text x="296" y="248" text-anchor="middle" font-size="13" font-weight="800">Constant P heat rejection</text>
+  <text x="88" y="58" font-size="18" font-weight="800">P</text><text x="452" y="270" font-size="18" font-weight="800">V</text>
+</svg>
+</div>
       <figcaption>Brayton isentropic expansion.</figcaption>
     </figure>
     </div>
@@ -760,13 +1029,43 @@ header p{
       <li>Do not say open Brayton recirculates. The deck states the opposite.</li>
     </ul><div class="media-row">
     <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-30.png" alt="Brayton constant-pressure heat rejection." loading="lazy">
+      <div class="illustration">
+<svg class="diagram-svg" viewBox="0 0 520 300" role="img" aria-label="Brayton constant-pressure heat rejection.">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs>
+  <rect x="8" y="8" width="504" height="284" rx="8" fill="#fff" stroke="#111" stroke-width="2"/>
+  <path d="M78 248 V48 M78 248 H462" fill="none" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="260" y="40" text-anchor="middle" font-size="21" font-weight="800">Brayton constant-pressure heat rejection.</text>
+  <path d="M160 230 C198 176 218 122 238 82" fill="none" stroke="#1e8449" stroke-width="2"/>
+  <path d="M238 82 H340" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <path d="M340 82 C366 130 395 180 432 230" fill="none" stroke="#1e8449" stroke-width="2"/>
+  <path d="M432 230 H160" fill="none" stroke="#c0392b" stroke-width="4"/>
+  <text x="289" y="74" text-anchor="middle" font-size="13" font-weight="800">Constant P heat in</text>
+  <text x="296" y="248" text-anchor="middle" font-size="13" font-weight="800">Constant P heat rejection</text>
+  <text x="88" y="58" font-size="18" font-weight="800">P</text><text x="452" y="270" font-size="18" font-weight="800">V</text>
+</svg>
+</div>
       <figcaption>Brayton constant-pressure heat rejection.</figcaption>
     </figure>
     
 
     <figure class="review-media">
-      <img src="powerplant_cycles_reviewer_assets/ppt9-slide-31.png" alt="Open and closed Brayton cycle." loading="lazy">
+      <div class="illustration">
+<svg class="diagram-svg" viewBox="0 0 520 300" role="img" aria-label="Open and closed Brayton cycle">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs>
+  <rect x="8" y="8" width="504" height="284" rx="8" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="260" y="38" text-anchor="middle" font-size="21" font-weight="800">Open vs Closed Brayton</text>
+  <text x="132" y="78" text-anchor="middle" font-size="16" font-weight="800">Open</text>
+  <path d="M50 138 H214" stroke="#111" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="82" y="105" width="48" height="66" rx="5" fill="#eafaf1" stroke="#111"/>
+  <rect x="150" y="105" width="48" height="66" rx="5" fill="#fdecea" stroke="#111"/>
+  <text x="132" y="210" text-anchor="middle" font-size="13" font-weight="700">Discharge to atmosphere</text>
+  <text x="386" y="78" text-anchor="middle" font-size="16" font-weight="800">Closed</text>
+  <path d="M312 116 H430 V198 H312 V116" fill="none" stroke="#111" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="322" y="132" width="48" height="48" rx="5" fill="#eafaf1" stroke="#111"/>
+  <rect x="382" y="132" width="48" height="48" rx="5" fill="#fdecea" stroke="#111"/>
+  <text x="386" y="226" text-anchor="middle" font-size="13" font-weight="700">Working medium recirculates</text>
+</svg>
+</div>
       <figcaption>Open and closed Brayton cycle.</figcaption>
     </figure>
     </div>
@@ -849,414 +1148,6 @@ header p{
       <li>If the question mentions air being compressed hot enough for fuel to ignite without spark, think Diesel.</li>
       <li>If the question mentions turbine blades, nozzle vanes, magnetic coil, or compressor work, think Brayton.</li>
     </ul>
-</div>
-
-
-<div class="module-title">SOURCE SLIDE TRACE</div>
-
-
-<div class="section collapsed">
-  <div class="section-head" onclick="toggleSection(this)">A. Complete PPT 8 Slide Trace — Carnot and Otto <span class="arrow">▼</span></div>
-  <div class="section-body">
-    <div class="source-gallery">
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-01.png" alt="ppt8 slide 1" loading="lazy">
-        <figcaption><b>Slide 1:</b> Powerplant 1</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-02.png" alt="ppt8 slide 2" loading="lazy">
-        <figcaption><b>Slide 2:</b> Carnot cycle and Otto cycle</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-03.png" alt="ppt8 slide 3" loading="lazy">
-        <figcaption><b>Slide 3:</b> Carnot cycle</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-04.png" alt="ppt8 slide 4" loading="lazy">
-        <figcaption><b>Slide 4:</b> Introduction | The most powerful and efficient heat cycle consisting of two isothermal and two adiabatic processes. | This actually is the idealization because in order to approach it’s efficiency the processes involved must be reversible and this cycle is called “Carnot | Engine”, involves no change in entropy. | A system undergoing Carnot</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-05.png" alt="ppt8 slide 5" loading="lazy">
-        <figcaption><b>Slide 5:</b> History | Proposed by Nicolas Léonard | Sadi | Carnot in 1824. | He was a French Engineer. | Founder of the science of thermodynamics. | First one to recognize the relationship between work and heat.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-06.png" alt="ppt8 slide 6" loading="lazy">
-        <figcaption><b>Slide 6:</b> Common assumptions of Carnot cycle | Isothermal expansions and compressions are considered quasi-equilibrium. | No heat losses in pipes and other components. | The cycles do not have any friction. Thus, no pressure drops in the working fluid. | Changes in kinetic and potential energies are negligible.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-07.png" alt="ppt8 slide 7" loading="lazy">
-        <figcaption><b>Slide 7:</b> Parts of a heat engine | Source | Hot reservoir or Source is a material kept at high temperature and having infinite thermal capacity. Any amount of heat can be taken from it without changing its temperature.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-08.png" alt="ppt8 slide 8" loading="lazy">
-        <figcaption><b>Slide 8:</b> Parts of a heat engine | Sink | Cold reservoir or Sink is a material kept at low temperature and having infinite thermal capacity. Any amount of heat can be given to it without changing its temperature.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-09.png" alt="ppt8 slide 9" loading="lazy">
-        <figcaption><b>Slide 9:</b> Parts of a heat engine | Working substance | Working substance is a material which converts heat energy in to work. It is taken in a cylinder fitted with tight movable frictionless piston. The lower side of the cylinder will be thermally conducting. | The working substance is an ideal gas.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-10.png" alt="ppt8 slide 10" loading="lazy">
-        <figcaption><b>Slide 10:</b> Parts of a heat engine | Insulating stand | It insulates the working substance from thermal contact with the surroundings. That is used for performing the adiabatic process.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-11.png" alt="ppt8 slide 11" loading="lazy">
-        <figcaption><b>Slide 11:</b> Image-only or blank slide.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-12.png" alt="ppt8 slide 12" loading="lazy">
-        <figcaption><b>Slide 12:</b> Image-only or blank slide.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-13.png" alt="ppt8 slide 13" loading="lazy">
-        <figcaption><b>Slide 13:</b> Carnot cycle | Carnot devised an ideal cycle of operation for a heat engine and is know as Carnot cycle. | In one complete cycle of operation, there are four different thermodynamic processes.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-14.png" alt="ppt8 slide 14" loading="lazy">
-        <figcaption><b>Slide 14:</b> Thermodynamic process | Isothermal Expansion | Adiabatic Expansion | Isothermal Compression | Adiabatic Compression</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-15.png" alt="ppt8 slide 15" loading="lazy">
-        <figcaption><b>Slide 15:</b> Image-only or blank slide.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-16.png" alt="ppt8 slide 16" loading="lazy">
-        <figcaption><b>Slide 16:</b> Isothermal Expansion | At first, the working substance is kept in contact with the source. The piston of the cylinder is moved outwards. The gas expands at constant temperature. The amount of heat(Q1) is absorbed from the source to make the temperature constant. The volume increases and pressure decreases. | This is called isothermal expansion. It is represented by the curve AB in the p-V diagram.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-17.png" alt="ppt8 slide 17" loading="lazy">
-        <figcaption><b>Slide 17:</b> Image-only or blank slide.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-18.png" alt="ppt8 slide 18" loading="lazy">
-        <figcaption><b>Slide 18:</b> Adiabatic Expansion | The lower conducting side of the cylinder is kept in contact with the insulating stand. The piston of the cylinder is moved outwards. The gas expands such that no heat enters the system or leaves from it. The volume increases and pressure decreases. The temperature is decreased from T1 to T2. | This is called adiabatic expansion. It is represented by the curve BC in the p-V diagram.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-19.png" alt="ppt8 slide 19" loading="lazy">
-        <figcaption><b>Slide 19:</b> Image-only or blank slide.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-20.png" alt="ppt8 slide 20" loading="lazy">
-        <figcaption><b>Slide 20:</b> Isothermal Compression | The cylinder is kept in contact with the sink. The piston of the cylinder is moved inwards. The gas is compressed at constant temperature. The excess heat produced(Q2) will flow to the sink to make the temperature constant. The volume decreases and pressure increases. | This is called isothermal compression. It is represented by the curve CD in the p-V diagram.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-21.png" alt="ppt8 slide 21" loading="lazy">
-        <figcaption><b>Slide 21:</b> Image-only or blank slide.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-22.png" alt="ppt8 slide 22" loading="lazy">
-        <figcaption><b>Slide 22:</b> Adiabatic Compression | The cylinder is kept in contact with the insulating stand. The piston of the cylinder is moved inwards. The gas is compressed such that no heat enters the system or leaves from it. The volume decreases and pressure increases. The temperature increases from T2 to T1. | This is called | adiabatic compression. | It is represented by the curve DA in the p-V diagram.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-23.png" alt="ppt8 slide 23" loading="lazy">
-        <figcaption><b>Slide 23:</b> Image-only or blank slide.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-24.png" alt="ppt8 slide 24" loading="lazy">
-        <figcaption><b>Slide 24:</b> Carnot cycle P-V Diagram</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-25.png" alt="ppt8 slide 25" loading="lazy">
-        <figcaption><b>Slide 25:</b> Carnot Cycle</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-26.png" alt="ppt8 slide 26" loading="lazy">
-        <figcaption><b>Slide 26:</b> Otto cycle</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-27.png" alt="ppt8 slide 27" loading="lazy">
-        <figcaption><b>Slide 27:</b> Introduction | The Otto cycle is a set of processes used by spark ignition internal combustion engines (2-stroke or 4-stroke cycles). | These engines a.) ingest a mixture of fuel and air, b.) compress it, c.) cause it to react, thus effectively adding heat through converting chemical energy into thermal energy, d.) expand the combustion products, and then e.) eject the combustion products and replace them with a new charge of fuel and air.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-28.png" alt="ppt8 slide 28" loading="lazy">
-        <figcaption><b>Slide 28:</b> History | In 1876, a German engineer, Nikolaus August Otto built the first working four-stroke engine. | A stationary engine using a coal gas-air mixture for fuel | The cycle of the Otto engine is called the Otto cycle. | It is one of the most common thermodynamic cycles found in automobile engines. | It is a typical spark ignition piston engine.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-29.png" alt="ppt8 slide 29" loading="lazy">
-        <figcaption><b>Slide 29:</b> Isentropic Compression | Compression stroke – The gas is compressed adiabatically from phase 2 to phase 3, as the piston moves from bottom dead center to top dead center. | The change in volume is the ratio (V2/V3), it is known as the compression ratio.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-30.png" alt="ppt8 slide 30" loading="lazy">
-        <figcaption><b>Slide 30:</b> Isochoric compression | Ignition phase (Phase 3 to Phase 4). | Heat transfer to the air from an external source is seen in this phase while the piston is at rest at Top Dead Center. | This process is intended to represent the ignition of the fuel-air mixture injected. | The pressure rises and the ratio (P4/P3) is known as the explosion ratio.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-31.png" alt="ppt8 slide 31" loading="lazy">
-        <figcaption><b>Slide 31:</b> Isentropic expansion | Power stroke (Phase 4 to Phase 5) – The gas expands adiabatically. | The gas does work on the piston and forces it to move to the bottom dead center. | The volume ratio (V5/V4) is known as the isentropic expansion ratio, but for Otto cycle, it is equal to the compression ratio.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-32.png" alt="ppt8 slide 32" loading="lazy">
-        <figcaption><b>Slide 32:</b> Isochoric decompression | Exhaust stroke (Phase 5 to Phase 6), in this phase the cycle is completed by a constant volume process in which heat is rejected from the air while the piston is at the bottom dead center. | The working gas pressures drops instantaneously from phase 5 to phase 6. The exhaust valve opens at phase 5. | At the end when the exhaust valve opens, the gaseous mixture is vented to the atmosphere.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-33.png" alt="ppt8 slide 33" loading="lazy">
-        <figcaption><b>Slide 33:</b> Otto cycle | During the Otto cycle, work is done on the gas by the piston between Phase 2 and 3 (Isentropic compression). | Work is done by the gas on the piston between phases 4 and 5 (Isentropic expansion). | The difference between the work done by the gas and the work done on the gas is the net work produced by the cycle and it corresponds to the area enclosed by the cycle curve.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt8-slide-34.png" alt="ppt8 slide 34" loading="lazy">
-        <figcaption><b>Slide 34:</b> Image-only or blank slide.</figcaption>
-      </figure>
-            </div>
-  </div>
-</div>
-
-
-
-<div class="section collapsed">
-  <div class="section-head" onclick="toggleSection(this)">B. Complete PPT 9 Slide Trace — Diesel and Brayton <span class="arrow">▼</span></div>
-  <div class="section-body">
-    <div class="source-gallery">
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-01.png" alt="ppt9 slide 1" loading="lazy">
-        <figcaption><b>Slide 1:</b> Powerplant 1</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-02.png" alt="ppt9 slide 2" loading="lazy">
-        <figcaption><b>Slide 2:</b> Diesel cycle and Brayton cycle</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-03.png" alt="ppt9 slide 3" loading="lazy">
-        <figcaption><b>Slide 3:</b> Diesel cycle</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-04.png" alt="ppt9 slide 4" loading="lazy">
-        <figcaption><b>Slide 4:</b> Introduction | The Diesel cycle is a compression ignition rather than spark ignition engine. Fuel is sprayed into the cylinder via fuel injection, compressed, and there is an ignition without a spark. | The Air Standard Diesel cycle is the ideal cycle for Compression-Ignition (CI) reciprocating engines, first proposed by Rudolph Diesel. | All processes are ideal, combustion is replaced by heat addition to the air, and exhaust is replaced by a heat rejection process which restores the air to the initial state.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-05.png" alt="ppt9 slide 5" loading="lazy">
-        <figcaption><b>Slide 5:</b> Port Injection | Direct Injection</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-06.png" alt="ppt9 slide 6" loading="lazy">
-        <figcaption><b>Slide 6:</b> Image-only or blank slide.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-07.png" alt="ppt9 slide 7" loading="lazy">
-        <figcaption><b>Slide 7:</b> History | Rudolf Christian Karl Diesel (18 March 1858 – 29 September 1913) was a German inventor and mechanical engineer, famous for the invention of the Diesel engine.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-08.png" alt="ppt9 slide 8" loading="lazy">
-        <figcaption><b>Slide 8:</b> Diesel Cycle | Process 1- 2 | Isentropic compression | Process 2 - 3 | Constant pressure heat addition | Process 3 - 4 | Isentropic expansion | Process 4 - 1 | Constant volume heat rejection</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-09.png" alt="ppt9 slide 9" loading="lazy">
-        <figcaption><b>Slide 9:</b> Induction Stroke | The induction stroke in a Diesel engine is used to draw in a new volume of charge air into the cylinder. | As the power generated in an engine is dependent on the quantity of fuel burnt during combustion and that in turn is determined by the volume of air (oxygen) present, most diesel engines use turbochargers to force air into the cylinder during the induction stroke.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-10.png" alt="ppt9 slide 10" loading="lazy">
-        <figcaption><b>Slide 10:</b> Image-only or blank slide.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-11.png" alt="ppt9 slide 11" loading="lazy">
-        <figcaption><b>Slide 11:</b> Compression Stroke | The compression stroke begins as the inlet valve closes and the piston is driven upwards in the cylinder bore by the momentum of the crankshaft and flywheel. | The purpose of the compression stroke in a diesel engine is to raise the temperature of the charge air to the point where fuel injected into the cylinder spontaneously ignites.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-12.png" alt="ppt9 slide 12" loading="lazy">
-        <figcaption><b>Slide 12:</b> Work W1-2 required to compress the gas is shown as the area under the P-V curve</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-13.png" alt="ppt9 slide 13" loading="lazy">
-        <figcaption><b>Slide 13:</b> Compression Ignition | Compression ignition takes place when the fuel from the high pressure fuel injector spontaneously ignites in the cylinder. | As the cylinder reaches top dead center, air is compressed to a certain pressure, as a result, temperature rises and the injector sprays atomized fuel providing enough heat for the combustion to take place.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-14.png" alt="ppt9 slide 14" loading="lazy">
-        <figcaption><b>Slide 14:</b> In the Diesel cycle, the heat input Qin occurs by combusting the fuel which is injected in a controlled manner, ideally resulting in a constant pressure expansion process 2-3 as shown.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-15.png" alt="ppt9 slide 15" loading="lazy">
-        <figcaption><b>Slide 15:</b> Power Stroke | The power stroke begins as the injected fuel spontaneously ignites with the air in the cylinder. | As the rapidly burning mixture attempts to expand within the cylinder walls, it generates a high pressure which forces the piston down the cylinder bore. The linear motion of the piston is converted into rotary motion through the crankshaft.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-16.png" alt="ppt9 slide 16" loading="lazy">
-        <figcaption><b>Slide 16:</b> Image-only or blank slide.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-17.png" alt="ppt9 slide 17" loading="lazy">
-        <figcaption><b>Slide 17:</b> Exhaust Stroke | The exhaust stroke is as critical to the smooth and efficient operation of the engine as that of induction. | As the name suggests, it&#x27;s the stroke during which the gases formed during combustion are ejected from the cylinder. This needs to be as complete a process as possible, as any remaining gases displace an equivalent volume of the new charge air and leads to a reduction in the maximum possible power.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-18.png" alt="ppt9 slide 18" loading="lazy">
-        <figcaption><b>Slide 18:</b> Finally, process 4-1 represents the constant volume heat rejection process. In an actual Diesel engine the gas is simply exhausted from the cylinder and a fresh charge of air is introduced.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-19.png" alt="ppt9 slide 19" loading="lazy">
-        <figcaption><b>Slide 19:</b> Image-only or blank slide.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-20.png" alt="ppt9 slide 20" loading="lazy">
-        <figcaption><b>Slide 20:</b> Brayton cycle</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-21.png" alt="ppt9 slide 21" loading="lazy">
-        <figcaption><b>Slide 21:</b> Introduction | Brayton cycle is a thermodynamic cycle consisting of two constant pressure (isobaric) processes with two reversible adiabatic (isentropic) processes. | Now, the Brayton cycle is used for gas turbine engines only where both the compression and expansion processes take place in rotating machinery.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-22.png" alt="ppt9 slide 22" loading="lazy">
-        <figcaption><b>Slide 22:</b> History | George Brayton designed the first continuous ignition combustion engine (Brayton’s ready motor). | The machine he invented introduced the process of continuous combustion (Brayton cycle) which became the basis of for development of gas turbine.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-23.png" alt="ppt9 slide 23" loading="lazy">
-        <figcaption><b>Slide 23:</b> Brayton Engine component | A Brayton-type engine consists of three components: | A gas compressor | A mixing chamber | An expander</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-24.png" alt="ppt9 slide 24" loading="lazy">
-        <figcaption><b>Slide 24:</b> Gas Turbine Engine</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-25.png" alt="ppt9 slide 25" loading="lazy">
-        <figcaption><b>Slide 25:</b> Brayton cycle process | First, Fresh air is drawn into the compressor in which pressure and temperature are raised | The high-pressure air proceeds into the combustion chamber, where the fuel is burned at constant pressure. | The resulting high-temperature gases then enter the turbine, where they expand to the atmospheric pressure through a row of nozzle vanes. | This expansion causes the turbine blade to spin, which then turns a shaft inside a magnetic coil. When the shaft is rotating inside the magnetic coil, electrical current is produced. The exhaust gases leaving the turbine in the open cycle are not recirculated.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-26.png" alt="ppt9 slide 26" loading="lazy">
-        <figcaption><b>Slide 26:</b> Brayton cycle | Isentropic compression | Isobaric process | Isentropic expansion | Isobaric process</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-27.png" alt="ppt9 slide 27" loading="lazy">
-        <figcaption><b>Slide 27:</b> Isentropic compression | Process 1-2 | Ambient air is drawn into the compressor, where it is pressurized.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-28.png" alt="ppt9 slide 28" loading="lazy">
-        <figcaption><b>Slide 28:</b> Isobaric Process | Process 2-3 | Constant pressure heat addition | The compressed air then runs through a combustion chamber, where fuel is burned, heating that air at constant-pressure process, since the chamber is open to flow in and out.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-29.png" alt="ppt9 slide 29" loading="lazy">
-        <figcaption><b>Slide 29:</b> Isentropic expansion | Process 3-4 | The heated, pressurized air then gives up its energy, expanding through a turbine (or series of turbines). Some of the work extracted by the turbine is used to drive the compressor.</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-30.png" alt="ppt9 slide 30" loading="lazy">
-        <figcaption><b>Slide 30:</b> Isobaric Process | Process 4-1 | Constant pressure heat rejection | Heat rejection (in the atmosphere)</figcaption>
-      </figure>
-            
-
-      <figure class="source-slide-card">
-        <img src="powerplant_cycles_reviewer_assets/ppt9-slide-31.png" alt="ppt9 slide 31" loading="lazy">
-        <figcaption><b>Slide 31:</b> Open and Closed Brayton cycle | The open Brayton cycle means that the gases are discharged directly into the atmosphere. In a closed Brayton cycle working medium recirculates in the loop and the gas expelled from the turbine is reintroduced into the compressor.</figcaption>
-      </figure>
-            </div>
-  </div>
 </div>
 
 
